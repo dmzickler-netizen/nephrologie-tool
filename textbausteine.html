@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Textbausteine iMedOne</title>
+<script>
+/* =====================================================================
+   TEXTBAUSTEINE — hier alle Formulierungen ändern
+   ---------------------------------------------------------------------
+   Aufbau je Reiter:  { id, titel, hinweis, felder: [ ... ] }
+
+   Feldtypen:
+     gruppe   Überschrift links; alle folgenden Felder gehören dazu
+     fest     fester Satz im Text (z. B. Einleitungssatz)
+     chips    Klick-Bausteine. optionen: 'Text'  oder  ['Beschriftung', 'Text im Journal']
+              oder {k:'schlüssel', l:'Beschriftung', a:'Text im Journal'}
+              mehrfach: true = Mehrfachauswahl, frei: 'Freitext-Feld'
+     text     Freitextfeld
+     werte    kleine Zahlen-/Wertefelder; v = Vorlage je Wert, {} = Eingabe
+     hinweis  Hinweis links, wird nie kopiert
+
+   satz:  Vorlage für die Zeile im Journal, {} = Auswahl/Eingabe
+   pflicht: Name des Platzhalters, wenn nichts gewählt ist -> [Name …]
+   wenn:  Feld nur sichtbar/aktiv unter dieser Bedingung
+   absatz: true = Leerzeile davor
+
+   Patientin/Patient: im Text die Platzhalter {der Patient}, {Der Patient},
+   {den Patienten}, {dem Patienten}, {des Patienten}, {er}, {Er}, {sein},
+   {seine}, {seiner}, {seinen}, {ihm} verwenden.
+   ===================================================================== */
+var BAUSTEINE = {
+
+  patient: {
+    '{der Patient}':   ['die Patientin', 'der Patient'],
+    '{Der Patient}':   ['Die Patientin', 'Der Patient'],
+    '{den Patienten}': ['die Patientin', 'den Patienten'],
+    '{dem Patienten}': ['der Patientin', 'dem Patienten'],
+    '{des Patienten}': ['der Patientin', 'des Patienten'],
+    '{er}': ['sie', 'er'], '{Er}': ['Sie', 'Er'],
+    '{sein}': ['ihr', 'sein'], '{seine}': ['ihre', 'seine'], '{seiner}': ['ihrer', 'seiner'],
+    '{seinen}': ['ihren', 'seinen'], '{seinem}': ['ihrem', 'seinem'], '{ihm}': ['ihr', 'ihm']
+  },
+
+  reiter: [
+
+  /* ---------------------------------------------------------------- 1 */
+  { id: 'aufnahme', titel: 'Aufnahme/Anamnese',
+    hinweis: 'Eigener Eintrag, nicht zusammen mit der Visite. Nur abrechenbar, wenn Chefarzt oder ständige Vertreterin am Aufnahmetag selbst untersuchen.',
+    felder: [
+      { typ: 'fest', satz: 'Aufnahmegespräch und Aufnahmeuntersuchung persönlich durchgeführt.' },
+      { typ: 'gruppe', label: 'Aufnahmeanlass' },
+      { id: 'anlass', typ: 'text', label: 'Aufnahmeanlass', satz: 'Aufnahmeanlass: {}.', pflicht: 'Aufnahmeanlass' },
+      { id: 'zuweiser', typ: 'text', label: 'Zuweiser', satz: 'Zuweisung: {}.' },
+      { id: 'symptome', typ: 'chips', mehrfach: true, label: 'Leitsymptome', satz: 'Leitsymptome: {}.',
+        optionen: ['Ödeme', 'Dyspnoe', 'Gewichtszunahme', 'Oligurie/Anurie', 'Übelkeit', 'Juckreiz', 'Schwäche', 'Fieber'],
+        frei: 'Sonstiges' },
+      { typ: 'gruppe', label: 'Nierenerkrankung' },
+      { id: 'niere', typ: 'chips', label: 'Nierenerkrankung', satz: '{}',
+        optionen: [{ k: 'ja', l: 'vorbekannt', a: '' }, { k: 'nein', l: 'nicht vorbekannt', a: 'Keine Nierenerkrankung vorbekannt.' }] },
+      { id: 'grunderkrankung', typ: 'text', label: 'Grunderkrankung', satz: 'Bekannte Nierenerkrankung: {}.', pflicht: 'Grunderkrankung',
+        wenn: { feld: 'niere', ist: 'ja' } },
+      { id: 'ckd', typ: 'chips', label: 'CKD-Stadium', satz: 'CKD-Stadium: {}.', wenn: { feld: 'niere', ist: 'ja' },
+        optionen: ['G1', 'G2', 'G3a', 'G3b', 'G4', 'G5', 'G5D', 'G5T'] },
+      { id: 'albuminurie', typ: 'chips', label: 'Albuminurie', satz: 'Albuminuriekategorie: {}.', wenn: { feld: 'niere', ist: 'ja' },
+        optionen: ['A1', 'A2', 'A3'] },
+      { typ: 'gruppe', label: 'Dialyse' },
+      { id: 'dialyse', typ: 'chips', label: 'Dialysepflicht', satz: '{}',
+        optionen: [{ k: 'ja', l: 'ja', a: 'Dialysepflichtig.' }, { k: 'nein', l: 'nein', a: 'Keine Dialysepflicht.' }] },
+      { id: 'dverfahren', typ: 'chips', label: 'Verfahren', satz: 'Verfahren: {}.', pflicht: 'Dialyseverfahren',
+        wenn: { feld: 'dialyse', ist: 'ja' },
+        optionen: [['HD', 'Hämodialyse'], ['HDF', 'Hämodiafiltration'], ['PD', 'Peritonealdialyse'], ['Heim-HD', 'Heimhämodialyse']] },
+      { id: 'dzugang', typ: 'chips', label: 'Zugang', satz: 'Zugang: {}.', pflicht: 'Dialysezugang', frei: 'Lokalisation',
+        wenn: { feld: 'dialyse', ist: 'ja' },
+        optionen: ['AV-Fistel', 'Prothesenshunt', 'Demers-Katheter', 'Shaldon-Katheter', 'PD-Katheter'] },
+      { id: 'dzentrum', typ: 'text', label: 'Dialysezentrum und -tage', satz: 'Dialysezentrum und Dialysetage: {}.',
+        wenn: { feld: 'dialyse', ist: 'ja' } },
+      { typ: 'gruppe', label: 'Medikation, Allergien, Versorgung' },
+      { id: 'medikation', typ: 'chips', mehrfach: true, label: 'Medikation', satz: '{}.', trenner: '. ',
+        optionen: ['Vormedikation geprüft', 'Medikationsplan abgeglichen', 'Dosierungen an die Nierenfunktion angepasst'] },
+      { id: 'medi_txt', typ: 'text', label: 'Medikationsänderungen', satz: 'Medikationsänderungen: {}.' },
+      { id: 'allergien', typ: 'chips', label: 'Allergien', satz: 'Allergien: {}.', frei: 'Allergene',
+        optionen: ['keine bekannt'] },
+      { id: 'versorgung', typ: 'chips', mehrfach: true, label: 'Versorgungssituation', satz: 'Versorgungssituation: {}.', frei: 'Ergänzung',
+        optionen: ['lebt selbstständig', 'lebt allein', 'lebt mit Angehörigen', 'ambulanter Pflegedienst', 'Pflegeheim',
+                   'Pflegegrad vorhanden', 'gesetzliche Betreuung', 'Vorsorgevollmacht'] },
+      { typ: 'gruppe', label: 'Dauer' },
+      { id: 'dauer', typ: 'werte', label: 'Dauer des Gesprächs', satz: 'Dauer: {}.', pflicht: 'Dauer in Minuten',
+        werte: [{ k: 'min', l: 'Minuten', v: '{} Minuten', zahl: true }] }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- 2 */
+  { id: 'untersuchung', titel: 'Körperliche Untersuchung',
+    hinweis: 'Eigener Eintrag, nicht im Visiteneintrag.',
+    felder: [
+      { typ: 'gruppe', label: 'Art der Untersuchung' },
+      { id: 'modus', typ: 'chips', label: 'Umfang', satz: '{}', pflicht: 'Art der Untersuchung',
+        optionen: [
+          { k: 'ganz', l: 'Ganzkörperstatus', a: 'Körperliche Untersuchung (Ganzkörperstatus) persönlich durchgeführt.' },
+          { k: 'organ', l: 'Ein Organsystem', a: '' },
+          { k: 'symptom', l: 'Symptombezogen', a: 'Symptombezogene Untersuchung persönlich durchgeführt.' }] },
+      { id: 'organ', typ: 'chips', label: 'Welches Organsystem?', satz: '{}', pflicht: 'Organsystem',
+        wenn: { feld: 'modus', ist: 'organ' },
+        optionen: [
+          { k: 'haut', l: 'Haut und Schleimhäute', a: 'Untersuchung der Haut und der sichtbaren Schleimhäute persönlich durchgeführt.' },
+          { k: 'brust', l: 'Brustorgane', a: 'Untersuchung der Brustorgane persönlich durchgeführt.' },
+          { k: 'bauch', l: 'Bauchorgane', a: 'Untersuchung der Bauchorgane persönlich durchgeführt.' },
+          { k: 'bewegung', l: 'Stütz- und Bewegungsorgane', a: 'Untersuchung der Stütz- und Bewegungsorgane persönlich durchgeführt.' },
+          { k: 'niere', l: 'Nieren und Harnwege', a: 'Untersuchung der Nieren und der ableitenden Harnwege persönlich durchgeführt.' },
+          { k: 'gefaess', l: 'Gefäßstatus', a: 'Erhebung des Gefäßstatus persönlich durchgeführt.' }] },
+      { id: 'anlass', typ: 'text', label: 'Anlass / Symptom', satz: 'Anlass: {}.', pflicht: 'Anlass',
+        wenn: { feld: 'modus', ist: 'symptom' } },
+
+      { typ: 'gruppe', label: 'Allgemein- und Ernährungszustand', wenn: { feld: 'modus', ist: ['ganz', 'symptom'] } },
+      { id: 'az', typ: 'chips', mehrfach: true, label: 'Allgemeinzustand', satz: 'Allgemein- und Ernährungszustand: {}.', frei: 'Freitext',
+        optionen: ['gut', 'reduziert', 'deutlich reduziert', 'normaler Ernährungszustand', 'adipös', 'kachektisch'] },
+
+      { typ: 'gruppe', label: 'Haut und sichtbare Schleimhäute', pflichtabschnitt: 'haut',
+        wenn: { oder: [{ feld: 'modus', ist: ['ganz', 'symptom'] }, { feld: 'organ', ist: 'haut' }] } },
+      { id: 'haut', typ: 'chips', mehrfach: true, label: 'Befund', satz: 'Haut und sichtbare Schleimhäute: {}.', frei: 'Freitext',
+        pflicht: 'Befund Haut', pflichtWenn: { oder: [{ feld: 'modus', ist: 'ganz' }, { feld: 'organ', ist: 'haut' }] },
+        optionen: ['unauffällig', 'blass', 'ikterisch', 'zyanotisch', 'trocken, exsikkiert', 'Kratzspuren', 'Hämatome', 'Exanthem', 'Ulzera'] },
+
+      { typ: 'gruppe', label: 'Brustorgane', pflichtabschnitt: 'brust',
+        wenn: { oder: [{ feld: 'modus', ist: ['ganz', 'symptom'] }, { feld: 'organ', ist: 'brust' }] } },
+      { id: 'brust_ap', typ: 'chips', label: 'Durchführung', satz: '{}.',
+        pflicht: 'Herz und Lunge auskultiert und perkutiert', pflichtWenn: { oder: [{ feld: 'modus', ist: 'ganz' }, { feld: 'organ', ist: 'brust' }] },
+        optionen: ['Herz und Lunge auskultiert und perkutiert'] },
+      { id: 'herz', typ: 'chips', mehrfach: true, label: 'Herz', satz: 'Herz: {}.', frei: 'Freitext',
+        pflicht: 'Befund Herz', pflichtWenn: { oder: [{ feld: 'modus', ist: 'ganz' }, { feld: 'organ', ist: 'brust' }] },
+        optionen: ['Herztöne rein und rhythmisch', 'keine pathologischen Geräusche', 'arrhythmisch', 'Systolikum', 'Perikardreiben'] },
+      { id: 'lunge', typ: 'chips', mehrfach: true, label: 'Lunge', satz: 'Lunge: {}.', frei: 'Freitext',
+        pflicht: 'Befund Lunge', pflichtWenn: { oder: [{ feld: 'modus', ist: 'ganz' }, { feld: 'organ', ist: 'brust' }] },
+        optionen: ['vesikuläres Atemgeräusch beidseits', 'sonorer Klopfschall', 'basale feuchte Rasselgeräusche',
+                   'Dämpfung basal rechts', 'Dämpfung basal links', 'abgeschwächtes Atemgeräusch', 'Giemen'] },
+      { id: 'rr', typ: 'werte', label: 'Kreislauf', satz: '{}.',
+        pflicht: 'Blutdruck', pflichtWenn: { oder: [{ feld: 'modus', ist: 'ganz' }, { feld: 'organ', ist: 'brust' }] },
+        werte: [{ k: 'rr', l: 'Blutdruck', e: 'mmHg', v: 'Blutdruck {} mmHg', ph: '140/80', pflicht: 'Blutdruck' },
+                { k: 'puls', l: 'Puls', e: '/min', v: 'Puls {}/min', zahl: true }] },
+
+      { typ: 'gruppe', label: 'Bauchorgane', pflichtabschnitt: 'bauch',
+        wenn: { oder: [{ feld: 'modus', ist: ['ganz', 'symptom'] }, { feld: 'organ', ist: 'bauch' }] } },
+      { id: 'bauch', typ: 'chips', mehrfach: true, label: 'Befund', satz: 'Abdomen: {}.', frei: 'Freitext',
+        pflicht: 'Befund Abdomen', pflichtWenn: { oder: [{ feld: 'modus', ist: 'ganz' }, { feld: 'organ', ist: 'bauch' }] },
+        optionen: ['weich', 'kein Druckschmerz', 'Darmgeräusche regelrecht', 'Leber und Milz nicht vergrößert tastbar',
+                   'Druckschmerz', 'Abwehrspannung', 'Aszites', 'Hepatomegalie', 'PD-Katheter-Austrittsstelle reizlos'] },
+
+      { typ: 'gruppe', label: 'Stütz- und Bewegungsorgane', pflichtabschnitt: 'bewegung',
+        wenn: { oder: [{ feld: 'modus', ist: ['ganz', 'symptom'] }, { feld: 'organ', ist: 'bewegung' }] } },
+      { id: 'bewegung', typ: 'chips', mehrfach: true, label: 'Befund', satz: 'Stütz- und Bewegungsorgane: {}.', frei: 'Freitext',
+        pflicht: 'Befund Bewegungsorgane', pflichtWenn: { oder: [{ feld: 'modus', ist: 'ganz' }, { feld: 'organ', ist: 'bewegung' }] },
+        optionen: ['Wirbelsäule und Gelenke frei beweglich', 'keine Gelenkschwellung', 'Gelenkschwellung',
+                   'Bewegungseinschränkung', 'Muskelschwäche', 'Gichttophi'] },
+
+      { typ: 'gruppe', label: 'Orientierende neurologische Untersuchung', pflichtabschnitt: 'neuro',
+        wenn: { feld: 'modus', ist: ['ganz', 'symptom'] } },
+      { id: 'neuro', typ: 'chips', mehrfach: true, label: 'Befund', satz: 'Neurologisch orientierend: {}.', frei: 'Freitext',
+        pflicht: 'Befund neurologisch', pflichtWenn: { feld: 'modus', ist: 'ganz' },
+        optionen: ['wach und orientiert', 'keine fokal-neurologischen Defizite', 'Vigilanzminderung', 'Desorientierung',
+                   'Asterixis', 'Zeichen einer Polyneuropathie'] },
+
+      { typ: 'gruppe', label: 'Nephrologisch: Nieren und ableitende Harnwege',
+        wenn: { oder: [{ feld: 'modus', ist: ['ganz', 'symptom'] }, { feld: 'organ', ist: 'niere' }] } },
+      { id: 'nierenlager', typ: 'chips', mehrfach: true, label: 'Nierenlager', satz: 'Nierenlager: {}.', frei: 'Freitext',
+        pflicht: 'Befund Nierenlager', pflichtWenn: { feld: 'organ', ist: 'niere' },
+        optionen: ['beidseits frei', 'klopfschmerzhaft rechts', 'klopfschmerzhaft links'] },
+      { id: 'blase', typ: 'chips', mehrfach: true, label: 'Harnblase', satz: 'Harnblase: {}.', frei: 'Freitext',
+        optionen: ['nicht tastbar', 'tastbar gefüllt', 'Blasenkatheter liegt'] },
+
+      { typ: 'gruppe', label: 'Nephrologisch: Ödeme und Halsvenen',
+        wenn: { oder: [{ feld: 'modus', ist: ['ganz', 'symptom'] }, { feld: 'organ', ist: ['niere', 'gefaess'] }] } },
+      { id: 'oedeme', typ: 'chips', mehrfach: true, label: 'Ödeme', satz: 'Ödeme: {}.', frei: 'Freitext',
+        optionen: ['keine', 'Knöchelödeme', 'Unterschenkelödeme', 'Oberschenkelödeme', 'Anasarka', 'Lidödeme', 'eindrückbar'] },
+      { id: 'halsvenen', typ: 'chips', label: 'Halsvenen', satz: 'Halsvenen: {}.',
+        optionen: ['nicht gestaut', 'gestaut'] },
+
+      { typ: 'gruppe', label: 'Gefäßstatus',
+        wenn: { oder: [{ feld: 'modus', ist: ['ganz', 'symptom'] }, { feld: 'organ', ist: 'gefaess' }] } },
+      { id: 'pulse', typ: 'chips', mehrfach: true, label: 'Pulse', satz: 'Gefäßstatus: {}.', frei: 'Freitext',
+        pflicht: 'Befund Gefäßstatus', pflichtWenn: { feld: 'organ', ist: 'gefaess' },
+        optionen: ['periphere Pulse beidseits tastbar', 'Fußpulse abgeschwächt', 'Fußpulse nicht tastbar', 'Strömungsgeräusch'] },
+
+      { typ: 'gruppe', label: 'Nephrologisch: Dialyseshunt',
+        wenn: { oder: [{ feld: 'modus', ist: ['ganz', 'symptom'] }, { feld: 'organ', ist: 'gefaess' }] } },
+      { id: 'shunt', typ: 'chips', mehrfach: true, label: 'Shunt', satz: 'Shunt: {}.', frei: 'Lokalisation / Freitext',
+        optionen: ['Schwirren tastbar', 'Strömungsgeräusch auskultierbar', 'Punktionsstellen reizlos',
+                   'Schwirren abgeschwächt', 'pulsatil', 'Punktionsstellen gerötet', 'Aneurysma'] }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- 3 */
+  { id: 'visite', titel: 'Visite',
+    hinweis: 'Nur Visite in diesem Eintrag. Beratung, Untersuchung und Angehörigengespräch jeweils als eigenen Eintrag anlegen.',
+    felder: [
+      { typ: 'gruppe', label: 'Art' },
+      { id: 'zweit', typ: 'chips', label: 'Zweitvisite?', satz: '{}',
+        optionen: [{ k: 'ja', l: 'Zweitvisite (zweite Visite am selben Tag)', a: 'Zweite Visite am selben Tag persönlich durchgeführt.' }] },
+      { typ: 'fest', satz: 'Visite persönlich durchgeführt.', wenn: { nicht: { feld: 'zweit', gesetzt: true } } },
+      { id: 'zweit_anlass', typ: 'text', label: 'Anlass der Zweitvisite', satz: 'Anlass: {}.', pflicht: 'Anlass der Zweitvisite',
+        wenn: { feld: 'zweit', gesetzt: true } },
+      { typ: 'gruppe', label: 'Befinden und Befund' },
+      { id: 'befinden', typ: 'chips', mehrfach: true, label: 'Befinden', satz: 'Befinden: {}.', frei: 'Freitext',
+        optionen: ['gebessert', 'unverändert', 'verschlechtert', 'beschwerdefrei', 'Dyspnoe', 'Schmerzen', 'Übelkeit', 'Müdigkeit', 'Juckreiz'] },
+      { id: 'befund', typ: 'text', label: 'Kurzer Befund', satz: 'Befund: {}.',
+        pflicht: 'Befund', pflichtWenn: { feld: 'zweit', gesetzt: true } },
+      { typ: 'gruppe', label: 'Vitalwerte, Bilanz, Gewicht' },
+      { id: 'bewertet', typ: 'chips', mehrfach: true, label: 'Bewertet', satz: '{} bewertet.', trenner: ', ',
+        optionen: ['Vitalwerte', 'Ein- und Ausfuhrbilanz', 'Gewichtsverlauf'] },
+      { id: 'vital', typ: 'werte', label: 'Werte (optional)', satz: '{}.',
+        werte: [{ k: 'rr', l: 'Blutdruck', e: 'mmHg', v: 'Blutdruck {} mmHg', ph: '140/80' },
+                { k: 'gewicht', l: 'Gewicht', e: 'kg', v: 'Gewicht {} kg', zahl: true },
+                { k: 'bilanz', l: 'Bilanz', e: 'ml', v: 'Bilanz {} ml', ph: '+500' }] },
+      { id: 'vital_bew', typ: 'text', label: 'Bewertung', satz: 'Bewertung: {}.' },
+      { typ: 'gruppe', label: 'Labor' },
+      { id: 'labor', typ: 'chips', label: 'Labor', satz: '{}.', optionen: ['Laborwerte bewertet'] },
+      { id: 'labor_txt', typ: 'text', label: 'Relevante Werte / Bewertung', satz: 'Labor: {}.' },
+      { typ: 'gruppe', label: 'Anordnungen' },
+      { id: 'anordnung', typ: 'text', mehrzeilig: true, label: 'Anordnungen', satz: 'Anordnungen: {}.',
+        pflicht: 'Anordnung', pflichtWenn: { feld: 'zweit', gesetzt: true } }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- 4 */
+  { id: 'gespraeche', titel: 'Gespräche',
+    hinweis: 'Eigener Eintrag, nicht im Visiteneintrag.',
+    felder: [
+      { typ: 'gruppe', label: 'Art des Gesprächs' },
+      { id: 'art', typ: 'chips', label: 'Gesprächsart', satz: '{}', pflicht: 'Gesprächsart',
+        optionen: [{ k: 'angeh', l: 'Angehörigengespräch / Fremdanamnese', a: '' },
+                   { k: 'beratung', l: 'Eingehende Beratung', a: '' },
+                   { k: 'eroert', l: 'Erörterung bei schwerer Erkrankung', a: '' },
+                   { k: 'konsil', l: 'Konsil', a: '' }] },
+
+      /* Angehörigengespräch */
+      { typ: 'gruppe', label: 'Angehörigengespräch / Fremdanamnese', wenn: { feld: 'art', ist: 'angeh' } },
+      { typ: 'hinweis', text: 'Einmal je Behandlungsfall.' },
+      { typ: 'fest', satz: 'Gespräch mit Bezugsperson persönlich geführt.' },
+      { id: 'a_rolle', typ: 'chips', label: 'Bezugsperson (Rolle)', satz: 'Bezugsperson: {}.', pflicht: 'Rolle der Bezugsperson', frei: 'Andere Rolle',
+        optionen: ['Ehefrau', 'Ehemann', 'Tochter', 'Sohn', 'Mutter', 'Vater', 'Lebensgefährtin', 'Lebensgefährte',
+                   'gesetzliche Betreuerin', 'gesetzlicher Betreuer', 'Bevollmächtigte', 'Bevollmächtigter'] },
+      { id: 'a_einv', typ: 'chips', mehrfach: true, label: 'Rahmen', satz: '{}.', trenner: '. ',
+        optionen: ['Einverständnis {des Patienten} liegt vor', '{Der Patient} ist selbst nicht ausreichend auskunftsfähig'] },
+      { id: 'a_grund', typ: 'chips', mehrfach: true, label: 'Grund', satz: 'Grund: {}.', pflicht: 'Grund', frei: 'Freitext',
+        optionen: ['Fremdanamnese, da eigene Angaben eingeschränkt', 'Unterweisung für die weitere Versorgung', 'Information über Krankheitsverlauf und Therapie'] },
+      { id: 'a_inhalt', typ: 'text', mehrzeilig: true, label: 'Inhalt', satz: 'Inhalt: {}.', pflicht: 'Inhalt' },
+      { id: 'a_unterweisung', typ: 'chips', mehrfach: true, label: 'Unterweisung', satz: 'Unterweisung in: {}.', frei: 'Freitext',
+        optionen: ['Trinkmengenbegrenzung', 'tägliche Gewichtskontrolle', 'kalium- und phosphatarme Ernährung', 'Shuntpflege und Shuntschutz',
+                   'Medikamenteneinnahme', 'Erkennen von Warnzeichen', 'Durchführung der Peritonealdialyse'] },
+      { id: 'a_dauer', typ: 'werte', label: 'Dauer', satz: 'Dauer: {}.', pflicht: 'Dauer in Minuten',
+        werte: [{ k: 'min', l: 'Minuten', v: '{} Minuten', zahl: true }] },
+
+      /* Eingehende Beratung */
+      { typ: 'gruppe', label: 'Eingehende Beratung', wenn: { feld: 'art', ist: 'beratung' } },
+      { typ: 'fest', satz: 'Eingehende Beratung persönlich durchgeführt.' },
+      { id: 'b_partner', typ: 'chips', mehrfach: true, label: 'Gesprächspartner', satz: 'Gesprächspartner: {}.', pflicht: 'Gesprächspartner', frei: 'Weitere',
+        optionen: ['{der Patient}', 'Angehörige', 'gesetzliche Betreuung'] },
+      { id: 'b_inhalt', typ: 'text', mehrzeilig: true, label: 'Inhalt', satz: 'Inhalt: {}.', pflicht: 'Inhalt' },
+      { id: 'b_dauer', typ: 'werte', label: 'Dauer (Pflicht)', satz: 'Dauer: {}.', pflicht: 'Dauer in Minuten',
+        werte: [{ k: 'min', l: 'Minuten', v: '{} Minuten', zahl: true,
+                  warnUnter: { wert: 10, text: 'Unter 10 Minuten: Die eingehende Beratung setzt mindestens 10 Minuten voraus.' } }] },
+
+      /* Erörterung */
+      { typ: 'gruppe', label: 'Erörterung bei schwerer Erkrankung', wenn: { feld: 'art', ist: 'eroert' } },
+      { typ: 'fest', satz: 'Erörterung der Auswirkungen der Erkrankung auf die Lebensgestaltung persönlich geführt.' },
+      { id: 'e_anlass', typ: 'chips', label: 'Anlass', satz: 'Anlass: {}.', pflicht: 'Anlass',
+        optionen: ['Erstdiagnose', 'erhebliche Verschlimmerung'] },
+      { id: 'e_konkret', typ: 'chips', mehrfach: true, label: 'Konkret', satz: 'Konkret: {}.', frei: 'Freitext',
+        optionen: ['neue Dialysepflicht', 'Therapiezieländerung'] },
+      { id: 'e_erkrankung', typ: 'text', label: 'Erkrankung', satz: 'Erkrankung: {}.', pflicht: 'Erkrankung' },
+      { id: 'e_partner', typ: 'chips', mehrfach: true, label: 'Gesprächspartner', satz: 'Gesprächspartner: {}.', pflicht: 'Gesprächspartner', frei: 'Weitere',
+        optionen: ['{der Patient}', 'Angehörige', 'gesetzliche Betreuung'] },
+      { id: 'e_themen', typ: 'chips', mehrfach: true, label: 'Themen', satz: 'Besprochene Themen: {}.', pflicht: 'Themen', frei: 'Weitere',
+        optionen: ['Dialyseverfahren', 'Dialysezugang', 'Prognose', 'Alltag und Beruf', 'Transplantation', 'konservative Therapie', 'palliative Versorgung'] },
+      { id: 'e_inhalt', typ: 'text', mehrzeilig: true, label: 'Ergänzungen', satz: 'Ergänzend: {}.' },
+      { id: 'e_dauer', typ: 'werte', label: 'Dauer (Pflicht)', satz: 'Dauer: {}.', pflicht: 'Dauer in Minuten',
+        werte: [{ k: 'min', l: 'Minuten', v: '{} Minuten', zahl: true,
+                  warnUnter: { wert: 20, text: 'Unter 20 Minuten: Die Erörterung setzt mindestens 20 Minuten voraus.' } }] },
+
+      /* Konsil */
+      { typ: 'gruppe', label: 'Konsil', wenn: { feld: 'art', ist: 'konsil' } },
+      { typ: 'fest', satz: 'Konsiliarische Erörterung persönlich geführt.' },
+      { id: 'k_kollege', typ: 'werte', label: 'Kollege aus anderer Abteilung', satz: 'Gesprächspartner: {}.', verbinder: ' ',
+        werte: [{ k: 'name', l: 'Name', v: '{}', pflicht: 'Name', breit: true },
+                { k: 'fach', l: 'Fachgebiet', v: '({})', pflicht: 'Fachgebiet', breit: true }] },
+      { id: 'k_frage', typ: 'text', mehrzeilig: true, label: 'Fragestellung', satz: 'Fragestellung: {}.', pflicht: 'Fragestellung' },
+      { id: 'k_ergebnis', typ: 'text', mehrzeilig: true, label: 'Ergebnis', satz: 'Ergebnis: {}.', pflicht: 'Ergebnis' },
+      { id: 'k_dauer', typ: 'werte', label: 'Dauer', satz: 'Dauer: {}.', pflicht: 'Dauer in Minuten',
+        werte: [{ k: 'min', l: 'Minuten', v: '{} Minuten', zahl: true }] }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- 5 */
+  { id: 'diagnostik', titel: 'Sonographie und Diagnostik',
+    hinweis: 'Untersuchungen oben anklicken. Jede gewählte Untersuchung erscheint als eigener Abschnitt.',
+    felder: [
+      { typ: 'gruppe', label: 'Untersuchungen' },
+      { id: 'module', typ: 'chips', mehrfach: true, label: 'Was wurde durchgeführt?', satz: '{}',
+        optionen: [{ k: 'sono', l: 'Sonographie', a: '' }, { k: 'duplex', l: 'Duplex Nierenarterien', a: '' },
+                   { k: 'shunt', l: 'Shunt-Duplex', a: '' }, { k: 'ekg', l: 'EKG', a: '' },
+                   { k: 'abdm', l: 'Langzeit-Blutdruck', a: '' }, { k: 'bga', l: 'Blutgasanalyse', a: '' },
+                   { k: 'pulsox', l: 'Pulsoxymetrie', a: '' }, { k: 'sediment', l: 'Urinsediment', a: '' }] },
+
+      /* Sonographie */
+      { typ: 'gruppe', label: 'Sonographie', absatz: true, wenn: { feld: 'module', ist: 'sono' } },
+      { typ: 'fest', satz: 'Sonographie persönlich durchgeführt.' },
+      { id: 's_frage', typ: 'text', label: 'Fragestellung', satz: 'Fragestellung: {}.' },
+      { id: 's_organe', typ: 'chips', mehrfach: true, label: 'Organe (je Sitzung höchstens vier)', satz: '{}', zaehler: 'Organe',
+        max: { n: 4, text: 'Mehr als vier Organe: je Sitzung sind höchstens vier Organe abrechenbar.' },
+        optionen: [{ k: 'nr', l: 'Niere rechts', a: '' }, { k: 'nl', l: 'Niere links', a: '' }, { k: 'blase', l: 'Harnblase', a: '' },
+                   { k: 'leber', l: 'Leber', a: '' }, { k: 'galle', l: 'Gallenblase', a: '' }, { k: 'milz', l: 'Milz', a: '' },
+                   { k: 'pankreas', l: 'Pankreas', a: '' }, { k: 'plr', l: 'Pleura rechts', a: '' }, { k: 'pll', l: 'Pleura links', a: '' },
+                   { k: 'aszites', l: 'Aszites', a: '' }] },
+      { id: 's_nr', typ: 'chips', mehrfach: true, label: 'Niere rechts', satz: 'Niere rechts, in zwei Ebenen: {}.', pflicht: 'Befund', frei: 'Freitext',
+        wenn: { feld: 's_organe', ist: 'nr' },
+        werte: [{ k: 'laenge', l: 'Länge', e: 'cm', v: 'Länge {} cm', zahl: true }, { k: 'parenchym', l: 'Parenchym', e: 'mm', v: 'Parenchymsaum {} mm', zahl: true }],
+        optionen: ['regelrechte Größe', 'Parenchym normal breit', 'Parenchym verschmälert', 'Parenchym echogenitätsvermehrt',
+                   'kein Harnstau', 'Harnstau I°', 'Harnstau II°', 'Harnstau III°', 'Zyste', 'Konkrement', 'Raumforderung', 'Schrumpfniere'] },
+      { id: 's_nl', typ: 'chips', mehrfach: true, label: 'Niere links', satz: 'Niere links, in zwei Ebenen: {}.', pflicht: 'Befund', frei: 'Freitext',
+        wenn: { feld: 's_organe', ist: 'nl' },
+        werte: [{ k: 'laenge', l: 'Länge', e: 'cm', v: 'Länge {} cm', zahl: true }, { k: 'parenchym', l: 'Parenchym', e: 'mm', v: 'Parenchymsaum {} mm', zahl: true }],
+        optionen: ['regelrechte Größe', 'Parenchym normal breit', 'Parenchym verschmälert', 'Parenchym echogenitätsvermehrt',
+                   'kein Harnstau', 'Harnstau I°', 'Harnstau II°', 'Harnstau III°', 'Zyste', 'Konkrement', 'Raumforderung', 'Schrumpfniere'] },
+      { id: 's_blase', typ: 'chips', mehrfach: true, label: 'Harnblase', satz: 'Harnblase, in zwei Ebenen: {}.', pflicht: 'Befund', frei: 'Freitext',
+        wenn: { feld: 's_organe', ist: 'blase' },
+        werte: [{ k: 'rh', l: 'Restharn', e: 'ml', v: 'Restharn {} ml', zahl: true }],
+        optionen: ['gefüllt, glatt begrenzt', 'Wandverdickung', 'Blasenkatheter in situ', 'nicht ausreichend gefüllt'] },
+      { id: 's_leber', typ: 'chips', mehrfach: true, label: 'Leber', satz: 'Leber, in zwei Ebenen: {}.', pflicht: 'Befund', frei: 'Freitext',
+        wenn: { feld: 's_organe', ist: 'leber' },
+        optionen: ['normal groß', 'homogenes Parenchym', 'Steatosis hepatis', 'Hepatomegalie', 'gestaute Lebervenen', 'Raumforderung'] },
+      { id: 's_galle', typ: 'chips', mehrfach: true, label: 'Gallenblase', satz: 'Gallenblase, in zwei Ebenen: {}.', pflicht: 'Befund', frei: 'Freitext',
+        wenn: { feld: 's_organe', ist: 'galle' },
+        optionen: ['zartwandig', 'ohne Konkremente', 'Cholezystolithiasis', 'Wandverdickung', 'Zustand nach Cholezystektomie'] },
+      { id: 's_milz', typ: 'chips', mehrfach: true, label: 'Milz', satz: 'Milz, in zwei Ebenen: {}.', pflicht: 'Befund', frei: 'Freitext',
+        wenn: { feld: 's_organe', ist: 'milz' },
+        werte: [{ k: 'groesse', l: 'Länge', e: 'cm', v: 'Länge {} cm', zahl: true }],
+        optionen: ['normal groß', 'homogen', 'Splenomegalie'] },
+      { id: 's_pankreas', typ: 'chips', mehrfach: true, label: 'Pankreas', satz: 'Pankreas, in zwei Ebenen: {}.', pflicht: 'Befund', frei: 'Freitext',
+        wenn: { feld: 's_organe', ist: 'pankreas' },
+        optionen: ['soweit einsehbar unauffällig', 'durch Darmgas eingeschränkt beurteilbar', 'Raumforderung'] },
+      { id: 's_plr', typ: 'chips', mehrfach: true, label: 'Pleura rechts', satz: 'Pleura rechts, in zwei Ebenen: {}.', pflicht: 'Befund', frei: 'Freitext',
+        wenn: { feld: 's_organe', ist: 'plr' },
+        werte: [{ k: 'menge', l: 'Erguss ca.', e: 'ml', v: 'Erguss geschätzt {} ml', zahl: true }],
+        optionen: ['kein Erguss', 'Pleuraerguss', 'gekammert', 'Kompressionsatelektase'] },
+      { id: 's_pll', typ: 'chips', mehrfach: true, label: 'Pleura links', satz: 'Pleura links, in zwei Ebenen: {}.', pflicht: 'Befund', frei: 'Freitext',
+        wenn: { feld: 's_organe', ist: 'pll' },
+        werte: [{ k: 'menge', l: 'Erguss ca.', e: 'ml', v: 'Erguss geschätzt {} ml', zahl: true }],
+        optionen: ['kein Erguss', 'Pleuraerguss', 'gekammert', 'Kompressionsatelektase'] },
+      { id: 's_aszites', typ: 'chips', mehrfach: true, label: 'Aszites', satz: 'Abdomen auf Aszites, in zwei Ebenen: {}.', pflicht: 'Befund', frei: 'Freitext',
+        wenn: { feld: 's_organe', ist: 'aszites' },
+        optionen: ['kein Aszites', 'geringer Aszites', 'mäßiger Aszites', 'ausgeprägter Aszites', 'punktionswürdig'] },
+      { id: 's_beurteilung', typ: 'text', mehrzeilig: true, label: 'Beurteilung', satz: 'Beurteilung: {}.' },
+
+      /* Duplex Nierenarterien */
+      { typ: 'gruppe', label: 'Duplex der Nierenarterien mit Frequenzspektrum', absatz: true, wenn: { feld: 'module', ist: 'duplex' } },
+      { typ: 'fest', satz: 'Duplexsonographie der Nierenarterien mit Frequenzspektrumanalyse persönlich durchgeführt.' },
+      { id: 'd_werte', typ: 'werte', label: 'Messwerte', satz: '{}.',
+        werte: [{ k: 'ri_r', l: 'RI rechts', v: 'Resistenzindex rechts {}', pflicht: 'RI rechts', zahl: true },
+                { k: 'ri_l', l: 'RI links', v: 'links {}', pflicht: 'RI links', zahl: true },
+                { k: 'v_r', l: 'Vmax rechts', e: 'cm/s', v: 'Vmax rechts {} cm/s', zahl: true },
+                { k: 'v_l', l: 'Vmax links', e: 'cm/s', v: 'Vmax links {} cm/s', zahl: true }] },
+      { id: 'd_beurteilung', typ: 'chips', mehrfach: true, label: 'Beurteilung', satz: 'Beurteilung: {}.', frei: 'Freitext',
+        optionen: ['kein Hinweis auf eine hämodynamisch relevante Nierenarterienstenose', 'Verdacht auf Nierenarterienstenose rechts',
+                   'Verdacht auf Nierenarterienstenose links', 'erhöhte intrarenale Widerstandsindizes'] },
+
+      /* Shunt-Duplex */
+      { typ: 'gruppe', label: 'Shunt-Duplex', absatz: true, wenn: { feld: 'module', ist: 'shunt' } },
+      { typ: 'fest', satz: 'Duplexsonographie des Dialyseshunts persönlich durchgeführt.' },
+      { id: 'sh_typ', typ: 'chips', label: 'Shunttyp', satz: 'Shunttyp: {}.', pflicht: 'Shunttyp', frei: 'Freitext',
+        optionen: ['radiocephale Unterarmfistel', 'brachiocephale Oberarmfistel', 'brachiobasilische Oberarmfistel', 'Prothesenshunt'] },
+      { id: 'sh_seite', typ: 'chips', label: 'Seite', satz: 'Seite: {}.', optionen: ['rechts', 'links'] },
+      { id: 'sh_fluss', typ: 'werte', label: 'Flussvolumen', satz: 'Flussvolumen: {}.', pflicht: 'Flussvolumen',
+        werte: [{ k: 'q', l: 'Fluss', e: 'ml/min', v: '{} ml/min', zahl: true }] },
+      { id: 'sh_stenose', typ: 'chips', mehrfach: true, label: 'Stenosen', satz: 'Stenosen: {}.', pflicht: 'Stenosen', frei: 'Lokalisation / Grad',
+        optionen: ['keine hämodynamisch relevante Stenose', 'Stenose im Anastomosenbereich', 'Stenose im venösen Schenkel'] },
+      { id: 'sh_aneurysma', typ: 'chips', mehrfach: true, label: 'Aneurysmen', satz: 'Aneurysmen: {}.', pflicht: 'Aneurysmen', frei: 'Lokalisation / Größe',
+        optionen: ['kein Aneurysma', 'Aneurysma'] },
+
+      /* EKG */
+      { typ: 'gruppe', label: 'EKG', absatz: true, wenn: { feld: 'module', ist: 'ekg' } },
+      { typ: 'fest', satz: 'Ruhe-EKG persönlich befundet.' },
+      { id: 'ekg_rhythmus', typ: 'chips', label: 'Rhythmus', satz: 'Rhythmus: {}.', pflicht: 'Rhythmus', frei: 'Freitext',
+        optionen: ['Sinusrhythmus', 'Vorhofflimmern', 'Vorhofflattern', 'Schrittmacherrhythmus', 'AV-Block I°'] },
+      { id: 'ekg_freq', typ: 'werte', label: 'Frequenz', satz: 'Frequenz: {}.', pflicht: 'Frequenz',
+        werte: [{ k: 'f', l: 'Frequenz', e: '/min', v: '{}/min', zahl: true }] },
+      { id: 'ekg_lage', typ: 'chips', label: 'Lagetyp', satz: 'Lagetyp: {}.', pflicht: 'Lagetyp',
+        optionen: ['überdrehter Linkstyp', 'Linkstyp', 'Indifferenztyp', 'Steiltyp', 'Rechtstyp'] },
+      { id: 'ekg_zeiten', typ: 'werte', label: 'Zeiten (optional)', satz: 'Zeiten: {}.',
+        werte: [{ k: 'pq', l: 'PQ', e: 'ms', v: 'PQ {} ms', zahl: true }, { k: 'qrs', l: 'QRS', e: 'ms', v: 'QRS {} ms', zahl: true },
+                { k: 'qtc', l: 'QTc', e: 'ms', v: 'QTc {} ms', zahl: true }] },
+      { id: 'ekg_erb', typ: 'chips', mehrfach: true, label: 'Erregungsrückbildung', satz: 'Erregungsrückbildung: {}.', pflicht: 'Erregungsrückbildung', frei: 'Freitext',
+        optionen: ['regelrecht', 'unspezifische ST-T-Veränderungen', 'ST-Senkungen', 'ST-Hebungen', 'T-Negativierungen', 'zeltförmige T-Wellen'] },
+      { id: 'ekg_frei', typ: 'text', label: 'Weitere Befunde / Beurteilung', satz: 'Beurteilung: {}.' },
+
+      /* Langzeit-Blutdruck */
+      { typ: 'gruppe', label: 'Langzeit-Blutdruck', absatz: true, wenn: { feld: 'module', ist: 'abdm' } },
+      { typ: 'fest', satz: 'Langzeit-Blutdruckmessung persönlich ausgewertet.' },
+      { id: 'abdm_werte', typ: 'werte', label: 'Mittelwerte', satz: '{}.',
+        werte: [{ k: 'tag', l: 'Tag', e: 'mmHg', v: 'Mittelwert Tag {} mmHg', pflicht: 'Mittelwert Tag', ph: '135/85' },
+                { k: 'nacht', l: 'Nacht', e: 'mmHg', v: 'Mittelwert Nacht {} mmHg', pflicht: 'Mittelwert Nacht', ph: '120/70' },
+                { k: 'gesamt', l: '24 h', e: 'mmHg', v: '24-Stunden-Mittelwert {} mmHg', ph: '130/80' }] },
+      { id: 'abdm_dip', typ: 'chips', label: 'Nächtliche Absenkung', satz: 'Nächtliche Absenkung: {}.', pflicht: 'Dipping',
+        optionen: ['normales Dipping', 'Non-Dipping', 'Reverse Dipping', 'extremes Dipping'] },
+      { id: 'abdm_bew', typ: 'text', label: 'Bewertung', satz: 'Bewertung: {}.' },
+
+      /* BGA */
+      { typ: 'gruppe', label: 'Blutgasanalyse', absatz: true, wenn: { feld: 'module', ist: 'bga' } },
+      { typ: 'fest', satz: 'Blutgasanalyse persönlich bewertet.' },
+      { id: 'bga_probe', typ: 'chips', label: 'Probe', satz: 'Probe: {}.', optionen: ['arteriell', 'venös', 'kapillär'] },
+      { id: 'bga_werte', typ: 'werte', label: 'Werte', satz: 'Werte: {}.',
+        werte: [{ k: 'ph', l: 'pH', v: 'pH {}', pflicht: 'pH', zahl: true },
+                { k: 'pco2', l: 'pCO₂', e: 'mmHg', v: 'pCO₂ {} mmHg', zahl: true },
+                { k: 'po2', l: 'pO₂', e: 'mmHg', v: 'pO₂ {} mmHg', zahl: true },
+                { k: 'hco3', l: 'HCO₃⁻', e: 'mmol/l', v: 'HCO₃⁻ {} mmol/l', zahl: true },
+                { k: 'be', l: 'BE', e: 'mmol/l', v: 'BE {} mmol/l', ph: '-4' },
+                { k: 'laktat', l: 'Laktat', e: 'mmol/l', v: 'Laktat {} mmol/l', zahl: true },
+                { k: 'k', l: 'Kalium', e: 'mmol/l', v: 'Kalium {} mmol/l', zahl: true }] },
+      { id: 'bga_bew', typ: 'chips', mehrfach: true, label: 'Bewertung', satz: 'Bewertung: {}.', pflicht: 'Bewertung', frei: 'Freitext',
+        optionen: ['ausgeglichener Säure-Basen-Haushalt', 'metabolische Azidose', 'metabolische Alkalose', 'respiratorische Azidose',
+                   'respiratorische Alkalose', 'kompensiert', 'teilkompensiert', 'Hypoxämie', 'Hyperkaliämie'] },
+
+      /* Pulsoxymetrie */
+      { typ: 'gruppe', label: 'Pulsoxymetrie', absatz: true, wenn: { feld: 'module', ist: 'pulsox' } },
+      { typ: 'fest', satz: 'Pulsoxymetrie persönlich durchgeführt und bewertet.' },
+      { id: 'po_werte', typ: 'werte', label: 'Werte', satz: '{}.',
+        werte: [{ k: 'spo2', l: 'SpO₂', e: '%', v: 'SpO₂ {} %', zahl: true }, { k: 'o2', l: 'O₂', e: 'l/min', v: 'unter {} l/min Sauerstoff', zahl: true }] },
+      { id: 'po_indikation', typ: 'text', label: 'Eigene Indikation (Pflicht)', satz: 'Indikation: {}.', pflicht: 'eigene Indikation' },
+
+      /* Urinsediment */
+      { typ: 'gruppe', label: 'Urinsediment', absatz: true, wenn: { feld: 'module', ist: 'sediment' } },
+      { typ: 'fest', satz: 'Urinsediment persönlich mikroskopiert und beurteilt.' },
+      { id: 'us_befund', typ: 'chips', mehrfach: true, label: 'Befund', satz: 'Befund: {}.', pflicht: 'Sedimentbefund', frei: 'Freitext',
+        optionen: ['ohne pathologischen Befund', 'dysmorphe Erythrozyten', 'Akanthozyten', 'isomorphe Erythrozyten', 'Leukozyten',
+                   'Erythrozytenzylinder', 'Leukozytenzylinder', 'granulierte Zylinder', 'hyaline Zylinder', 'Wachszylinder',
+                   'Bakterien', 'Kristalle'] },
+      { id: 'us_bew', typ: 'text', label: 'Beurteilung', satz: 'Beurteilung: {}.' }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- 6 */
+  { id: 'eingriffe', titel: 'Eingriffe',
+    hinweis: 'Eigener Eintrag je Eingriff.',
+    felder: [
+      { typ: 'gruppe', label: 'Eingriff' },
+      { id: 'art', typ: 'chips', label: 'Art', satz: '{}', pflicht: 'Eingriff',
+        optionen: [{ k: 'biopsie', l: 'Nierenbiopsie', a: '' }, { k: 'pleura', l: 'Pleurapunktion', a: '' },
+                   { k: 'aszites', l: 'Aszitespunktion', a: '' }, { k: 'katheter', l: 'Katheteranlage', a: '' }] },
+
+      /* Nierenbiopsie */
+      { typ: 'gruppe', label: 'Nierenbiopsie', wenn: { feld: 'art', ist: 'biopsie' } },
+      { typ: 'fest', satz: 'Nierenbiopsie persönlich durchgeführt.' },
+      { id: 'nb_aufkl', typ: 'chips', label: 'Aufklärung', satz: '{}.', pflicht: 'Aufklärung',
+        optionen: ['Aufklärung erfolgt, schriftliche Einwilligung liegt vor'] },
+      { id: 'nb_vorb', typ: 'chips', mehrfach: true, label: 'Vorbereitung', satz: '{}.', trenner: '. ',
+        optionen: ['Gerinnung und Thrombozyten geprüft', 'Blutdruck vor Punktion kontrolliert', 'Antikoagulation bzw. Thrombozytenaggregationshemmung pausiert'] },
+      { id: 'nb_seite', typ: 'chips', label: 'Seite', satz: 'Punktionsort: {}.', pflicht: 'Seite',
+        optionen: ['Niere rechts, Unterpol', 'Niere links, Unterpol', 'Transplantatniere'] },
+      { id: 'nb_technik', typ: 'chips', mehrfach: true, label: 'Technik', satz: 'Durchführung {}.',
+        optionen: ['sonographisch gesteuert', 'in Lokalanästhesie', 'in Bauchlage', 'in Rückenlage'] },
+      { id: 'nb_nadel', typ: 'werte', label: 'Nadel und Zylinder', satz: '{}.',
+        werte: [{ k: 'nadel', l: 'Nadel', v: 'Nadel: {}', ph: '16 G Biopsiepistole', breit: true },
+                { k: 'n', l: 'Zylinder', v: '{} Gewebezylinder gewonnen', pflicht: 'Anzahl Zylinder', zahl: true }] },
+      { id: 'nb_kompl', typ: 'chips', mehrfach: true, label: 'Komplikationen', satz: 'Komplikationen: {}.', pflicht: 'Komplikationen', frei: 'Freitext',
+        optionen: ['keine', 'kleines perirenales Hämatom ohne Hb-Relevanz', 'Makrohämaturie', 'vasovagale Reaktion'] },
+      { id: 'nb_nach', typ: 'chips', mehrfach: true, label: 'Nachkontrolle', satz: 'Nachkontrolle: {}.', frei: 'Freitext',
+        optionen: ['Bettruhe angeordnet', 'Kreislaufüberwachung', 'sonographische Kontrolle', 'Hb-Kontrolle', 'Urinkontrolle auf Makrohämaturie'] },
+
+      /* Pleura- / Aszitespunktion */
+      { typ: 'gruppe', label: 'Punktion', wenn: { feld: 'art', ist: ['pleura', 'aszites'] } },
+      { typ: 'fest', satz: 'Pleurapunktion persönlich durchgeführt.', wenn: { feld: 'art', ist: 'pleura' } },
+      { typ: 'fest', satz: 'Aszitespunktion persönlich durchgeführt.', wenn: { feld: 'art', ist: 'aszites' } },
+      { id: 'p_seite', typ: 'chips', label: 'Seite', satz: 'Seite: {}.', pflicht: 'Seite', wenn: { feld: 'art', ist: 'pleura' },
+        optionen: ['rechts', 'links'] },
+      { id: 'p_aufkl', typ: 'chips', label: 'Aufklärung', satz: '{}.',
+        optionen: ['Aufklärung erfolgt, Einwilligung liegt vor'] },
+      { id: 'p_indik', typ: 'chips', mehrfach: true, label: 'Indikation', satz: 'Indikation: {}.', pflicht: 'Indikation', frei: 'Freitext',
+        optionen: ['diagnostisch', 'therapeutisch zur Entlastung'] },
+      { id: 'p_sono', typ: 'chips', mehrfach: true, label: 'Sonographie', satz: '{}.', trenner: '. ',
+        optionen: ['Punktionsstelle sonographisch markiert', 'unter sonographischer Sicht punktiert'] },
+      { id: 'p_menge', typ: 'werte', label: 'Menge', satz: 'Abgelassene Menge: {}.', pflicht: 'Menge',
+        werte: [{ k: 'ml', l: 'Menge', e: 'ml', v: '{} ml', zahl: true }] },
+      { id: 'p_aussehen', typ: 'chips', mehrfach: true, label: 'Aussehen', satz: 'Aussehen: {}.', pflicht: 'Aussehen', frei: 'Freitext',
+        optionen: ['serös', 'klar', 'trüb', 'blutig', 'eitrig', 'chylös'] },
+      { id: 'p_material', typ: 'chips', mehrfach: true, label: 'Material', satz: 'Material asserviert für: {}.', frei: 'Freitext',
+        optionen: ['Zellzahl', 'Eiweiß', 'LDH', 'Glukose', 'Albumin', 'pH', 'Mikrobiologie', 'Zytologie'] },
+      { id: 'p_kompl', typ: 'chips', mehrfach: true, label: 'Komplikationen', satz: 'Komplikationen: {}.', frei: 'Freitext',
+        optionen: ['keine', 'Kreislaufreaktion', 'Hustenreiz', 'Punktionsblutung'] },
+
+      /* Katheteranlage */
+      { typ: 'gruppe', label: 'Katheteranlage', wenn: { feld: 'art', ist: 'katheter' } },
+      { id: 'kt_typ', typ: 'chips', label: 'Katheter', satz: 'Anlage {} persönlich durchgeführt.', pflicht: 'Kathetertyp',
+        optionen: [['Shaldon', 'eines Shaldon-Katheters'], ['Demers (getunnelt)', 'eines getunnelten Dialysekatheters (Demers)'], ['ZVK', 'eines zentralvenösen Katheters']] },
+      { id: 'kt_aufkl', typ: 'chips', label: 'Aufklärung', satz: '{}.',
+        optionen: ['Aufklärung erfolgt, Einwilligung liegt vor'] },
+      { id: 'kt_indik', typ: 'chips', mehrfach: true, label: 'Indikation', satz: 'Indikation: {}.', pflicht: 'Indikation', frei: 'Freitext',
+        optionen: ['akute Dialysepflicht', 'Shuntversagen', 'Plasmapherese', 'Katecholamintherapie', 'kein peripherer Zugang'] },
+      { id: 'kt_ort', typ: 'chips', label: 'Ort', satz: 'Punktionsort: {}.', pflicht: 'Ort',
+        optionen: ['V. jugularis interna rechts', 'V. jugularis interna links', 'V. femoralis rechts', 'V. femoralis links',
+                   'V. subclavia rechts', 'V. subclavia links'] },
+      { id: 'kt_technik', typ: 'chips', mehrfach: true, label: 'Technik', satz: 'Durchführung {}.',
+        optionen: ['unter sonographischer Führung', 'in Seldinger-Technik', 'unter sterilen Kautelen', 'in Lokalanästhesie'] },
+      { id: 'kt_laenge', typ: 'werte', label: 'Katheterlänge', satz: '{}.',
+        werte: [{ k: 'cm', l: 'Länge', e: 'cm', v: 'Katheterlänge {} cm', zahl: true }] },
+      { id: 'kt_lage', typ: 'chips', mehrfach: true, label: 'Lagekontrolle', satz: 'Lagekontrolle: {}.', pflicht: 'Lagekontrolle', frei: 'Freitext',
+        optionen: ['Röntgen-Thorax mit regelrechter Lage, kein Pneumothorax', 'intrakardiale EKG-Ableitung', 'sonographisch', 'bei femoraler Lage nicht erforderlich'] },
+      { id: 'kt_kompl', typ: 'chips', mehrfach: true, label: 'Komplikationen', satz: 'Komplikationen: {}.', pflicht: 'Komplikationen', frei: 'Freitext',
+        optionen: ['keine', 'arterielle Fehlpunktion, komprimiert', 'Hämatom', 'Pneumothorax'] }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- 7 */
+  { id: 'dialyse', titel: 'Dialyse',
+    hinweis: 'Eigener Eintrag je Sitzung.',
+    felder: [
+      { typ: 'fest', satz: 'Sitzung ärztlich betreut.' },
+      { typ: 'gruppe', label: 'Verfahren' },
+      { id: 'verf', typ: 'chips', label: 'Verfahren', satz: 'Verfahren: {}.', pflicht: 'Verfahren',
+        optionen: [{ k: 'hd', l: 'HD', a: 'Hämodialyse' }, { k: 'hdf', l: 'HDF', a: 'Hämodiafiltration' }, { k: 'hf', l: 'HF', a: 'Hämofiltration' },
+                   { k: 'pe', l: 'Plasmapherese', a: 'Plasmapherese' }, { k: 'pd', l: 'PD', a: 'Peritonealdialyse' }] },
+      { typ: 'gruppe', label: 'Gewicht und Ultrafiltration' },
+      { id: 'gewicht', typ: 'werte', label: 'Gewicht / UF-Ziel', satz: '{}.', pflicht: 'Gewicht oder UF-Ziel',
+        pflichtWenn: { feld: 'verf', ist: ['hd', 'hdf', 'hf'] },
+        werte: [{ k: 'vor', l: 'Gewicht vor', e: 'kg', v: 'Gewicht vor der Sitzung {} kg', zahl: true },
+                { k: 'nach', l: 'Gewicht nach', e: 'kg', v: 'Gewicht nach der Sitzung {} kg', zahl: true },
+                { k: 'uf', l: 'UF-Ziel', e: 'ml', v: 'UF-Ziel {} ml', zahl: true }] },
+      { id: 'param', typ: 'werte', label: 'Behandlungsparameter (optional)', satz: 'Parameter: {}.',
+        wenn: { feld: 'verf', ist: ['hd', 'hdf', 'hf', 'pe'] },
+        werte: [{ k: 'dauer', l: 'Dauer', e: 'h', v: 'Behandlungsdauer {} Stunden', zahl: true },
+                { k: 'qb', l: 'Blutfluss', e: 'ml/min', v: 'Blutfluss {} ml/min', zahl: true }] },
+      { id: 'pe', typ: 'werte', label: 'Plasmapherese', satz: '{}.', wenn: { feld: 'verf', ist: 'pe' },
+        werte: [{ k: 'vol', l: 'Austauschvolumen', e: 'ml', v: 'Austauschvolumen {} ml', zahl: true }] },
+      { id: 'pe_subst', typ: 'chips', mehrfach: true, label: 'Substitution', satz: 'Substitution: {}.', wenn: { feld: 'verf', ist: 'pe' }, frei: 'Freitext',
+        optionen: ['Humanalbumin 5 %', 'Frischplasma'] },
+      { id: 'pd', typ: 'chips', mehrfach: true, label: 'Peritonealdialyse', satz: '{}.', trenner: ', ', wenn: { feld: 'verf', ist: 'pd' }, frei: 'Freitext',
+        optionen: ['CAPD', 'APD', 'Dialysat klar', 'Dialysat trüb', 'Austrittsstelle reizlos'] },
+      { typ: 'gruppe', label: 'Blutdruckverlauf' },
+      { id: 'rr', typ: 'chips', mehrfach: true, label: 'Blutdruck', satz: 'Blutdruckverlauf: {}.', frei: 'Freitext',
+        werte: [{ k: 'beginn', l: 'Beginn', e: 'mmHg', v: 'zu Beginn {} mmHg', ph: '150/85' },
+                { k: 'ende', l: 'Ende', e: 'mmHg', v: 'am Ende {} mmHg', ph: '130/80' }],
+        optionen: ['stabil', 'intradialytische Hypotonie', 'hypertensive Werte'] },
+      { typ: 'gruppe', label: 'Zugang' },
+      { id: 'zugang', typ: 'chips', label: 'Zugang', satz: 'Zugang: {}.', frei: 'Lokalisation',
+        optionen: ['AV-Fistel', 'Prothesenshunt', 'Demers-Katheter', 'Shaldon-Katheter', 'PD-Katheter'] },
+      { id: 'zugang_st', typ: 'chips', mehrfach: true, label: 'Zugangsbefund', satz: '{}.', trenner: ', ',
+        optionen: ['Punktion problemlos', 'Blutfluss ausreichend', 'Katheter frei durchgängig', 'Austrittsstelle reizlos'] },
+      { typ: 'gruppe', label: 'Verlauf und Anordnungen' },
+      { id: 'verlauf', typ: 'chips', mehrfach: true, label: 'Verlauf / Komplikationen', satz: 'Verlauf: {}.', pflicht: 'Verlauf', frei: 'Freitext',
+        optionen: ['komplikationslos', 'Muskelkrämpfe', 'Blutdruckabfall, mit Volumengabe behandelt', 'Gerinnung im System', 'Zugangsprobleme', 'Übelkeit'] },
+      { id: 'anordnung', typ: 'text', mehrzeilig: true, label: 'Anordnungen', satz: 'Anordnungen: {}.' }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- 8 */
+  { id: 'entlassung', titel: 'Entlassung',
+    hinweis: 'In den letzten 24 Stunden vor Entlassung ist nur abrechenbar, was Chefarzt oder Vertreterin persönlich erbringen.',
+    felder: [
+      { typ: 'gruppe', label: 'Bausteine' },
+      { id: 'teile', typ: 'chips', mehrfach: true, label: 'Was wurde erbracht?', satz: '{}',
+        optionen: [{ k: 'gespraech', l: 'Abschlussgespräch', a: '' }, { k: 'untersuchung', l: 'Entlassuntersuchung', a: '' },
+                   { k: 'brief', l: 'Ausführlicher Arztbrief', a: '' }] },
+
+      { typ: 'gruppe', label: 'Abschlussgespräch', absatz: true, wenn: { feld: 'teile', ist: 'gespraech' } },
+      { typ: 'fest', satz: 'Abschlussgespräch persönlich geführt.' },
+      { id: 'g_partner', typ: 'chips', mehrfach: true, label: 'Gesprächspartner', satz: 'Gesprächspartner: {}.', pflicht: 'Gesprächspartner', frei: 'Weitere',
+        optionen: ['{der Patient}', 'Angehörige', 'gesetzliche Betreuung'] },
+      { id: 'g_inhalt', typ: 'chips', mehrfach: true, label: 'Inhalt', satz: 'Inhalt: {}.', pflicht: 'Inhalt', frei: 'Freitext',
+        optionen: ['Befunde und Diagnosen erläutert', 'Medikationsplan besprochen', 'weiteres Dialyseregime', 'Warnzeichen',
+                   'Kontrolltermine', 'Trinkmenge und Ernährung'] },
+      { id: 'g_dauer', typ: 'werte', label: 'Dauer', satz: 'Dauer: {}.', pflicht: 'Dauer in Minuten',
+        werte: [{ k: 'min', l: 'Minuten', v: '{} Minuten', zahl: true }] },
+
+      { typ: 'gruppe', label: 'Entlassuntersuchung', absatz: true, wenn: { feld: 'teile', ist: 'untersuchung' } },
+      { typ: 'fest', satz: 'Entlassuntersuchung persönlich durchgeführt.' },
+      { id: 'u_befund', typ: 'chips', mehrfach: true, label: 'Befund', satz: 'Befund: {}.', pflicht: 'Befund', frei: 'Freitext',
+        optionen: ['Allgemeinzustand gebessert', 'kardiopulmonal kompensiert', 'keine Ödeme', 'Shunt mit tastbarem Schwirren',
+                   'Punktionsstelle reizlos'] },
+      { id: 'u_fit', typ: 'chips', label: 'Entlassfähig', satz: '{}.', optionen: ['Entlassfähigkeit festgestellt'] },
+
+      { typ: 'gruppe', label: 'Arztbrief', absatz: true, wenn: { feld: 'teile', ist: 'brief' } },
+      { typ: 'fest', satz: 'Ausführlicher Arztbrief mit epikritischer Bewertung verfasst.' },
+      { id: 'b_epikrise', typ: 'text', mehrzeilig: true, label: 'Epikritische Schwerpunkte (optional)', satz: 'Epikritische Schwerpunkte: {}.' }
+    ]
+  }
+  ]
+};
+
+/* =====================================================================
+   KONTROLLKASTEN — wird NUR angezeigt, NIE kopiert
+   ===================================================================== */
+var GOAE = {
+  visite:     'Nr. 45 – Visite: täglich, persönlich',
+  zweit:      'Nr. 46 – Zweitvisite: nur mit Anlass',
+  ganz:       'Nr. 8 – Ganzkörperstatus: nicht neben Visite, nicht neben 5, 6, 7',
+  organ7:     'Nr. 7 – Haut, Brust-, Bauch- oder Stütz- und Bewegungsorgane',
+  organ6:     'Nr. 6 – Nieren/Harnwege oder Gefäßstatus',
+  symptom:    'Nr. 5 – Symptombezogene Untersuchung',
+  beratung:   'Nr. 1 – Beratung',
+  eingehend:  'Nr. 3 – Eingehende Beratung: mind. 10 min, nur allein oder mit 5–8',
+  angeh:      'Nr. 4 – Angehörigengespräch/Fremdanamnese: 1× je Behandlungsfall',
+  eroert:     'Nr. 34 – Erörterung schwere Erkrankung: mind. 20 min, höchstens 2× in 6 Monaten, nicht neben 1, 3, 4, 15',
+  konsil:     'Nr. 60 – Konsil: nur mit liquidationsberechtigtem Arzt anderer Abteilung',
+  brief:      'Nr. 75 – Arztbrief mit epikritischer Bewertung',
+  sono:       'Nr. 410 erstes Organ, Nr. 420 je weiteres Organ (höchstens 3×); Nieren zählen als zwei Organe',
+  duplex:     'Nr. 401/404 – Zuschläge zur Sonographie (Duplex/Frequenzspektrum)',
+  biopsie:    'Nr. 315 – Nierenbiopsie',
+  punktion:   'Nr. 307 – Pleura- oder Aszitespunktion',
+  ekg:        'Nr. 651 – EKG',
+  abdm:       'Nr. 654 – Langzeit-Blutdruck',
+  bga:        'Nr. 3710 – Blutgasanalyse',
+  pulsox:     'Nr. 602 – Pulsoxymetrie: neben BGA nur mit eigener Indikation',
+  sediment:   'Nr. 3653 – Urinsediment',
+  dialyse:    'Nr. 792 – HD, HDF, HF, Plasmapherese je Sitzung',
+  pd:         'Nr. 793 – PD',
+  shunt:      'Shunt-Duplex: ungeprüft – mit PVS klären',
+  katheter:   'Katheteranlage: ungeprüft – mit PVS klären',
+  neben45:    'Neben der Visite sind die Nummern 1, 3, 4, 5, 6, 7, 8 und 15 nicht berechnungsfähig.',
+  h24:        'In den ersten und letzten 24 Stunden gelten die Nummern 1–62 nur, wenn Chefarzt oder ständige Vertreterin persönlich tätig waren.',
+  personVisite: 'Abrechenbar nur durch Chefarzt oder ständige Vertreterin, nicht durch den Wochenend-Oberarzt.',
+  befundbericht: 'Ein einfacher Befundbericht reicht nicht.'
+};
+</script>
+<style>
+:root {
+  --bg: #f3f4f6; --card: #ffffff; --ink: #1f2933; --muted: #5f6b7a; --line: #d5dae1;
+  --accent: #1d4e89; --accent-soft: #e3ecf7; --accent-ink: #ffffff;
+  --mark: #fff176; --warn-bg: #fff4e0; --warn-line: #e6a23c; --warn-ink: #7a4b00;
+  --ok-bg: #e7f5ec; --ok-ink: #1e6b3a; --grey: #eceef1;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.45; }
+a { color: var(--accent); }
+header.kopf { background: var(--accent); color: #fff; padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+header.kopf h1 { font-size: 1.3rem; margin: 0; flex: 1 1 auto; }
+header.kopf .links a { color: #fff; opacity: .9; font-size: .88rem; margin-left: 14px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); }
+.geschlecht { display: flex; gap: 6px; align-items: center; background: rgba(255,255,255,.12); border-radius: 12px; padding: 5px 8px; }
+.geschlecht span { font-size: .85rem; margin-right: 4px; }
+.geschlecht button { font: inherit; font-size: .95rem; border: 2px solid #fff; background: transparent; color: #fff; border-radius: 9px; padding: 7px 14px; cursor: pointer; }
+.geschlecht button.an { background: #fff; color: var(--accent); font-weight: 700; }
+.geschlecht.offen { outline: 3px solid var(--mark); }
+nav.reiter { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+nav.reiter button { font: inherit; font-size: .95rem; padding: 10px 14px; border: 1px solid var(--line); background: #fff; border-radius: 10px; cursor: pointer; color: var(--ink); }
+nav.reiter button.an { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+main { max-width: 1400px; margin: 0 auto; padding: 14px; }
+.tab { display: none; }
+.tab.an { display: block; }
+.oben-hinweis { background: var(--warn-bg); border-left: 5px solid var(--warn-line); color: var(--warn-ink); padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-weight: 600; }
+.raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 960px) { .raster { grid-template-columns: minmax(0, 1fr); } }
+.links-spalte { display: flex; flex-direction: column; gap: 12px; }
+.gruppe { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.gruppe > h3 { margin: 0 0 8px; font-size: 1rem; color: var(--accent); }
+.feld { margin: 8px 0 12px; }
+.feld:last-child { margin-bottom: 2px; }
+.feld > .flabel { display: block; font-size: .85rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+.feld > .flabel .pfl { color: #b25d00; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { font: inherit; font-size: .95rem; min-height: 42px; padding: 8px 14px; border: 1.5px solid #b9c2ce; background: #fff; color: var(--ink); border-radius: 22px; cursor: pointer; text-align: left; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+input.txt, textarea.txt { font: inherit; font-size: .95rem; width: 100%; padding: 9px 11px; border: 1.5px solid #b9c2ce; border-radius: 9px; background: #fff; color: var(--ink); }
+textarea.txt { min-height: 70px; resize: vertical; }
+input.txt:focus, textarea.txt:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.frei { margin-top: 7px; }
+.werte { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 7px; }
+.wert { display: flex; align-items: center; gap: 6px; }
+.wert label { font-size: .88rem; color: var(--muted); }
+.wert input { font: inherit; font-size: .95rem; width: 92px; padding: 8px 9px; border: 1.5px solid #b9c2ce; border-radius: 9px; }
+.wert input.breit { width: 210px; }
+.wert .einheit { font-size: .85rem; color: var(--muted); }
+.feldwarn { margin-top: 6px; background: var(--warn-bg); color: var(--warn-ink); border-left: 4px solid var(--warn-line); padding: 6px 10px; border-radius: 6px; font-size: .88rem; font-weight: 600; }
+.zaehler { margin-top: 6px; font-size: .88rem; color: var(--muted); }
+.hinweis-links { background: var(--accent-soft); padding: 8px 11px; border-radius: 8px; font-size: .9rem; margin: 4px 0 10px; }
+.status { border-radius: 12px; padding: 10px 14px; font-weight: 600; }
+.status.offen { background: var(--warn-bg); color: var(--warn-ink); border-left: 5px solid var(--warn-line); }
+.status.ok { background: var(--ok-bg); color: var(--ok-ink); border-left: 5px solid #3c9a5f; }
+.rechts-spalte { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 960px) { .rechts-spalte { position: static; } }
+.vorschau-karte { background: var(--card); border: 2px solid var(--accent); border-radius: 12px; overflow: hidden; }
+.leiste { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: var(--accent-soft); flex-wrap: wrap; }
+.leiste strong { flex: 1; color: var(--accent); }
+.btn { font: inherit; font-size: .95rem; font-weight: 700; padding: 10px 18px; border-radius: 10px; cursor: pointer; border: 2px solid var(--accent); }
+.btn.haupt { background: var(--accent); color: #fff; }
+.btn.neben { background: #fff; color: var(--accent); }
+.btn.klein { padding: 6px 12px; font-size: .88rem; }
+.vorschau { white-space: pre-wrap; word-wrap: break-word; padding: 14px 16px; min-height: 220px; max-height: 62vh; overflow-y: auto;
+  font-family: Consolas, "Courier New", monospace; font-size: .95rem; line-height: 1.55; outline: none; }
+.vorschau:focus { background: #fbfcfe; }
+.vorschau mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2px; }
+.vorschau:empty::before { content: "Noch nichts ausgewählt."; color: #9aa4b1; }
+.banner { background: var(--warn-bg); color: var(--warn-ink); border-top: 1px solid var(--warn-line); padding: 9px 12px; font-size: .9rem; display: none; gap: 10px; align-items: center; flex-wrap: wrap; }
+.banner.an { display: flex; }
+.banner span { flex: 1 1 220px; }
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: #1e6b3a; color: #fff; padding: 12px 22px; border-radius: 10px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+.toast.an { opacity: 1; }
+.kontrolle { background: #e4e6ea; border: 1px solid #c9ced6; border-radius: 12px; padding: 12px 14px; color: #39424e; font-size: .9rem; }
+.kontrolle h4 { margin: 0 0 8px; font-size: .9rem; text-transform: uppercase; letter-spacing: .03em; color: #555f6c; }
+.kontrolle ul { margin: 0; padding-left: 18px; }
+.kontrolle li { margin: 3px 0; }
+.kontrolle li.warn { color: #8a3b00; font-weight: 700; list-style: "⚠ "; }
+.kontrolle li.ok { color: #1e6b3a; font-weight: 600; list-style: "✓ "; }
+.kontrolle .titel { font-weight: 700; margin: 8px 0 2px; }
+.kontrolle .titel:first-of-type { margin-top: 0; }
+footer { max-width: 1400px; margin: 10px auto 30px; padding: 0 14px; font-size: .8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <h1>Textbausteine iMedOne</h1>
+  <div class="geschlecht offen" id="geschlecht" role="group" aria-label="Patientin oder Patient">
+    <span>Im Text:</span>
+    <button type="button" data-g="w">die Patientin</button>
+    <button type="button" data-g="m">der Patient</button>
+  </div>
+  <div class="links"><a href="index.html">Nephro-Tool</a><a href="goae.html">GOÄ-Abrechnung</a></div>
+</header>
+
+<nav class="reiter" id="reiter"></nav>
+<main id="inhalt"></main>
+<div class="toast" id="toast">In die Zwischenablage kopiert ✓</div>
+
+<footer>Keine Speicherung: Eingaben bleiben nur in diesem Browserfenster und sind nach dem Neuladen gelöscht. Keine Netzwerkanfragen. Der graue Kasten wird nie kopiert.</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var REITER = BAUSTEINE.reiter;
+  var geschlecht = null;          // 'w' | 'm' | null
+  var ZUSTAND = {};               // je Reiter: { v: {}, bearbeitet: false, bestaetigt: false }
+  var aktiv = REITER[0].id;
+  var PH_RE = /\[[^\[\]\n]*…\]/g;
+
+  /* ---------- Hilfen ---------- */
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function ph(name) { return '[' + name + ' …]'; }
+  function fill(satz, wert) { return satz.indexOf('{}') >= 0 ? satz.replace('{}', wert) : satz; }
+  function opt(o) {
+    if (typeof o === 'string') return { k: o, l: o, a: o };
+    if (Array.isArray(o)) return { k: o[0], l: o[0], a: o[1] };
+    return { k: o.k, l: o.l, a: o.a === undefined ? o.l : o.a };
+  }
+  function geschl(s) {
+    var map = BAUSTEINE.patient;
+    Object.keys(map).forEach(function (tok) {
+      var ers = geschlecht === 'w' ? map[tok][0] : geschlecht === 'm' ? map[tok][1] : ph('Patientin/Patient');
+      s = s.split(tok).join(ers);
+    });
+    return s;
+  }
+  function labelText(s) { // nur Anzeige links
+    var map = BAUSTEINE.patient;
+    Object.keys(map).forEach(function (tok) {
+      var ers = geschlecht === 'w' ? map[tok][0] : geschlecht === 'm' ? map[tok][1] : map[tok][0] + '/' + map[tok][1];
+      s = s.split(tok).join(ers);
+    });
+    return s;
+  }
+  function dezimal(s) { return String(s).trim().replace(/(\d)\.(\d)/g, '$1,$2'); }
+  function zahl(s) { var n = parseFloat(String(s).replace(',', '.')); return isNaN(n) ? null : n; }
+
+  /* ---------- Vorbereitung ---------- */
+  REITER.forEach(function (t) {
+    var grp = null;
+    t._index = {};
+    t.felder.forEach(function (f) {
+      if (f.typ === 'gruppe') { grp = f; f._gruppe = null; }
+      else { f._gruppe = grp; }
+      if (f.id) t._index[f.id] = f;
+    });
+    ZUSTAND[t.id] = { v: {}, bearbeitet: false, bestaetigt: false };
+  });
+
+  /* ---------- Werte & Bedingungen ---------- */
+  function st(t) { return ZUSTAND[t.id].v; }
+  function feldAktiv(t, f) {
+    if (f._gruppe && f._gruppe.wenn && !bed(t, f._gruppe.wenn)) return false;
+    if (f.wenn && !bed(t, f.wenn)) return false;
+    return true;
+  }
+  function wert(t, id) {
+    var f = t._index[id];
+    if (!f || !feldAktiv(t, f)) return f && f.typ === 'chips' ? [] : '';
+    var v = st(t)[id];
+    if (f.typ === 'chips') return v || [];
+    return v || '';
+  }
+  function leer(t, id) {
+    var f = t._index[id];
+    if (!f || !feldAktiv(t, f)) return true;
+    var s = st(t);
+    if (f.typ === 'chips') {
+      if ((s[id] || []).length) return false;
+      if ((s[id + '#frei'] || '').trim()) return false;
+      return !(f.werte || []).some(function (w) { return (s[id + '.' + w.k] || '').trim(); });
+    }
+    if (f.typ === 'text') return !(s[id] || '').trim();
+    if (f.typ === 'werte') return !f.werte.some(function (w) { return (s[id + '.' + w.k] || '').trim(); });
+    return true;
+  }
+  function bed(t, c) {
+    if (!c) return true;
+    if (c.oder) return c.oder.some(function (x) { return bed(t, x); });
+    if (c.und) return c.und.every(function (x) { return bed(t, x); });
+    if (c.nicht) return !bed(t, c.nicht);
+    if (c.leer) return c.leer.every(function (id) { return leer(t, id); });
+    if (c.feld) {
+      if (c.gesetzt) return !leer(t, c.feld);
+      var v = wert(t, c.feld), soll = [].concat(c.ist);
+      if (Array.isArray(v)) return v.some(function (x) { return soll.indexOf(x) >= 0; });
+      return soll.indexOf(v) >= 0;
+    }
+    return true;
+  }
+  function pflichtAktiv(t, f) { return !!f.pflicht && (!f.pflichtWenn || bed(t, f.pflichtWenn)); }
+
+  /* ---------- Text erzeugen ---------- */
+  function werteTeile(t, f, mitPflicht) {
+    var s = st(t), teile = [];
+    (f.werte || []).forEach(function (w) {
+      var v = dezimal(s[f.id + '.' + w.k] || '');
+      if (v) teile.push(fill(w.v, v));
+      else if (w.pflicht && mitPflicht) teile.push(fill(w.v, ph(w.pflicht)));
+    });
+    return teile;
+  }
+  function zeile(t, f) {
+    var s = st(t), pfl = pflichtAktiv(t, f);
+    if (f.typ === 'fest') return f.satz;
+    if (f.typ === 'chips') {
+      var sel = s[f.id] || [], items = werteTeile(t, f, false), gewaehlt = false;
+      if (items.length) gewaehlt = true;
+      f.optionen.map(opt).forEach(function (o) {
+        if (sel.indexOf(o.k) >= 0) { gewaehlt = true; if (o.a) items.push(o.a); }
+      });
+      var frei = (s[f.id + '#frei'] || '').trim();
+      if (frei) { items.push(frei); gewaehlt = true; }
+      if (!gewaehlt) return pfl ? fill(f.satz || '{}', ph(f.pflicht)) : '';
+      if (!items.length) return '';
+      return fill(f.satz || '{}', items.join(f.trenner || ', '));
+    }
+    if (f.typ === 'text') {
+      var tx = (s[f.id] || '').split(/\n+/).map(function (x) { return x.trim().replace(/[.;,]+$/, ''); })
+                 .filter(Boolean).join('; ');
+      if (!tx) return pfl ? fill(f.satz, ph(f.pflicht)) : '';
+      return fill(f.satz, tx);
+    }
+    if (f.typ === 'werte') {
+      var hatWert = f.werte.some(function (w) { return (s[f.id + '.' + w.k] || '').trim(); });
+      var inPfl = f.werte.some(function (w) { return w.pflicht; });
+      if (!hatWert && !pfl && !(inPfl && (!f.pflichtWenn || bed(t, f.pflichtWenn)))) return '';
+      var teile = werteTeile(t, f, !f.pflichtWenn || bed(t, f.pflichtWenn));
+      if (!teile.length) return pfl ? fill(f.satz, ph(f.pflicht)) : '';
+      return fill(f.satz, teile.join(f.verbinder || ', '));
+    }
+    return '';
+  }
+  function aufraeumen(z) {
+    z = z.replace(/\s+/g, ' ').trim()
+         .replace(/\.(\s*\.)+/g, '.').replace(/([!?:;,])\./g, '$1').replace(/\s+([.,:;])/g, '$1');
+    if (z && z.charAt(0) !== '[') z = z.charAt(0).toUpperCase() + z.slice(1);
+    return z;
+  }
+  function erzeugen(t) {
+    var absaetze = [[]], letzteGruppe;
+    t.felder.forEach(function (f) {
+      if (f.typ === 'gruppe' || f.typ === 'hinweis') return;
+      if (!feldAktiv(t, f)) return;
+      var z = zeile(t, f);
+      if (!z) return;
+      z = aufraeumen(geschl(z));
+      if (!z) return;
+      var neu = (f.absatz) || (f._gruppe && f._gruppe.absatz && f._gruppe !== letzteGruppe);
+      if (neu && absaetze[absaetze.length - 1].length) absaetze.push([]);
+      absaetze[absaetze.length - 1].push(z);
+      letzteGruppe = f._gruppe;
+    });
+    return absaetze.filter(function (a) { return a.length; }).map(function (a) { return a.join('\n'); }).join('\n\n');
+  }
+
+  /* ---------- Prüfungen ---------- */
+  var VERBOTEN = [
+    { re: /(^|[^\d,])(0?[1-9]|[12]\d|3[01])\.\s?(0?[1-9]|1[0-2])\.(\d{2,4})?/, text: 'Datum' },
+    { re: /\b\d{4}-\d{2}-\d{2}\b|\b(0?[1-9]|[12]\d|3[01])\/(0?[1-9]|1[0-2])\/\d{2,4}\b/, text: 'Datum' },
+    { re: /\b\d{1,2}\.\s?(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b/i, text: 'Datum' },
+    { re: /\b(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b/i, text: 'Wochentag' },
+    { re: /\b\d{1,2}[:.]\d{2}\s*Uhr\b|\b\d{1,2}:\d{2}\b|\bUhr\b/i, text: 'Uhrzeit' },
+    { re: /GO[ÄA]/i, text: 'GOÄ' },
+    { re: /\bNr\.?\s*\d|\bNummer\s*\d|\bZiffer/i, text: 'Ziffernangabe' }
+  ];
+  function verbotenIn(text) {
+    var treffer = [];
+    VERBOTEN.forEach(function (v) { if (v.re.test(text) && treffer.indexOf(v.text) < 0) treffer.push(v.text); });
+    return treffer;
+  }
+  window.__textbausteinePruefung = verbotenIn;
+
+  /* ---------- Kontrollkasten-Logik (nur Anzeige) ---------- */
+  function einzel(t, id) { var v = wert(t, id); return Array.isArray(v) ? (v[0] || '') : v; }
+  function minuten(t, id) { return zahl(st(t)[id + '.min'] || ''); }
+  var PFLICHTABSCHNITTE = [
+    { k: 'haut', l: 'Haut und sichtbare Schleimhäute', felder: ['haut'] },
+    { k: 'brust', l: 'Brustorgane (Herz und Lunge auskultiert und perkutiert, Blutdruck)', felder: ['brust_ap', 'herz', 'lunge', 'rr'] },
+    { k: 'bauch', l: 'Bauchorgane', felder: ['bauch'] },
+    { k: 'bewegung', l: 'Stütz- und Bewegungsorgane', felder: ['bewegung'] },
+    { k: 'neuro', l: 'Orientierende neurologische Untersuchung', felder: ['neuro'] }
+  ];
+  function fehlendeAbschnitte(t) {
+    var s = st(t);
+    return PFLICHTABSCHNITTE.filter(function (a) {
+      return a.felder.some(function (id) {
+        if (id === 'rr') return !(s['rr.rr'] || '').trim();
+        return leer(t, id);
+      });
+    }).map(function (a) { return a.l; });
+  }
+
+  var KONTROLLE = {
+    aufnahme: function (t) {
+      var k = [], m = minuten(t, 'dauer');
+      k.push(['titel', 'Der Text stützt']);
+      if (m !== null && m >= 10) k.push(['', GOAE.eingehend]); else k.push(['', GOAE.beratung + (m === null ? '; ab 10 min: ' + GOAE.eingehend : '')]);
+      if (m !== null && m < 10) k.push(['warn', 'Dauer unter 10 Minuten: nur Beratung (Nr. 1), keine eingehende Beratung (Nr. 3).']);
+      k.push(['', 'Aufnahmeuntersuchung im Reiter „Körperliche Untersuchung“ dokumentieren (Nr. 5–8).']);
+      k.push(['titel', 'Voraussetzungen und Kollisionen']);
+      k.push(['', GOAE.h24]);
+      k.push(['', GOAE.neben45 + ' Deshalb eigener Eintrag, nicht zusammen mit der Visite.']);
+      return k;
+    },
+    untersuchung: function (t) {
+      var k = [], modus = einzel(t, 'modus'), organ = einzel(t, 'organ');
+      k.push(['titel', 'Der Text stützt']);
+      if (!modus) k.push(['', 'Je nach Umfang Nr. 5, 6, 7 oder 8 – Umfang oben wählen.']);
+      if (modus === 'ganz') {
+        var f = fehlendeAbschnitte(t);
+        k.push(['', GOAE.ganz]);
+        if (f.length) k.push(['warn', 'Ganzkörperstatus unvollständig – es fehlt noch: ' + f.join(', ') + '. So stützt der Text Nr. 8 nicht.']);
+        else k.push(['ok', 'Alle Pflichtabschnitte für den Ganzkörperstatus dokumentiert.']);
+      }
+      if (modus === 'organ') {
+        if (['haut', 'brust', 'bauch', 'bewegung'].indexOf(organ) >= 0) k.push(['', GOAE.organ7]);
+        else if (['niere', 'gefaess'].indexOf(organ) >= 0) k.push(['', GOAE.organ6]);
+        else k.push(['', 'Organsystem wählen: Nr. 7 (Haut, Brust, Bauch, Bewegungsorgane) oder Nr. 6 (Niere/Harnwege, Gefäßstatus).']);
+      }
+      if (modus === 'symptom') k.push(['', GOAE.symptom]);
+      k.push(['titel', 'Voraussetzungen und Kollisionen']);
+      k.push(['', 'Nr. 8 nicht neben Nr. 5, 6, 7.']);
+      k.push(['', GOAE.neben45 + ' Eigener Eintrag, nicht im Visiteneintrag.']);
+      k.push(['', GOAE.h24]);
+      return k;
+    },
+    visite: function (t) {
+      var k = [], zweit = !leer(t, 'zweit');
+      k.push(['titel', 'Der Text stützt']);
+      k.push(['', zweit ? GOAE.zweit : GOAE.visite]);
+      if (zweit && leer(t, 'zweit_anlass')) k.push(['warn', 'Zweitvisite ohne Anlass ist nicht abrechenbar.']);
+      if (zweit) k.push(['', 'Zweitvisite als eigenen Eintrag anlegen, damit die Uhrzeit sie von der ersten Visite trennt.']);
+      k.push(['titel', 'Voraussetzungen und Kollisionen']);
+      k.push(['', 'Neben der Visite keine Beratung, Untersuchung und kein Angehörigengespräch im selben Eintrag – dafür einen eigenen Eintrag anlegen.']);
+      k.push(['', GOAE.neben45]);
+      k.push(['', GOAE.personVisite]);
+      return k;
+    },
+    gespraeche: function (t) {
+      var k = [], art = einzel(t, 'art'), m;
+      k.push(['titel', 'Der Text stützt']);
+      if (!art) k.push(['', 'Gesprächsart oben wählen.']);
+      if (art === 'angeh') { k.push(['', GOAE.angeh]); }
+      if (art === 'beratung') {
+        m = minuten(t, 'b_dauer');
+        k.push(['', GOAE.eingehend]);
+        if (m === null) k.push(['warn', 'Dauer fehlt – Pflichtangabe.']);
+        else if (m < 10) k.push(['warn', 'Dauer unter 10 Minuten: nur Beratung (Nr. 1).']);
+      }
+      if (art === 'eroert') {
+        m = minuten(t, 'e_dauer');
+        k.push(['', GOAE.eroert]);
+        if (m === null) k.push(['warn', 'Dauer fehlt – Pflichtangabe.']);
+        else if (m < 20) k.push(['warn', 'Dauer unter 20 Minuten: Nr. 34 nicht erfüllt.']);
+      }
+      if (art === 'konsil') k.push(['', GOAE.konsil]);
+      k.push(['titel', 'Voraussetzungen und Kollisionen']);
+      k.push(['', 'Eigener Eintrag, nicht im Visiteneintrag. ' + GOAE.neben45]);
+      k.push(['', GOAE.h24]);
+      return k;
+    },
+    diagnostik: function (t) {
+      var k = [], mod = wert(t, 'module');
+      k.push(['titel', 'Der Text stützt']);
+      if (!mod.length) k.push(['', 'Untersuchung oben wählen.']);
+      if (mod.indexOf('sono') >= 0) {
+        var n = wert(t, 's_organe').length;
+        k.push(['', GOAE.sono]);
+        if (n) k.push(['', n + (n === 1 ? ' Organ' : ' Organe') + ' gewählt: Nr. 410' + (n > 1 ? ' + ' + Math.min(n - 1, 3) + '× Nr. 420' : '') + '.']);
+        if (n > 4) k.push(['warn', 'Mehr als vier Organe – höchstens 410 + 3× 420 abrechenbar.']);
+        k.push(['', 'Jede angeklickte Struktur ist als ein Organ gezählt. Ob Pleura rechts/links und Aszites eigene Organe sind, mit PVS klären.']);
+      }
+      if (mod.indexOf('duplex') >= 0) {
+        k.push(['', GOAE.duplex]);
+        if (mod.indexOf('sono') < 0) k.push(['warn', 'Zuschläge nur zusammen mit einer Sonographie.']);
+      }
+      if (mod.indexOf('shunt') >= 0) k.push(['warn', GOAE.shunt]);
+      if (mod.indexOf('ekg') >= 0) k.push(['', GOAE.ekg]);
+      if (mod.indexOf('abdm') >= 0) k.push(['', GOAE.abdm]);
+      if (mod.indexOf('bga') >= 0) k.push(['', GOAE.bga]);
+      if (mod.indexOf('pulsox') >= 0) {
+        k.push(['', GOAE.pulsox]);
+        if (mod.indexOf('bga') >= 0 && leer(t, 'po_indikation')) k.push(['warn', 'Pulsoxymetrie neben BGA: eigene Indikation fehlt.']);
+      }
+      if (mod.indexOf('sediment') >= 0) k.push(['', GOAE.sediment]);
+      return k;
+    },
+    eingriffe: function (t) {
+      var k = [], art = einzel(t, 'art');
+      k.push(['titel', 'Der Text stützt']);
+      if (!art) k.push(['', 'Eingriff oben wählen.']);
+      if (art === 'biopsie') k.push(['', GOAE.biopsie]);
+      if (art === 'pleura' || art === 'aszites') k.push(['', GOAE.punktion]);
+      if (art === 'katheter') k.push(['warn', GOAE.katheter]);
+      k.push(['titel', 'Voraussetzungen']);
+      k.push(['', 'Persönliche Durchführung durch Chefarzt oder ständige Vertreterin.']);
+      return k;
+    },
+    dialyse: function (t) {
+      var k = [], v = einzel(t, 'verf');
+      k.push(['titel', 'Der Text stützt']);
+      if (!v) k.push(['', GOAE.dialyse + '; ' + GOAE.pd]);
+      else if (v === 'pd') k.push(['', GOAE.pd]);
+      else k.push(['', GOAE.dialyse]);
+      k.push(['titel', 'Voraussetzungen']);
+      k.push(['', 'Eigener Eintrag je Sitzung; ärztliche Betreuung mit Verlauf dokumentieren.']);
+      return k;
+    },
+    entlassung: function (t) {
+      var k = [], teile = wert(t, 'teile'), m = minuten(t, 'g_dauer');
+      k.push(['titel', 'Der Text stützt']);
+      if (!teile.length) k.push(['', 'Bausteine oben wählen.']);
+      if (teile.indexOf('gespraech') >= 0) {
+        k.push(['', m !== null && m >= 10 ? GOAE.eingehend : GOAE.beratung]);
+        if (m !== null && m < 10) k.push(['', 'Unter 10 Minuten nur Nr. 1.']);
+      }
+      if (teile.indexOf('untersuchung') >= 0) k.push(['', 'Entlassuntersuchung: Nr. 5–8 je nach Umfang (Details im Reiter „Körperliche Untersuchung“).']);
+      if (teile.indexOf('brief') >= 0) k.push(['', GOAE.brief]);
+      k.push(['titel', 'Voraussetzungen und Kollisionen']);
+      k.push(['', GOAE.h24]);
+      k.push(['', GOAE.befundbericht]);
+      k.push(['', GOAE.neben45]);
+      return k;
+    }
+  };
+
+  /* ---------- Aufbau DOM ---------- */
+  var nav = document.getElementById('reiter'), main = document.getElementById('inhalt');
+  REITER.forEach(function (t, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = (i + 1) + '. ' + t.titel; b.dataset.tab = t.id;
+    b.addEventListener('click', function () { zeigeReiter(t.id); });
+    nav.appendChild(b);
+
+    var sec = document.createElement('section');
+    sec.className = 'tab'; sec.id = 'tab-' + t.id;
+    sec.innerHTML =
+      (t.hinweis ? '<div class="oben-hinweis">' + esc(t.hinweis) + '</div>' : '') +
+      '<div class="raster"><div class="links-spalte"></div>' +
+      '<div class="rechts-spalte">' +
+        '<div class="vorschau-karte">' +
+          '<div class="leiste"><strong>Journaltext</strong>' +
+            '<button type="button" class="btn haupt" data-akt="kopieren">Kopieren</button>' +
+            '<button type="button" class="btn neben" data-akt="reset">Zurücksetzen</button></div>' +
+          '<div class="banner" data-rolle="bearbeitet"><span>Text wurde von Hand geändert. Neue Klicks werden erst übernommen, wenn du ihn neu erzeugst.</span>' +
+            '<button type="button" class="btn neben klein" data-akt="neu">Text neu erzeugen</button></div>' +
+          '<div class="banner" data-rolle="warnung"><span></span>' +
+            '<button type="button" class="btn haupt klein" data-akt="trotzdem">Trotzdem kopieren</button>' +
+            '<button type="button" class="btn neben klein" data-akt="abbrechen">Abbrechen</button></div>' +
+          '<div class="vorschau" contenteditable="true" spellcheck="true" aria-label="Journaltext, editierbar"></div>' +
+        '</div>' +
+        '<div class="kontrolle"><h4>Nur für dich – wird nicht kopiert</h4><div data-rolle="kontrolle"></div></div>' +
+      '</div></div>';
+    main.appendChild(sec);
+
+    var vorschau = sec.querySelector('.vorschau');
+    vorschau.addEventListener('input', function () {
+      ZUSTAND[t.id].bearbeitet = true;
+      ZUSTAND[t.id].bestaetigt = false;
+      sec.querySelector('[data-rolle="warnung"]').classList.remove('an');
+    });
+    vorschau.addEventListener('paste', function (e) { // nur reinen Text einfügen
+      e.preventDefault();
+      var txt = (e.clipboardData || window.clipboardData).getData('text');
+      document.execCommand('insertText', false, txt);
+    });
+    sec.querySelector('[data-akt="kopieren"]').addEventListener('click', function () { kopieren(t, false); });
+    sec.querySelector('[data-akt="trotzdem"]').addEventListener('click', function () { kopieren(t, true); });
+    sec.querySelector('[data-akt="abbrechen"]').addEventListener('click', function () { sec.querySelector('[data-rolle="warnung"]').classList.remove('an'); });
+    sec.querySelector('[data-akt="reset"]').addEventListener('click', function () {
+      ZUSTAND[t.id] = { v: {}, bearbeitet: false, bestaetigt: false };
+      sec.querySelector('[data-rolle="warnung"]').classList.remove('an');
+      baueLinks(t); aktualisieren(t, true);
+    });
+    sec.querySelector('[data-akt="neu"]').addEventListener('click', function () {
+      ZUSTAND[t.id].bearbeitet = false; aktualisieren(t, true);
+    });
+    baueLinks(t);
+    aktualisieren(t, true);
+  });
+
+  function baueLinks(t) {
+    var spalte = document.querySelector('#tab-' + t.id + ' .links-spalte');
+    spalte.innerHTML = '';
+    if (t.id === 'untersuchung') {
+      var stat = document.createElement('div'); stat.className = 'status'; stat.dataset.rolle = 'status'; stat.style.display = 'none';
+      spalte.appendChild(stat);
+    }
+    var box = null;
+    function neueBox(g) {
+      box = document.createElement('div'); box.className = 'gruppe';
+      if (g && g.label) { var h = document.createElement('h3'); h.textContent = g.label; box.appendChild(h); }
+      box._gruppe = g || null;
+      spalte.appendChild(box);
+    }
+    t.felder.forEach(function (f) {
+      if (f.typ === 'gruppe') { neueBox(f); return; }
+      if (!box) neueBox(null);
+      if (f.typ === 'fest') {
+        if (f.wenn) return;
+        if (!box.querySelector('.fest')) {
+          var p = document.createElement('div'); p.className = 'hinweis-links fest';
+          p.textContent = 'Einleitungssatz: „' + f.satz + '“'; box.appendChild(p);
+        }
+        return;
+      }
+      if (f.typ === 'hinweis') {
+        var hw = document.createElement('div'); hw.className = 'hinweis-links'; hw.textContent = f.text; box.appendChild(hw); return;
+      }
+      box.appendChild(baueFeld(t, f));
+    });
+  }
+
+  function baueFeld(t, f) {
+    var s = st(t), d = document.createElement('div');
+    d.className = 'feld'; d.dataset.feld = f.id;
+    var lab = document.createElement('span'); lab.className = 'flabel';
+    lab.innerHTML = esc(labelText(f.label || '')) + (f.pflicht ? ' <span class="pfl">(Pflicht)</span>' : '');
+    d.appendChild(lab);
+    if ((f.typ === 'chips' || f.typ === 'werte') && f.werte) d.appendChild(baueWerte(t, f));
+    if (f.typ === 'chips') {
+      var c = document.createElement('div'); c.className = 'chips';
+      f.optionen.map(opt).forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+        b.textContent = labelText(o.l);
+        b.setAttribute('aria-pressed', (s[f.id] || []).indexOf(o.k) >= 0 ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          var arr = (s[f.id] || []).slice(), i = arr.indexOf(o.k);
+          if (i >= 0) arr.splice(i, 1);
+          else if (f.mehrfach) arr.push(o.k);
+          else arr = [o.k];
+          s[f.id] = arr;
+          Array.prototype.forEach.call(c.children, function (x, j) {
+            x.setAttribute('aria-pressed', arr.indexOf(opt(f.optionen[j]).k) >= 0 ? 'true' : 'false');
+          });
+          aktualisieren(t);
+        });
+        c.appendChild(b);
+      });
+      d.appendChild(c);
+      if (f.frei) {
+        var fi = document.createElement('input'); fi.className = 'txt frei'; fi.type = 'text';
+        fi.placeholder = f.frei; fi.value = s[f.id + '#frei'] || '';
+        fi.setAttribute('aria-label', (f.label || '') + ': ' + f.frei);
+        fi.addEventListener('input', function () { s[f.id + '#frei'] = fi.value; aktualisieren(t); });
+        d.appendChild(fi);
+      }
+      if (f.zaehler || f.max) { var z = document.createElement('div'); z.className = 'zaehler'; z.dataset.rolle = 'zaehler'; d.appendChild(z); }
+    }
+    if (f.typ === 'text') {
+      var el = document.createElement(f.mehrzeilig ? 'textarea' : 'input');
+      el.className = 'txt'; if (!f.mehrzeilig) el.type = 'text';
+      el.value = s[f.id] || ''; el.setAttribute('aria-label', f.label || '');
+      el.addEventListener('input', function () { s[f.id] = el.value; aktualisieren(t); });
+      d.appendChild(el);
+    }
+    var warn = document.createElement('div'); warn.className = 'feldwarn'; warn.style.display = 'none'; warn.dataset.rolle = 'feldwarn';
+    d.appendChild(warn);
+    return d;
+  }
+
+  function baueWerte(t, f) {
+    var s = st(t), w = document.createElement('div'); w.className = 'werte';
+    f.werte.forEach(function (x) {
+      var span = document.createElement('span'); span.className = 'wert';
+      var id = 'w-' + t.id + '-' + f.id + '-' + x.k;
+      span.innerHTML = '<label for="' + id + '">' + esc(x.l) + '</label>';
+      var inp = document.createElement('input'); inp.id = id; inp.type = 'text';
+      if (x.zahl) inp.inputMode = 'decimal';
+      if (x.breit) inp.className = 'breit';
+      if (x.ph) inp.placeholder = x.ph;
+      inp.value = s[f.id + '.' + x.k] || '';
+      inp.addEventListener('input', function () { s[f.id + '.' + x.k] = inp.value; aktualisieren(t); });
+      span.appendChild(inp);
+      if (x.e) { var e = document.createElement('span'); e.className = 'einheit'; e.textContent = x.e; span.appendChild(e); }
+      w.appendChild(span);
+    });
+    return w;
+  }
+
+  /* ---------- Aktualisieren ---------- */
+  function vorschauHTML(text) {
+    return esc(text).replace(PH_RE, function (m) { return '<mark>' + m + '</mark>'; });
+  }
+  function aktualisieren(t, erzwingen) {
+    var sec = document.getElementById('tab-' + t.id), z = ZUSTAND[t.id], s = st(t);
+    // Sichtbarkeit
+    Array.prototype.forEach.call(sec.querySelectorAll('.gruppe'), function (box) {
+      var g = box._gruppe;
+      box.style.display = (g && g.wenn && !bed(t, g.wenn)) ? 'none' : '';
+    });
+    t.felder.forEach(function (f) {
+      if (!f.id) return;
+      var d = sec.querySelector('.feld[data-feld="' + f.id + '"]');
+      if (!d) return;
+      d.style.display = (f.wenn && !bed(t, f.wenn)) ? 'none' : '';
+      var pf = d.querySelector('.pfl');
+      if (pf) pf.style.display = pflichtAktiv(t, f) || (f.werte || []).some(function (w) { return w.pflicht; }) ? '' : 'none';
+      // Feldwarnungen
+      var meld = [];
+      (f.werte || []).forEach(function (w) {
+        if (w.warnUnter) { var n = zahl(s[f.id + '.' + w.k] || ''); if (n !== null && n < w.warnUnter.wert) meld.push(w.warnUnter.text); }
+      });
+      if (f.max && (s[f.id] || []).length > f.max.n) meld.push(f.max.text);
+      var wd = d.querySelector('[data-rolle="feldwarn"]');
+      wd.textContent = meld.join(' '); wd.style.display = meld.length ? '' : 'none';
+      var zd = d.querySelector('[data-rolle="zaehler"]');
+      if (zd) { var n2 = (s[f.id] || []).length; zd.textContent = n2 + ' ' + (f.zaehler || 'ausgewählt') + ' gewählt' + (f.max ? ' (höchstens ' + f.max.n + ' je Sitzung)' : ''); }
+    });
+    // Status Ganzkörperstatus
+    var stat = sec.querySelector('[data-rolle="status"]');
+    if (stat) {
+      if (einzel(t, 'modus') === 'ganz') {
+        var fehl = fehlendeAbschnitte(t);
+        stat.style.display = '';
+        stat.className = 'status ' + (fehl.length ? 'offen' : 'ok');
+        stat.textContent = fehl.length ? 'Für den Ganzkörperstatus fehlt noch: ' + fehl.join(', ') + '.' : 'Ganzkörperstatus vollständig: alle Pflichtabschnitte dokumentiert.';
+      } else stat.style.display = 'none';
+    }
+    // Vorschau
+    var vor = sec.querySelector('.vorschau');
+    if (!z.bearbeitet || erzwingen) {
+      vor.innerHTML = vorschauHTML(erzeugen(t));
+      sec.querySelector('[data-rolle="bearbeitet"]').classList.remove('an');
+    } else {
+      sec.querySelector('[data-rolle="bearbeitet"]').classList.add('an');
+    }
+    z.bestaetigt = false;
+    sec.querySelector('[data-rolle="warnung"]').classList.remove('an');
+    // Kontrollkasten
+    var kk = KONTROLLE[t.id] ? KONTROLLE[t.id](t) : [];
+    var html = '', offen = false;
+    kk.forEach(function (e) {
+      if (e[0] === 'titel') { if (offen) html += '</ul>'; html += '<div class="titel">' + esc(e[1]) + '</div><ul>'; offen = true; }
+      else { if (!offen) { html += '<ul>'; offen = true; } html += '<li class="' + e[0] + '">' + esc(e[1]) + '</li>'; }
+    });
+    if (offen) html += '</ul>';
+    sec.querySelector('[data-rolle="kontrolle"]').innerHTML = html;
+  }
+
+  /* ---------- Kopieren ---------- */
+  function vorschauText(sec) {
+    var v = sec.querySelector('.vorschau');
+    return (v.innerText || v.textContent || '').replace(/ /g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function inZwischenablage(text) {
+    function alt() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta); return ok ? Promise.resolve() : Promise.reject(new Error('copy'));
+    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(alt);
+    return alt();
+  }
+  function toast(msg, fehler) {
+    var el = document.getElementById('toast');
+    el.textContent = msg; el.style.background = fehler ? '#a33' : '#1e6b3a';
+    el.classList.add('an'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('an'); }, 1800);
+  }
+  function kopieren(t, trotzdem) {
+    var sec = document.getElementById('tab-' + t.id), text = vorschauText(sec), wb = sec.querySelector('[data-rolle="warnung"]');
+    if (!text) { toast('Noch kein Text vorhanden.', true); return; }
+    var offen = (text.match(PH_RE) || []).length, verb = verbotenIn(text), probleme = [];
+    if (offen) probleme.push(offen + (offen === 1 ? ' Platzhalter ist' : ' Platzhalter sind') + ' noch offen');
+    if (verb.length) probleme.push('Text enthält: ' + verb.join(', '));
+    if (!geschlecht && text.indexOf('Patientin/Patient') >= 0) probleme.push('Patientin/Patient oben noch nicht gewählt');
+    if (probleme.length && !trotzdem) {
+      wb.querySelector('span').textContent = 'Achtung: ' + probleme.join('; ') + '.';
+      wb.classList.add('an'); return;
+    }
+    wb.classList.remove('an');
+    inZwischenablage(text).then(function () { toast(probleme.length ? 'Kopiert – mit offenen Punkten' : 'In die Zwischenablage kopiert ✓'); },
+      function () { toast('Kopieren nicht möglich – Text markieren und Strg+C drücken.', true); });
+  }
+
+  /* ---------- Reiter & Geschlecht ---------- */
+  function zeigeReiter(id) {
+    aktiv = id;
+    Array.prototype.forEach.call(nav.children, function (b) { b.classList.toggle('an', b.dataset.tab === id); });
+    Array.prototype.forEach.call(main.children, function (s) { s.classList.toggle('an', s.id === 'tab-' + id); });
+  }
+  var gBox = document.getElementById('geschlecht');
+  Array.prototype.forEach.call(gBox.querySelectorAll('button'), function (b) {
+    b.addEventListener('click', function () {
+      geschlecht = b.dataset.g;
+      Array.prototype.forEach.call(gBox.querySelectorAll('button'), function (x) { x.classList.toggle('an', x === b); });
+      gBox.classList.remove('offen');
+      REITER.forEach(function (t) {
+        // Beschriftungen links neu, Zustand bleibt erhalten
+        baueLinks(t); aktualisieren(t);
+      });
+    });
+  });
+  zeigeReiter(aktiv);
+})();
+</script>
+</body>
+</html>
