@@ -89,6 +89,12 @@
   details.pd-more { margin-top: 10px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 6px 10px; background: #fcfcfc; }
   details.pd-more summary { cursor: pointer; font-weight: 600; color: #00695c; font-size: .86rem; }
   details.pd-more[open] summary { margin-bottom: 6px; }
+  .pd-sketch { max-width: 420px; margin: 4px auto 10px; }
+  .pd-sketch svg { width: 100%; height: auto; display: block; }
+  ol.pd-steps { padding-left: 20px; margin: 6px 0; font-size: .88rem; }
+  ol.pd-steps li { margin-bottom: 6px; }
+  .pd-rank { margin: 6px 0 0; padding-left: 22px; }
+  .pd-rank li { margin-bottom: 3px; }
 
   .pd-disclaimer { background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 10px 12px; font-size: .8rem; color: #5d4037; margin-top: 16px; }
   .pd-todo { text-align: center; padding: 26px 12px; color: #607d8b; }
@@ -145,12 +151,288 @@
 
   <!-- ===================== KATHETERANLAGE (Etappe 3) ===================== -->
   <section class="pd-panel" id="pd-tab-katheter">
-    <div class="pd-card pd-todo"><div>🛠️</div><p>Der Tab Katheteranlage ist in Arbeit.</p></div>
+
+    <p class="pd-small" style="margin-bottom:10px;">Grundlage: ISPD-Leitlinie zum PD-Zugang 2019 <span class="pd-src pd-src-ispd">ISPD 2019</span>, ergänzt durch die UK-Leitlinie zum PD-Zugang 2021 <span class="pd-src pd-src-uk">UK 2021</span>. „Ohne Grad“ heißt: Die Aussage steht nur im Fließtext der Leitlinie, nicht als Empfehlung.</p>
+
+    <!-- 1 CHECK VORHER -->
+    <div class="pd-card">
+      <h2><span class="pd-num">1</span>Check vorher</h2>
+      <p class="pd-small">Das PD-Zugangsteam wählt Kathetertyp, Technik, Insertionsstelle und Exit-Lage gemeinsam <span class="pd-src pd-src-ispd">ISPD 2019 · S. 418, Tab. 1</span>. Die folgenden Punkte nennt die Leitlinie als zu berücksichtigen, meist ohne Grad.</p>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k1"><label for="pd-k1"><strong>Voroperationen, Narben, frühere Peritonitis</strong> (Verwachsungen): bestimmen die Technik (Abschnitt 3); keine Einbettung <span class="pd-src pd-src-ispd">S. 416, 419, 421</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k2"><label for="pd-k2"><strong>Hernien:</strong> können bei der Anlage sicher mitversorgt werden; eine eigene Voruntersuchung verlangt die Leitlinie nicht <span class="pd-src pd-src-ispd">S. 420, 422</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k3"><label for="pd-k3"><strong>Stuhlgang:</strong> Darmprogramm gegen Verstopfung um die OP <span class="pd-src pd-src-ispd">S. 418, Tab. 1</span>. Verstopfung ist die häufigste Ursache einer Auslaufstörung <span class="pd-src pd-src-ispd">S. 428</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k4"><label for="pd-k4"><strong>Adipositas, Hautfalten, Fettschürze:</strong> ggf. verlängerter Katheter mit Exit am Oberbauch oder prästernal <span class="pd-src pd-src-ispd">S. 416–417</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k5"><label for="pd-k5"><strong>Stoma, PEG, suprapubischer Katheter, Inkontinenz:</strong> Gründe für einen verlängerten Katheter; Exit fern der PEG <span class="pd-src pd-src-ispd">S. 416–417, 422</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k6"><label for="pd-k6"><strong>Gefäßprothese, Zystennieren:</strong> siehe Sonderfälle (Abschnitt 6) <span class="pd-src pd-src-ispd">S. 421–422</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k7"><label for="pd-k7"><strong>Narkosefähigkeit</strong> (Vollnarkose oder nur Lokalanästhesie/Sedierung) und <strong>flach liegen können</strong> <span class="pd-src pd-src-ispd">S. 419, 421</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k8"><label for="pd-k8"><strong>Gürtellinie, Beruf, körperliche Einschränkungen, chronische Hauterkrankungen</strong> <span class="pd-src pd-src-ispd">S. 416</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k9"><label for="pd-k9"><strong>Schlafseite:</strong> Katheter eventuell auf der Gegenseite besser verträglich <span class="pd-src pd-src-ispd">S. 416</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k10"><label for="pd-k10"><strong>Badegewohnheiten:</strong> Wer tief in der Wanne baden will, ist ein Kandidat für einen verlängerten Katheter <span class="pd-src pd-src-ispd">S. 416–417</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k11"><label for="pd-k11"><strong>Neuer, anhaltender Husten:</strong> Anlage eventuell verschieben (Leckage) <span class="pd-src pd-src-ispd">S. 427</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-k12"><label for="pd-k12"><strong>Divertikel:</strong> asymptomatische Divertikulose oder lange abgeheilte Divertikulitis ist keine Kontraindikation; bei Beschwerden des Magen-Darm-Trakts vorher Bildgebung. Mehr enterische Peritonitis bei ≥ 10 Divertikeln oder mindestens einem &gt; 10 mm (eine Studie) <span class="pd-src pd-src-ispd">S. 423</span></label></div>
+      <p class="pd-small">In der Leitlinie nicht angegeben: Gerinnung und Antikoagulation vor der Anlage, ein konkretes Antibiotikum zur Prophylaxe, Leberzirrhose und Aszites.</p>
+    </div>
+
+    <!-- 2 LAGE PLANEN -->
+    <div class="pd-card">
+      <h2><span class="pd-num">2</span>Lage planen</h2>
+      <div class="pd-sketch">
+        <svg viewBox="0 0 420 340" role="img" aria-label="Skizze des Bauchs von vorn mit Lage des PD-Katheters">
+          <path d="M100 15 C92 90 90 150 96 205 C104 270 140 318 192 330 C244 318 280 270 288 205 C294 150 292 90 284 15" fill="#fdf6f0" stroke="#8d6e63" stroke-width="2"/>
+          <line x1="192" y1="15" x2="192" y2="318" stroke="#bcaaa4" stroke-width="1" stroke-dasharray="3 4"/>
+          <text x="196" y="30" font-size="9" fill="#8d6e63">Mittellinie</text>
+          <circle cx="192" cy="118" r="5" fill="none" stroke="#8d6e63" stroke-width="1.5"/>
+          <text x="201" y="121" font-size="9" fill="#6d4c41">Nabel</text>
+          <line x1="94" y1="150" x2="290" y2="150" stroke="#e65100" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="90" y="147" font-size="9" fill="#e65100" text-anchor="end">Gürtellinie:</text>
+          <text x="90" y="158" font-size="9" fill="#e65100" text-anchor="end">kein Exit</text>
+          <path d="M162 292 Q192 279 222 292" fill="none" stroke="#5d4037" stroke-width="3"/>
+          <line x1="94" y1="294" x2="160" y2="291" stroke="#5d4037" stroke-width="0.8"/>
+          <text x="90" y="292" font-size="9" fill="#5d4037" text-anchor="end">Oberrand</text>
+          <text x="90" y="303" font-size="9" fill="#5d4037" text-anchor="end">Symphyse</text>
+          <path d="M214 288 C208 262 214 222 218 200 L228 193 C243 187 256 191 266 201 L272 207" fill="none" stroke="#00796b" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="214" cy="288" r="4.5" fill="#00796b"/>
+          <rect x="211" y="203" width="14" height="9" rx="2" fill="#ffb300" stroke="#6d4c41"/>
+          <rect x="239" y="186" width="14" height="9" rx="2" fill="#ffb300" stroke="#6d4c41"/>
+          <circle cx="274" cy="209" r="5" fill="#c62828"/>
+          <line x1="252" y1="186" x2="300" y2="170" stroke="#6d4c41" stroke-width="0.8"/>
+          <text x="303" y="172" font-size="9" fill="#6d4c41">oberflächlicher Cuff</text>
+          <line x1="279" y1="208" x2="300" y2="203" stroke="#c62828" stroke-width="0.8"/>
+          <text x="303" y="199" font-size="9" fill="#c62828">Exit ≥ 2 cm hinter</text>
+          <text x="303" y="210" font-size="9" fill="#c62828">dem Cuff, seitlich</text>
+          <text x="303" y="221" font-size="9" fill="#c62828">oder nach unten</text>
+          <line x1="226" y1="209" x2="300" y2="246" stroke="#6d4c41" stroke-width="0.8"/>
+          <text x="303" y="248" font-size="9" fill="#6d4c41">tiefer Cuff</text>
+          <text x="303" y="259" font-size="9" fill="#6d4c41">im Rektus</text>
+          <line x1="219" y1="288" x2="300" y2="288" stroke="#004d40" stroke-width="0.8"/>
+          <text x="303" y="286" font-size="9" fill="#004d40">Spitze im kleinen</text>
+          <text x="303" y="297" font-size="9" fill="#004d40">Becken, Höhe Symphyse</text>
+        </svg>
+        <p class="pd-small" style="text-align:center;margin:2px 0 0;">Eigene, vereinfachte Skizze, nicht maßstabsgerecht.</p>
+      </div>
+      <ol class="pd-steps">
+        <li><strong>Im Liegen:</strong> Bezugspunkt ist der Oberrand der Symphyse, nicht der Nabel. Gerade Spitze: ein Punkt 5 cm vor der Spitze liegt auf Höhe des Symphysen-Oberrands. Gerollte Spitze: der Oberrand der Spirale. Insertionsstelle am Oberrand des tiefen Cuffs, paramedian, markieren <span class="pd-src pd-src-ispd">S. 417, Abb. 3 · ohne Grad</span></li>
+        <li><strong>Im Sitzen prüfen:</strong> Exit gut sichtbar, nicht in der Gürtellinie, nicht in einer Hautfalte, nicht auf der Unterseite oder dem Scheitel einer Fettschürze <span class="pd-src pd-src-ispd">S. 417 · ohne Grad</span></li>
+        <li><strong>Exit seitlich oder nach unten</strong> gerichtet, kleinstmögliches Hautloch <span class="pd-src pd-src-ispd">S. 418, Tab. 1 · nicht graduiert</span>. Zwischen seitlich und nach unten zeigt die Leitlinie keinen Unterschied bei Infektionen <span class="pd-src pd-src-ispd">S. 417</span></li>
+        <li>Gelingen Beckenlage und guter Exit nicht zugleich: verlängerter, zweiteiliger Katheter (Exit am Oberbauch oder prästernal) <span class="pd-src pd-src-ispd">S. 415, 417 · 1C</span></li>
+      </ol>
+      <div class="pd-conflict"><b>Abstand Exit zum oberflächlichen Cuff, drei Angaben:</b> ISPD Tab. 1: „≥ 2 cm“ <span class="pd-src pd-src-ispd">S. 418</span>. ISPD Fließtext: 2 bis 4 cm <span class="pd-src pd-src-ispd">S. 417</span>. UK Tab. 1: mehr als 2 cm <span class="pd-src pd-src-uk">UK 2021 · S. 15 · nicht graduiert</span>.</div>
+    </div>
+
+    <!-- 3 TECHNIK -->
+    <div class="pd-card" id="pd-technik">
+      <h2><span class="pd-num">3</span>Technik wählen (Tab. 2)</h2>
+      <div class="pd-f" style="margin-bottom:8px;"><label>Narkose</label>
+        <div class="pd-seg">
+          <label><input autocomplete="off" type="radio" name="pd-kt-narkose" value="voll">Vollnarkose möglich</label>
+          <label><input autocomplete="off" type="radio" name="pd-kt-narkose" value="lokal">nur Lokalanästhesie/Sedierung</label>
+        </div></div>
+      <div class="pd-f"><label>Größere Voroperation oder frühere Peritonitis</label>
+        <div class="pd-seg">
+          <label><input autocomplete="off" type="radio" name="pd-kt-voroper" value="ja">ja</label>
+          <label><input autocomplete="off" type="radio" name="pd-kt-voroper" value="nein">nein</label>
+        </div></div>
+      <div class="pd-res" id="pd-kt-out">Bitte Narkose und Voroperation wählen.</div>
+      <details class="pd-more"><summary>Vor- und Nachteile der Techniken (Fließtext)</summary>
+        <div class="pd-tw"><table class="pd-t">
+          <tr><th>Technik</th><th>Stärken</th><th>Grenzen, eventuell ungeeignet</th></tr>
+          <tr><td>Perkutan (Seldinger)</td><td>am Bett, Lokalanästhesie; mit Ultraschall oder Durchleuchtung werden epigastrische Gefäße und Darm gemieden</td><td>Verwachsungen und Netz nicht beurteilbar; tiefer Cuff oft außerhalb der Faszie. Eventuell ungeeignet bei Adipositas, mehrfach voroperiertem Bauch, früherer Peritonitis, wer nicht flach liegen kann oder Lokalanästhesie schlecht toleriert</td></tr>
+          <tr><td>Offen chirurgisch</td><td>Lokal-, Regional- oder Vollnarkose</td><td>Katheter wird trotzdem weitgehend blind vorgeschoben; sorgfältige Tabaksbeutel- und Fasziennaht nötig (Leckage, Hernie)</td></tr>
+          <tr><td>Peritoneoskopisch</td><td>Behandlungsraum, Lokalanästhesie, dünne Optik</td><td>Katheter blind über Stylet; Ausschlüsse wie perkutan</td></tr>
+          <tr><td>Laparoskopisch, einfach</td><td>Sicht auf die Spitzenlage</td><td>nicht besser als durchleuchtungsgesteuerte Anlage</td></tr>
+          <tr><td>Laparoskopisch, erweitert</td><td>Rektusscheiden-Tunnel, Omentopexie, Adhäsiolyse, Hernienversorgung; weniger Spitzenwanderung und Verlegung</td><td>Vollnarkose, OP-Saal</td></tr>
+        </table></div>
+        <p class="pd-small"><span class="pd-src pd-src-ispd">ISPD 2019 · S. 418–421</span> Wenn laparoskopisch angelegt wird, dann mit erweiterten Verfahren <span class="pd-src pd-src-ispd">S. 418 · 1B</span>; Bildsteuerung bei perkutaner Anlage, wenn verfügbar <span class="pd-src pd-src-ispd">2C</span>, laut UK ohne belegten Vorteil gegenüber blinder Anlage <span class="pd-src pd-src-uk">UK 2021 · S. 14 · 2D</span>; sonst ohne Grad. Einbettung (Moncrief-Popovich) nicht, wenn Dialyse in &lt; 4 Wochen absehbar ist oder nach größerer Bauch-OP oder Peritonitis <span class="pd-src pd-src-ispd">S. 421</span>.</p>
+      </details>
+    </div>
+
+    <!-- 4 OP-TAG -->
+    <div class="pd-card">
+      <h2><span class="pd-num">4</span>OP-Tag (Tab. 1)</h2>
+      <p class="pd-small">Best Practice unabhängig von der Technik <span class="pd-src pd-src-ispd">ISPD 2019 · S. 418 · nicht graduiert</span>. Laut Text kann schon ein einzelner ausgelassener Punkt zum Katheterverlust führen.</p>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o1"><label for="pd-o1">Darmprogramm gegen Verstopfung</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o2"><label for="pd-o2">Am OP-Tag duschen, OP-Gebiet mit Chlorhexidinseife waschen</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o3"><label for="pd-o3">Haare nur wenn nötig entfernen, mit elektrischem Clipper</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o4"><label for="pd-o4">Blase vorher leeren, sonst Blasenkatheter</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o5"><label for="pd-o5">Einmalige Antibiotikaprophylaxe vor dem Eingriff, wirksam gegen Staphylokokken</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o6"><label for="pd-o6">Haube, Maske, steriler Kittel, Handschuhe; Hautdesinfektion (Chlorhexidin, Povidon-Iod oder anderes Antiseptikum), steril abdecken</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o7"><label for="pd-o7">Katheter mit NaCl spülen, Luft aus den Cuffs unter Wasser herausdrücken</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o8"><label for="pd-o8">Paramedianer Zugang durch den Rektus; tiefer Cuff im oder unter dem Rektusmuskel</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o9"><label for="pd-o9">Spitze im kleinen Becken; Tabaksbeutelnaht(e) an Peritoneum/hinterer und/oder vorderer Rektusscheide</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o10"><label for="pd-o10">Tunnelierinstrument nicht dicker als der Katheter</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o11"><label for="pd-o11">Flusstest bestätigt die Funktion</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o12"><label for="pd-o12">Exit ≥ 2 cm hinter dem oberflächlichen Cuff, seitlich oder nach unten, kleinstmögliches Hautloch</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o13"><label for="pd-o13">Keine Haltenähte am Exit (Gewebekleber, sterile Klebestreifen)</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o14"><label for="pd-o14">Adapter und Transferset nach Wunsch des Zentrums gleich anschließen</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-o15"><label for="pd-o15">Nicht-okklusiver Verband, Katheter ruhigstellen</label></div>
+      <p class="pd-small">Antibiotikaprophylaxe als Einzeldosis mit Staphylokokken-Wirkung auch <span class="pd-src pd-src-uk">UK 2021 · S. 13–14 · 1A</span>. Ein konkretes Präparat empfiehlt keine der beiden Leitlinien; UK 2021 nennt im Begründungstext eine randomisierte Studie mit Vorteil für Vancomycin i.v. gegenüber Cefazolin i.v. oder keiner Prophylaxe <span class="pd-src pd-src-uk">S. 16 · ohne Grad</span>.</p>
+      <div class="pd-conflict"><b>Zugang und tiefer Cuff, Angaben unterschiedlich:</b> ISPD Tab. 1: paramedian durch den Rektus, tiefer Cuff im oder unter dem Rektusmuskel <span class="pd-src pd-src-ispd">S. 418</span>. UK Tab. 1: Mittellinie oder paramedian möglich; perkutan liegt der Cuff oberflächlich der Rektusscheide, das sei auch chirurgisch zu erwägen <span class="pd-src pd-src-uk">UK 2021 · S. 15 · nicht graduiert</span>.</div>
+    </div>
+
+    <!-- 5 DANACH -->
+    <div class="pd-card">
+      <h2><span class="pd-num">5</span>Danach</h2>
+      <h3>Verband</h3>
+      <ul>
+        <li>Nicht-okklusive Gaze; Transparentfolie nicht allein <span class="pd-src pd-src-ispd">S. 423–424 · nicht graduiert</span></li>
+        <li>5–10 Tage nicht wechseln, außer bei Blutung oder Infektzeichen <span class="pd-src pd-src-ispd">S. 424 · ohne Grad</span>; wechseln möglichst nur erfahrene PD-Pflegekräfte <span class="pd-src pd-src-ispd">S. 423 · nicht graduiert</span>, bei weitem Weg auch geschulte Patienten <span class="pd-src pd-src-ispd">S. 424</span></li>
+        <li>UK 2021 abweichend: Wechsel wöchentlich, außer der Verband ist durchnässt oder blutig <span class="pd-src pd-src-uk">UK 2021 · S. 26 · ohne Grad</span>; nach Neuanlage Chlorhexidin-Schwammverband oder Alginat erwägen <span class="pd-src pd-src-uk">S. 25 · 1D</span></li>
+        <li>Duschen erst nach Freigabe durch die PD-Pflege; Transferset getrennt vom Verband festkleben <span class="pd-src pd-src-ispd">S. 424 · ohne Grad</span></li>
+      </ul>
+      <h3>Spülen bis zum Dialysebeginn</h3>
+      <p class="pd-small">Empfehlung: Spülen nach der Anlage an den Patienten anpassen <span class="pd-src pd-src-ispd">S. 423 · nicht graduiert</span>. Die Einzelheiten stehen im Fließtext:</p>
+      <ul>
+        <li>Mit Blut im Spültest oder nach mehreren Zusatzeingriffen: innerhalb von 24 h spülen, wiederholen bis klar; Heparin 1000 IE/l möglich; danach wöchentlich <span class="pd-src pd-src-ispd">S. 424 · ohne Grad</span></li>
+        <li>Unauffällige Anlage: erste Spülung nach 1 Woche, dann wöchentlich; üblich 500–1000 ml Dialysat oder NaCl <span class="pd-src pd-src-ispd">S. 423–424 · ohne Grad</span></li>
+        <li>Längere Nichtnutzung: nach dem ersten Monat alle 2–4 Wochen <span class="pd-src pd-src-ispd">S. 424 · ohne Grad</span></li>
+      </ul>
+      <h3>Qualitätsziele der Anlage</h3>
+      <div class="pd-tw"><table class="pd-t">
+        <tr><th>Kennzahl</th><th>Ziel</th></tr>
+        <tr><td>Durchgängigkeit nach 12 Monaten, erweitert laparoskopisch</td><td>&gt; 95 %</td></tr>
+        <tr><td>Durchgängigkeit nach 12 Monaten, alle anderen Methoden</td><td>&gt; 80 %</td></tr>
+        <tr><td>Exit- oder Tunnelinfekt in 30 Tagen</td><td>&lt; 5 %</td></tr>
+        <tr><td>Peritonitis in 30 Tagen</td><td>&lt; 5 %</td></tr>
+        <tr><td>Organverletzung (Darm, Blase, solides Organ)</td><td>&lt; 1 %</td></tr>
+        <tr><td>Blutung mit Transfusion oder OP</td><td>&lt; 1 %</td></tr>
+        <tr><td>Leckage in 30 Tagen</td><td>kein Zielwert; getrennt erfassen für Beginn &lt; 14 und ≥ 14 Tage (nicht graduiert)</td></tr>
+      </table></div>
+      <p class="pd-small"><span class="pd-src pd-src-ispd">ISPD 2019 · S. 430 · 2C</span> Auswertung mindestens jährlich im Team <span class="pd-src pd-src-ispd">S. 430 · 1B</span>. Durchgängig heißt: in 12 Monaten weder entfernt noch ersetzt und keine Intervention wegen Flussstörung oder Auslaufschmerz.</p>
+    </div>
+
+    <!-- 6 SONDERFÄLLE -->
+    <div class="pd-card">
+      <h2><span class="pd-num">6</span>Sonderfälle</h2>
+      <ul>
+        <li><strong>Abdominelle Gefäßprothese:</strong> nach intraabdomineller Prothese mindestens 2 Wochen bis zum PD-Beginn („vernünftig“) <span class="pd-src pd-src-ispd">ISPD 2019 · S. 422 · ohne Grad</span>.
+          <div class="pd-conflict"><b>Angaben unterschiedlich:</b> ISPD 2019: mindestens 2 Wochen. Die dort zitierte K/DOQI-Leitlinie: 4 Monate <span class="pd-src pd-src-ispd">S. 422</span>. Nach endovaskulärer Versorgung keine Pause nötig <span class="pd-src pd-src-uk">UK 2021 · S. 23</span>.</div></li>
+        <li><strong>Zystennieren:</strong> PD meist machbar. Vorsicht mit Ports, Trokaren und Nadeln: offener Zugang für den ersten Port oder ultraschallgesteuerte Punktion. Mehr Hernien <span class="pd-src pd-src-ispd">S. 422 · ohne Grad</span>. Mit Ultraschall-Vorbeurteilung und Erfahrung ist auch perkutan möglich <span class="pd-src pd-src-ispd">S. 421</span>.</li>
+        <li><strong>Hernien:</strong> bei der Anlage mit Netz versorgen (extraperitoneal vorgeschlagen). Nach Hernien-OP 2 Wochen liegend, kleine Volumina, intermittierend, tagsüber leer <span class="pd-src pd-src-ispd">S. 422, 427 · ohne Grad</span></li>
+        <li><strong>PEG:</strong> liegende PEG und neue PD-Anlage gilt als relativ sicher, Exit fern der PEG. Braucht ein PD-Patient eine PEG: Katheter entfernen und nach Abheilung der Gastrostomie neu anlegen <span class="pd-src pd-src-ispd">S. 422 · ohne Grad</span>.
+          <div class="pd-conflict"><b>Zeitangabe unterschiedlich:</b> UK 2021 fasst zusammen: neuer Katheter 3–6 Wochen nach der PEG <span class="pd-src pd-src-uk">UK 2021 · S. 24</span>. In ISPD 2019 beziehen sich 3–6 Wochen auf Berichte, in denen der Katheter blieb und die PD unter Antibiotika pausiert wurde; Versagen ist dabei zu erwarten <span class="pd-src pd-src-ispd">S. 422</span>.</div></li>
+        <li><strong>Cholezystektomie:</strong> bei symptomatischen Gallenwegen ohne aktive Infektion gleichzeitig möglich, zuerst die saubere Katheteranlage <span class="pd-src pd-src-ispd">S. 422</span></li>
+        <li><strong>Bariatrische OP:</strong> bei dichtem Port-Verschluss sofort wieder PD, liegend, kleine Volumina, intermittierend für 2 Wochen <span class="pd-src pd-src-ispd">S. 423</span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ===================== ANDIALYSE (Etappe 3) ===================== -->
   <section class="pd-panel" id="pd-tab-andialyse">
-    <div class="pd-card pd-todo"><div>🛠️</div><p>Der Tab Andialyse ist in Arbeit.</p></div>
+
+    <p class="pd-small" style="margin-bottom:10px;">Grundlage: ISPD-Leitlinie zum PD-Zugang 2019 <span class="pd-src pd-src-ispd">ISPD 2019</span>, UK-Leitlinien 2017 und 2021 <span class="pd-src pd-src-uk">UK 2017</span> <span class="pd-src pd-src-uk">UK 2021</span>, Übersichtsarbeiten <span class="pd-src pd-src-rev">Review/Experte</span>. Abschnitte 1–5 gelten für Patienten mit chronischer Nierenerkrankung. Die akute Nierenschädigung steht getrennt in Abschnitt 6.</p>
+
+    <!-- 1 ZEITPUNKT -->
+    <div class="pd-card">
+      <h2><span class="pd-num">1</span>Zeitpunkt und Füllvolumen</h2>
+      <div class="pd-grid2">
+        <div class="pd-f"><label for="pd-ad-tage">Tage seit Anlage</label><input autocomplete="off" type="number" id="pd-ad-tage" inputmode="numeric" min="0" step="1" placeholder="z. B. 5"></div>
+        <div class="pd-f"><label for="pd-ad-kof">Körperoberfläche (m²)</label><input autocomplete="off" type="number" id="pd-ad-kof" inputmode="decimal" min="0" step="any" placeholder="z. B. 1,85"></div>
+        <div class="pd-f" style="grid-column: span 2;"><label>Dringlichkeit</label>
+          <div class="pd-seg">
+            <label><input autocomplete="off" type="radio" name="pd-ad-dring" value="elektiv">elektiv (geplant)</label>
+            <label><input autocomplete="off" type="radio" name="pd-ad-dring" value="dringlich">dringlich (ungeplant)</label>
+          </div></div>
+      </div>
+      <p class="pd-small" style="margin-top:6px;">Die Körperoberfläche bitte selbst eingeben. Keine der Quellen nennt eine Formel, daher rechnet das Tool sie nicht aus.</p>
+      <div class="pd-res" id="pd-ad-out">Bitte Tage seit Anlage und Dringlichkeit eingeben.</div>
+      <div id="pd-ad-vol"></div>
+    </div>
+
+    <!-- 2 DRINGLICHER START -->
+    <div class="pd-card">
+      <h2><span class="pd-num">2</span>Dringlicher Start: Ablauf</h2>
+      <ul>
+        <li>Unter 2 Wochen nach Anlage: <strong>liegend, kleine Volumina, intermittierend; in mobilen Phasen Bauch leer</strong> <span class="pd-src pd-src-ispd">ISPD 2019 · S. 426–427 · 1C</span></li>
+        <li>Für eine bestimmte APD- oder CAPD-Verordnung gibt es außer kleinen Volumina im Liegen keine überzeugenden Daten <span class="pd-src pd-src-ispd">S. 425</span>. Etwas mehr mechanische Komplikationen, meist konservativ beherrschbar; kein Nachteil bei Überleben, Peritonitis oder Technikversagen <span class="pd-src pd-src-ispd">S. 424</span></li>
+        <li>Abwägen gegenüber Hämodialyse über einen zentralen Venenkatheter (Bakteriämie, Stenose, Thrombose); randomisierte Studien fehlen <span class="pd-src pd-src-ispd">S. 425</span></li>
+      </ul>
+      <h3>Beispielprogramm aus einer Übersichtsarbeit</h3>
+      <ul>
+        <li>Intermittierende PD an 3–5 Tagen pro Woche, stationär oder ambulant; 4–6 Wechsel, 5–8 h pro Sitzung; Tidal möglich. Die ersten 2 Wochen liegend und durch geschultes Personal <span class="pd-src pd-src-rev">Ghaffari 2013 · Review/Experte</span></li>
+        <li>Bei echter Notfallindikation (Hyperkaliämie, Azidose, Überwässerung) ist dort zuerst Hämodialyse oder ein kontinuierliches Verfahren über einen temporären Zugang möglich, danach PD <span class="pd-src pd-src-rev">Ghaffari 2013</span></li>
+      </ul>
+      <p class="pd-small">Konkrete Wechselzahl und Dauer beim dringlichen Start: in der Leitlinie nicht angegeben (ISPD 2019, UK 2021).</p>
+    </div>
+
+    <!-- 3 STEIGERUNG -->
+    <div class="pd-card">
+      <h2><span class="pd-num">3</span>Steigerung des Füllvolumens</h2>
+      <div class="pd-res miss"><strong>Ein Steigerungsplan ist in den Leitlinien nicht angegeben</strong> (ISPD 2019, UK 2017, UK 2021).</div>
+      <ul>
+        <li>Eine randomisierte Studie fand keinen Unterschied zwischen Start mit vollem Volumen (2000 ml) und langsamer Steigerung über 13 Tage <span class="pd-src pd-src-uk">UK 2021 · S. 8 · ohne Grad</span></li>
+        <li>Meist vertragen: 1,25–1,5 l/m² Körperoberfläche; im Liegen mehr als im Sitzen <span class="pd-src pd-src-rev">Teitelbaum 2018 · Review/Experte</span></li>
+        <li>Inkrementell beginnen ist möglich, z. B. 2–3 CAPD-Wechsel oder nächtliche APD mit trockenem Tag; steigern, wenn die Restfunktion abnimmt <span class="pd-src pd-src-rev">Teitelbaum 2018</span></li>
+        <li>Ghaffari 2013 nennt nur den Übergang zur Heimschulung nach 2 Wochen liegender PD <span class="pd-src pd-src-rev">Review/Experte</span></li>
+      </ul>
+    </div>
+
+    <!-- 4 KOMPLIKATIONEN -->
+    <div class="pd-card">
+      <h2><span class="pd-num">4</span>Frühe Komplikationen</h2>
+      <h3>Leckage</h3>
+      <ul>
+        <li>Früh unter 30 Tagen, spät über 30 Tagen. Nachweis an der Haut mit Glukose-Teststreifen <span class="pd-src pd-src-ispd">ISPD 2019 · S. 427 · ohne Grad</span></li>
+        <li>1–3 Wochen PD-Pause stoppt eine frühe Leckage meist. Dramatische Leckage sofort explorieren; Antibiotikaprophylaxe erwägen; anhaltende Leckage: Katheter wechseln <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span></li>
+        <li>Verdacht auf Leckage an den Grenzen des Bauchraums: CT-Peritoneografie oder Peritonealszintigrafie <span class="pd-src pd-src-ispd">S. 427 · 1A</span></li>
+        <li>Vorbeugung: nicht mehr als 7–10 kg heben, Sport mit leerem Bauch <span class="pd-src pd-src-ispd">S. 427</span></li>
+      </ul>
+      <h3>Auslaufstörung</h3>
+      <ul>
+        <li>Häufigste Ursache ist Verstopfung <span class="pd-src pd-src-ispd">S. 428</span>. In einer randomisierten Studie führten 4 Wochen ohne Spülung bei 17 % (Intention to treat) bzw. 20 % (per Protokoll) zu Technikversagen durch Flussstörung <span class="pd-src pd-src-ispd">S. 424</span></li>
+        <li>Spülen bis zum Beginn: siehe <a href="#katheter" style="color:#00796b;font-weight:700;">Katheteranlage, Abschnitt 5</a>. Weitere Abklärung folgt im Tab Troubleshooting.</li>
+      </ul>
+    </div>
+
+    <!-- 5 SCHULUNG UND KONTROLLEN -->
+    <div class="pd-card">
+      <h2><span class="pd-num">5</span>Schulung und erste Kontrollen</h2>
+      <ul>
+        <li>Strukturierte Schulung durch erfahrene PD-Pflegekräfte <span class="pd-src pd-src-uk">UK 2017 · S. 27 · ohne Grad</span>; Nachschulung mindestens jährlich und nach Infektion oder längerer Pause <span class="pd-src pd-src-uk">S. 26 · 1C</span></li>
+        <li>Beim dringlichen Start: allgemeine Schulung sofort oder 1–2 Wochen später, Heimschulung nach 2 Wochen liegender PD <span class="pd-src pd-src-rev">Ghaffari 2013</span></li>
+        <li>Urin- und Ultrafiltrationsvolumen sowie Rest- und PD-Clearance mindestens halbjährlich <span class="pd-src pd-src-uk">UK 2017 · S. 19, 21 · 1C</span></li>
+        <li>Konkrete erste Kontrolltermine (z. B. Woche 1, 2, 4): in der Leitlinie nicht angegeben.</li>
+      </ul>
+      <div class="pd-conflict"><b>Zeitpunkte nach der Anlage, unterschiedlich formuliert:</b> UK 2017 nennt den Schulungsbeginn, ISPD 2019 und UK 2021 den Dialysebeginn. UK 2017: Anlage so planen, dass die Schulung 10 Tage bis 6 Wochen nach Anlage beginnt <span class="pd-src pd-src-uk">UK 2017 · S. 17 · 1C</span>. ISPD 2019 und UK 2021: Einlaufphase mindestens 2 Wochen vor elektivem Beginn <span class="pd-src pd-src-ispd">S. 424 · 1B</span> <span class="pd-src pd-src-uk">UK 2021 · S. 8</span>.</div>
+      <div class="pd-conflict"><b>Erster PET (peritonealer Äquilibrationstest), Angaben unterschiedlich:</b> UK 2017: 6 Wochen nach Beginn, dann mindestens jährlich <span class="pd-src pd-src-uk">UK 2017 · S. 21 · 1C</span>. Teitelbaum 2018: nach 4–6 Wochen PD; nicht für die Anfangsverordnung verwenden <span class="pd-src pd-src-rev">Review/Experte</span>.</div>
+    </div>
+
+    <!-- 6 AKI -->
+    <div class="pd-card pd-aki">
+      <h2><span class="pd-num">6</span>Akute Nierenschädigung (AKI)</h2>
+      <p class="pd-small">Eigene Leitlinie: ISPD 2020 zur PD bei AKI <span class="pd-src pd-src-ispd">ISPD 2020</span>. Gilt nicht für den dringlichen Start bei chronischer Nierenerkrankung. Seitenangaben = Journalseiten.</p>
+      <div class="pd-res" id="pd-aki-out">Für das Startvolumen nach Abb. 1 bitte oben das Gewicht eingeben.</div>
+      <h3>Dosis und Zyklen</h3>
+      <ul>
+        <li>Ziel wöchentliches Kt/V (Harnstoff) 3,5 bei kritisch Kranken, vergleichbar mit täglicher Hämodialyse; höher bringt nichts <span class="pd-src pd-src-ispd">S. 16, 23 · 1B</span></li>
+        <li>Für die meisten AKI-Patienten ist 2,2 gleichwertig zu höheren Dosen <span class="pd-src pd-src-ispd">S. 16, 23 · 1B</span></li>
+        <li>Anfangs eventuell Zyklen von 1–2 h, vor allem in den ersten 24–48 h; danach 4–6 h, wenn Urämie, Kalium, Überwässerung und Azidose kontrolliert sind <span class="pd-src pd-src-ispd">S. 16, 23 · 2C</span></li>
+        <li>Überwässerung: Glukosekonzentration erhöhen, Zyklen auf 2 h verkürzen <span class="pd-src pd-src-ispd">S. 16, 23 · 1C</span></li>
+        <li>Tidal-APD 25 l/24 h mit 70 % Tidalvolumen erreichte ein Überleben wie kontinuierliche Hämodiafiltration <span class="pd-src pd-src-ispd">S. 16, 23 · 1C</span></li>
+      </ul>
+      <h3>Lösung und Kalium</h3>
+      <ul>
+        <li>Bikarbonatlösung bei kritisch Kranken, besonders bei Leberfunktionsstörung oder hohem Laktat <span class="pd-src pd-src-ispd">S. 15, 21 · 1B</span>; Laktatlösung, wenn Bikarbonat fehlt <span class="pd-src pd-src-ispd">S. 16 · Practice Point</span></li>
+        <li>Kalium zusetzen (Lösung, oral oder i.v.), sobald Serum-Kalium &lt; 4 mmol/l; Ziel ≥ 4 mmol/l <span class="pd-src pd-src-ispd">S. 16, 21 · 1C</span>. Täglich messen <span class="pd-src pd-src-ispd">Practice Point</span>. Ohne Labor: nach 24 h erfolgreicher Dialyse KCl 4 mmol/l Dialysat erwägen <span class="pd-src pd-src-ispd">Practice Point</span></li>
+      </ul>
+      <details class="pd-more"><summary>Folgeverordnung nach Korrektur (Abb. 1, S. 26)</summary>
+        <div class="pd-tw"><table class="pd-t">
+          <tr><th>Gewicht</th><th>Volumen/24 h</th><th>Zyklen à 2000 ml</th><th>Zyklus / Verweilzeit (min)</th></tr>
+          <tr><td>50 kg</td><td>8 l</td><td>4</td><td>360 / 330</td></tr>
+          <tr><td>60 kg</td><td>12 l</td><td>6</td><td>240 / 210</td></tr>
+          <tr><td>70 kg</td><td>14 l</td><td>7</td><td>205 / 175</td></tr>
+          <tr><td>80 kg</td><td>16 l</td><td>8</td><td>180 / 150</td></tr>
+          <tr><td>90 kg</td><td>20 l</td><td>10</td><td>144 / 114</td></tr>
+        </table></div>
+        <p class="pd-small">Abbildung ohne Grad.</p>
+      </details>
+      <h3>Komplikationen, Ernährung, Ende</h3>
+      <ul>
+        <li>In Woche 1 bei Mobilisation Bauch leer oder kaum gefüllt. Frühe Leckage: kleinere Füllvolumina können helfen. Leckage beim stabileren Patienten: eventuell 24 h pausieren und mit kleineren Volumina neu beginnen <span class="pd-src pd-src-ispd">S. 28 · ohne Grad</span></li>
+        <li>Verlegung: zuerst Verstopfung, volle Blase und Knick ausschließen; dann durch erfahrenes Personal mit 20–50 ml NaCl 0,9 % spülen, nicht kräftig aspirieren. Ohne Erfolg: tPA (Gewebeplasminogenaktivator) 8 ml zu 1 mg/ml langsam einspritzen, 1 h belassen, bei Teilerfolg wiederholen. Ist der Katheter frei: Heparin 500 IE pro Liter Lösung <span class="pd-src pd-src-ispd">S. 27–28 · ohne Grad</span></li>
+        <li>Eiweiß etwa 1,2 g/kg/Tag <span class="pd-src pd-src-ispd">S. 28 · ohne Grad</span></li>
+        <li>Pause oder Ende erwägen bei Urin &gt; 1 l/24 h und spontan fallendem Kreatinin <span class="pd-src pd-src-ispd">S. 16, 23 · Practice Point</span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ===================== PERITONITIS ===================== -->
@@ -490,6 +772,15 @@
         <li><span class="pd-src pd-src-ispd">ISPD 2023</span> Chow KM, Li PKT, Cho Y, et al. ISPD catheter-related infection recommendations: 2023 update. Perit Dial Int 2023, doi:10.1177/08968608231172740. Seitenangaben = Seiten 1–19 der Online-Fassung.</li>
       </ul>
       <p class="pd-small">Evidenzgrad nach GRADE: 1 = „We recommend“, 2 = „We suggest“; A hohe, B mittlere, C niedrige, D sehr niedrige Sicherheit; Not Graded = ohne Grad.</p>
+      <h3>Tabs Katheteranlage und Andialyse</h3>
+      <ul>
+        <li><span class="pd-src pd-src-ispd">ISPD 2019</span> Crabtree JH, Shrestha BM, Chow KM, et al. Creating and maintaining optimal peritoneal dialysis access in the adult patient: 2019 update. Perit Dial Int 2019;39(5):414–436. Seitenangaben = Journalseiten.</li>
+        <li><span class="pd-src pd-src-ispd">ISPD 2020</span> Cullis B, Al-Hwiesh A, Kilonzo K, et al. ISPD guidelines for peritoneal dialysis in acute kidney injury: 2020 update (adults). Perit Dial Int 2021;41(1):15–31. Seitenangaben = Journalseiten.</li>
+        <li><span class="pd-src pd-src-uk">UK 2017</span> Woodrow G, Fan SL, Reid C, Denning J, et al. Renal Association Clinical Practice Guideline on peritoneal dialysis in adults and children. 2017. Seitenangaben = Seiten des PDF.</li>
+        <li><span class="pd-src pd-src-uk">UK 2021</span> Sood BR, Kessaris N, et al. UK Kidney Association Clinical Practice Guidelines for Peritoneal Access and Commentary on the 2019 ISPD Update. 2021. Seitenangaben = Seiten des PDF.</li>
+        <li><span class="pd-src pd-src-rev">Review/Experte</span> Ghaffari A, Kumar V, Guest S. Infrastructure requirements for an urgent-start peritoneal dialysis program. Perit Dial Int 2013;33(6):611–617.</li>
+        <li><span class="pd-src pd-src-rev">Review/Experte</span> Teitelbaum I. Crafting the prescription for patients starting peritoneal dialysis. Clin J Am Soc Nephrol 2018;13(3):483–485.</li>
+      </ul>
       <p class="pd-small">Die weiteren Tabs folgen mit ihren Quellen.</p>
     </div>
   </section>
@@ -1023,16 +1314,98 @@
   }
 
   /* ---------- Verdrahtung ---------- */
-  function updateAll(){ patWarn(); diagnose(); dose(); tag5(); erreger(); rueckfall(); }
+  /* ---------- Etappe 3: Technikwahl nach ISPD 2019, Tab. 2 (S. 419) ---------- */
+  var TAB2 = {
+    'voll|ja':    ['erweitert laparoskopisch', 'offen chirurgisch'],
+    'voll|nein':  ['erweitert laparoskopisch', 'bildgesteuert perkutan', 'offen chirurgisch <b>oder</b> peritoneoskopisch', 'perkutan ohne Bildsteuerung'],
+    'lokal|ja':   ['offen chirurgisch'],
+    'lokal|nein': ['bildgesteuert perkutan', 'offen chirurgisch <b>oder</b> peritoneoskopisch', 'perkutan ohne Bildsteuerung']
+  };
+  function technik(){
+    var out = $('pd-kt-out'); if (!out) return;
+    var n = radio('pd-kt-narkose'), v = radio('pd-kt-voroper'), miss = [];
+    if (!n) miss.push('Narkose');
+    if (!v) miss.push('Voroperation oder Peritonitis');
+    if (miss.length){ out.className = 'pd-res miss'; out.innerHTML = 'Es fehlt: ' + miss.join(', ') + '.'; return; }
+    var list = TAB2[n + '|' + v];
+    var h = '<strong>Reihenfolge der Präferenz</strong> <span class="pd-src pd-src-ispd">ISPD 2019 · Tab. 2, S. 419 · nicht graduiert</span><ol class="pd-rank">';
+    list.forEach(function(t){ h += '<li>' + t + '</li>'; });
+    h += '</ol>';
+    if (v === 'ja') h += '<div class="pd-hint">Bei mehrfach voroperiertem Bauch oder früherer Peritonitis sind perkutane und peritoneoskopische Anlage eventuell ungeeignet; keine Einbettung. Mit Ultraschall-Vorbeurteilung und Erfahrung ist perkutan oder peritoneoskopisch auch nach Bauch-OP möglich <span class="pd-src pd-src-ispd">S. 421 · ohne Grad</span></div>'
+      + '<div class="pd-conflict"><b>UK-Praxis abweichend:</b> Viele UK-Zentren legen perkutan an, teils mit Bildsteuerung auch nach Bauch-OP oder Peritonitis <span class="pd-src pd-src-uk">UK 2021 · S. 17 · ohne Grad</span></div>';
+    else h += '<div class="pd-hint">Perkutan und peritoneoskopisch eventuell ungeeignet bei Adipositas, wer nicht flach liegen kann oder Lokalanästhesie schlecht toleriert <span class="pd-src pd-src-ispd">S. 421 · ohne Grad</span></div>';
+    h += '<p class="pd-small" style="margin:6px 0 0;">Die Reihenfolge selbst ist nicht graduiert. Wenn laparoskopisch, dann mit erweiterten Verfahren <span class="pd-src pd-src-ispd">S. 418 · 1B</span>; perkutan mit Ultraschall oder Durchleuchtung, wenn verfügbar <span class="pd-src pd-src-ispd">2C</span> (UK: <span class="pd-src pd-src-uk">UK 2021 · S. 14 · 2D</span>). Zystennieren: offener Zugang für den ersten Port oder ultraschallgesteuerte Punktion <span class="pd-src pd-src-ispd">S. 422</span>.</p>';
+    out.className = 'pd-res info'; out.innerHTML = h;
+  }
+
+  /* ---------- Etappe 3: Andialyse ---------- */
+  function ghaffariVol(k){ return k <= 1.65 ? 500 : (k <= 1.8 ? 750 : 1000); }
+  function teitelbaumVol(k){ return k < 1.65 ? 750 : (k <= 1.8 ? 1000 : 1250); }
+  function andialyse(){
+    var out = $('pd-ad-out'), vol = $('pd-ad-vol'); if (!out) return;
+    var t = num('pd-ad-tage'), d = radio('pd-ad-dring'), k = num('pd-ad-kof'), miss = [];
+    vol.innerHTML = '';
+    if (t === null) miss.push('Tage seit Anlage');
+    if (!d) miss.push('Dringlichkeit');
+    if (miss.length){ out.className = 'pd-res miss'; out.innerHTML = 'Es fehlt: ' + miss.join(', ') + '.'; return; }
+    if (t < 0){ out.className = 'pd-res miss'; out.innerHTML = 'Tage seit Anlage dürfen nicht negativ sein.'; return; }
+    if (t >= 14){
+      out.className = 'pd-res ok';
+      out.innerHTML = '<strong>Einlaufphase von 2 Wochen erreicht</strong> (Tag ' + fmt(t) + '). Elektiver Beginn nach mindestens 2 Wochen <span class="pd-src pd-src-ispd">ISPD 2019 · S. 424 · 1B</span>. Füllvolumina in ml nennt die Leitlinie nicht.';
+      return;
+    }
+    if (d === 'elektiv'){
+      out.className = 'pd-res info';
+      out.innerHTML = '<strong>Elektiv: noch ' + fmt(14 - t) + ' Tag' + (14 - t === 1 ? '' : 'e') + ' bis Tag 14.</strong> Einlaufphase mindestens 2 Wochen vor elektivem Beginn <span class="pd-src pd-src-ispd">ISPD 2019 · S. 424 · 1B</span>; Beginn wenn möglich um 2 Wochen verschieben, um Leckagen zu vermeiden <span class="pd-src pd-src-ispd">S. 426 · 1B</span>. Bis dahin spülen: siehe <a href="#katheter" style="color:#00796b;font-weight:700;">Katheteranlage, Abschnitt 5</a>.';
+      return;
+    }
+    out.className = 'pd-res alarm';
+    out.innerHTML = '<strong>Dringlicher Start an Tag ' + fmt(t) + ' (unter 2 Wochen):</strong> liegend, kleine Volumina, intermittierend; in mobilen Phasen Bauch leer <span class="pd-src pd-src-ispd">ISPD 2019 · S. 424, 426–427 · 1C</span>. Füllvolumina in ml: in der Leitlinie nicht angegeben.';
+    if (k === null){
+      vol.innerHTML = '<div class="pd-res miss">Für das Füllvolumen aus der Übersichtsarbeit bitte die Körperoberfläche eingeben.</div>';
+      return;
+    }
+    if (k <= 0){ vol.innerHTML = '<div class="pd-res miss">Körperoberfläche muss größer als 0 m² sein.</div>'; return; }
+    var h = '';
+    if (k < 1 || k > 3) h += '<div class="pd-hint">Ungewöhnliche Körperoberfläche (' + fmt(k) + ' m²). Bitte prüfen, ob in m² eingegeben.</div>';
+    h += '<div class="pd-res info">Füllvolumen beim dringlichen Start bei ' + String(k).replace('.', ',') + ' m²: <span class="pd-dose">' + fmt(ghaffariVol(k)) + ' ml</span> <span class="pd-src pd-src-rev">Ghaffari 2013 · Review/Experte</span>'
+       + '<div class="pd-small" style="margin-top:4px;">Stufen: ≤ 1,65 m² 500 ml · 1,65–1,8 m² 750 ml · &gt; 1,8 m² 1000 ml</div></div>';
+    h += '<div class="pd-conflict"><b>Abweichende Angabe:</b> Teitelbaum 2018 gibt Ghaffari 2013 als Quelle an, nennt aber höhere Volumina: &lt; 1,65 m² 750 ml · bis 1,8 m² 1000 ml · größer 1250 ml; hier <b>' + fmt(teitelbaumVol(k)) + ' ml</b> <span class="pd-src pd-src-rev">Teitelbaum 2018 · Review/Experte</span>. Das Tool nimmt keinen Mittelwert.' + (k === 1.65 ? ' Genau 1,65 m² liegt bei Ghaffari in der unteren Stufe, bei Teitelbaum nicht.' : '') + '</div>';
+    vol.innerHTML = h;
+  }
+
+  /* ---------- Etappe 3: AKI-Startvolumen nach ISPD 2020, Abb. 1 (S. 26) ---------- */
+  function aki(){
+    var out = $('pd-aki-out'); if (!out) return;
+    var w = num('pd-gewicht');
+    if (w === null){ out.className = 'pd-res miss'; out.innerHTML = 'Für das Startvolumen nach Abb. 1 fehlt das Gewicht (Patientenleiste oben).'; return; }
+    if (w <= 0){ out.className = 'pd-res miss'; out.innerHTML = 'Gewicht muss größer als 0 kg sein.'; return; }
+    var src = ' <span class="pd-src pd-src-ispd">ISPD 2020 · Abb. 1, S. 26 · ohne Grad</span>';
+    var h;
+    if (w > 100){
+      out.className = 'pd-res miss';
+      out.innerHTML = 'Abb. 1 nennt Startvolumina nur bis 100 kg; für ' + fmt(w) + ' kg: in der Leitlinie nicht angegeben.' + src;
+      return;
+    }
+    if (w < 60) h = '<span class="pd-dose">1500 ml</span>, Zyklen von 120 min';
+    else if (w < 80) h = '<span class="pd-dose">2000 ml</span>, Zyklen von 120 min';
+    else if (w === 80) h = 'Abb. 1 ordnet 80 kg nicht eindeutig zu: <span class="pd-dose">2000 ml</span>, Zyklen von 120 min (60–80 kg) oder 90 min (80–100 kg)';
+    else h = '<span class="pd-dose">2000 ml</span>, Zyklen von 90 min';
+    out.className = 'pd-res info';
+    out.innerHTML = 'Start bei ' + fmt(w) + ' kg: ' + h + src
+      + '<div class="pd-small" style="margin-top:4px;">Bis Hyperkaliämie, Azidose und Überwässerung korrigiert sind; danach Folgeverordnung (Tabelle unten). Eiweiß etwa 1,2 g/kg/Tag ≈ ' + fmt(Math.round(w * 1.2)) + ' g/Tag <span class="pd-src pd-src-ispd">S. 28 · ohne Grad</span></div>';
+  }
+
+  function updateAll(){ patWarn(); diagnose(); dose(); tag5(); erreger(); rueckfall(); technik(); andialyse(); aki(); }
 
   document.addEventListener('DOMContentLoaded', function(){
     fillAbSelect(); fillErr(); buildTab5();
     readHandover();
     var ids = ['pd-gewicht','pd-groesse','pd-alter','pd-geschlecht','pd-urin','pd-verfahren','pd-beutel',
                'pd-dx-leuko','pd-dx-einheit','pd-dx-pmn','pd-dx-dwell','pd-dx-kultur','pd-dx-apdkurz',
-               'pd-ab','pd-err','pd-rf-abstand','pd-rf-einheit','pd-rf-erreger'];
+               'pd-ab','pd-err','pd-rf-abstand','pd-rf-einheit','pd-rf-erreger','pd-ad-tage','pd-ad-kof'];
     ids.forEach(function(id){ var el = $(id); if (!el) return; el.addEventListener('input', updateAll); el.addEventListener('change', updateAll); });
-    ['pd-dx-schmerz','pd-dx-trueb','pd-modus','pd-dwell','pd-t5'].forEach(function(n){
+    ['pd-dx-schmerz','pd-dx-trueb','pd-modus','pd-dwell','pd-t5','pd-kt-narkose','pd-kt-voroper','pd-ad-dring'].forEach(function(n){
       document.querySelectorAll('input[name="' + n + '"]').forEach(function(r){ r.addEventListener('change', updateAll); });
     });
     fromHash();

@@ -310,13 +310,15 @@ document.getElementById('tool-sepsis').style.display = name === 'sepsis' ? 'bloc
 Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-Präfix `pd-`, zuerst für 390 px gestaltet. Reines HTML/CSS/JS, ein IIFE, Auto-Berechnung bei jeder Eingabe.
 
 - **Tabs per Anker:** `pd.html#katheter`, `#andialyse`, `#peritonitis`, `#pet`, `#regime`, `#troubleshooting`, `#quellen`. Ohne Anker öffnet sich `#peritonitis`. Navigation über `<a class="pd-tab" data-tab="…">`, Panels `pd-tab-<name>`, Umschalten über `hashchange`.
-- **Stand:** Peritonitis fertig (Etappe 2). Katheteranlage, Andialyse, PET, Regime/Dosis und Troubleshooting zeigen „in Arbeit“ (Etappen 3–5).
+- **Stand:** Peritonitis fertig (Etappe 2), Katheteranlage und Andialyse fertig (Etappe 3). PET, Regime/Dosis und Troubleshooting zeigen „in Arbeit“ (Etappen 4–5).
 - **Patientenleiste:** `pd-gewicht`, `pd-groesse`, `pd-alter`, `pd-geschlecht` (m/w), `pd-urin`, `pd-verfahren` (CAPD/APD), `pd-beutel`. Warnung bei Gewicht < 30 oder > 200 kg und Beutel > 3 l. Nichts wird gespeichert, nichts in die Adresse geschrieben, `autocomplete="off"`.
 - **Übergabe aus index.html:** `window.pdHandover()` schreibt `{gewicht, groesse, alter, geschlecht:'m'|'w'}` in `sessionStorage['pd-uebergabe']`. `pd.html` liest den Schlüssel einmal, löscht ihn sofort und füllt nur leere Felder. Das Tool funktioniert auch ohne Übergabe.
 - **Links auf pd.html:** Kopf von `index.html` („💧 PD-Tool“), CKD-Tab (`#ckd-pd-link`, nur sichtbar bei `dialysis_status === 'peritoneal'`, gesteuert über `window.pdLinkAutoImport`, das auch in `ckdPushLive` hängt), Feature-Karte auf `nephro-tool-landing.html`.
 - **Dosisrechner:** Array `AB` = ISPD 2022 Tab. 5 (S. 124). Fehlt eine nötige Eingabe, erscheint keine Dosis, sondern „Keine Dosis ohne: …“. Keine Höchstdosis erfinden. +25 % (Fußnote d) nur bei kontinuierlicher Gabe von Cefazolin, Cefepim, Ceftazidim und Urin > 100 ml/Tag. „Ergebnis kopieren“ ohne Datum und Uhrzeit.
+- **Katheteranlage (Etappe 3):** ISPD 2019 (Crabtree). Check vorher, selbst gezeichnete SVG-Skizze (Symphyse, Cuffs, Exit), Technikwahl `technik()` aus Objekt `TAB2` = Tab. 2 S. 419 (Radios `pd-kt-narkose`, `pd-kt-voroper`), OP-Tag nach Tab. 1 S. 418, Spülen/Verband/Qualitätsziele S. 430, Sonderfälle. Exit-Abstand mit beiden Angaben: ≥ 2 cm (Tab. 1) und 2–4 cm (Text S. 417).
+- **Andialyse (Etappe 3):** `andialyse()` mit `pd-ad-tage`, `pd-ad-dring`, `pd-ad-kof`. Elektiv ≥ 14 Tage (1B), dringlich < 14 Tage (1C). Füllvolumen nur beim dringlichen Start: Ghaffari 2013 (≤ 1,65 m² 500 / ≤ 1,8 m² 750 / > 1,8 m² 1000 ml, Marke Review/Experte) plus Widerspruchskasten Teitelbaum 2018 (750/1000/1250 ml). Körperoberfläche wird eingegeben, nicht berechnet (keine Quelle nennt eine Formel). AKI getrennt: `aki()` nach ISPD 2020 Abb. 1 S. 26 aus `pd-gewicht` (< 60 kg 1500 ml/120 min, 60–80 kg 2000/120, 80–100 kg 2000/90; genau 80 kg wird als nicht eindeutig gezeigt; > 100 kg nicht angegeben).
 - **Einmalige Pflege:** i.p. Dosen bei PD-Peritonitis werden nur in `pd.html` gepflegt. `abxData` in `index.html` und `crit-care.html` führt für PD nur noch i.v./p.o. plus Link auf `pd.html#peritonitis` (umgestellt nach dem Go-live von Etappe 2).
-- **Quellenregeln:** Jeder Wert stammt aus `PD/` (lokal, gitignored; Werte und Abgleich in `PD/Werte.md`). Herkunftsmarken `ISPD`, `UK 2017`, `Review/Experte` mit Jahr, Seite und GRADE-Grad. Tabellen als Seitenbild prüfen. Leukozyten im Dialysat pro µl. Widersprechen sich Quellen, beide nennen. ISPD 2022: Journalseite = PDF-Seite + 109.
+- **Quellenregeln:** Jeder Wert stammt aus `PD/` (lokal, gitignored; Werte und Abgleich in `PD/Werte.md`). Herkunftsmarken `ISPD`, `UK 2017`, `Review/Experte` mit Jahr, Seite und GRADE-Grad. Tabellen als Seitenbild prüfen. Leukozyten im Dialysat pro µl. Widersprechen sich Quellen, beide nennen. Seitenzuordnung: ISPD 2022 Journalseite = PDF-Seite + 109; ISPD 2019 = PDF + 413; ISPD 2020 AKI = PDF + 14; UK 2017 und UK 2021 (Sood) = PDF-Seite. Die Marke `UK 2021` steht für die UK-Zugangsleitlinie (Sood) und nutzt dieselbe Farbe wie `UK 2017`.
 
 ---
 
@@ -371,7 +373,8 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 - ⬜ **Glomerulonephritis / ANCA-Vaskulitis** — KDIGO 2024 Leitlinie vorhanden
 - ⬜ **Druckansicht** verbessern (aktuell nur CKD-Arztbrief print-optimiert)
 - ⬜ Navigation/Links zwischen index.html und crit-care.html
-- ⬜ **pd.html Etappen 3–5:** Katheteranlage/Andialyse, PET/Regime und Dosis, Troubleshooting
+- ✅ **pd.html Etappe 3:** Katheteranlage und Andialyse
+- ⬜ **pd.html Etappen 4–5:** PET/Regime und Dosis, Troubleshooting
 
 ---
 
