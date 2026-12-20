@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PD-Tool · Peritonealdialyse</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #eef3f2; color: #263238; font-size: 15px; line-height: 1.45; }
+  a { color: #00695c; }
+
+  /* Kopf */
+  .pd-header { background: linear-gradient(135deg, #004d40 0%, #00796b 100%); color: #fff; padding: 12px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  .pd-header .pd-logo { font-size: 1.7rem; }
+  .pd-header h1 { font-size: 1.1rem; font-weight: 700; }
+  .pd-header p { font-size: .74rem; opacity: .85; }
+  .pd-header .pd-back { margin-left: auto; flex-shrink: 0; color: #fff; border: 1.5px solid rgba(255,255,255,.7); border-radius: 8px; padding: 6px 10px; font-size: .8rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+  .pd-wrap { max-width: 980px; margin: 0 auto; padding: 12px 10px 40px; }
+  .pd-adult { display: inline-block; background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; border-radius: 6px; padding: 2px 8px; font-size: .74rem; font-weight: 700; margin-bottom: 8px; }
+
+  /* Karten */
+  .pd-card { background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 14px 14px; margin-bottom: 14px; }
+  .pd-card h2 { font-size: 1.02rem; color: #004d40; margin-bottom: 10px; }
+  .pd-card h3 { font-size: .92rem; color: #00695c; margin: 12px 0 6px; }
+  .pd-card p, .pd-card li { font-size: .88rem; }
+  .pd-card ul, .pd-card ol { padding-left: 20px; }
+  .pd-card li { margin-bottom: 4px; }
+  .pd-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #00796b; color: #fff; font-size: .8rem; margin-right: 6px; vertical-align: 1px; }
+
+  /* Herkunftsmarken */
+  .pd-src { display: inline-block; font-size: .7rem; font-weight: 600; border-radius: 5px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; vertical-align: 1px; }
+  .pd-src-ispd { background: #e0f2f1; color: #00695c; border: 1px solid #80cbc4; }
+  .pd-src-uk { background: #e8eaf6; color: #283593; border: 1px solid #9fa8da; }
+  .pd-src-rev { background: #f3e5f5; color: #6a1b9a; border: 1px solid #ce93d8; }
+
+  /* Patientenleiste */
+  .pd-pat { background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.07); padding: 10px 12px; margin-bottom: 12px; border-top: 4px solid #00796b; }
+  .pd-pat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .pd-pat-head strong { font-size: .88rem; color: #004d40; }
+  .pd-pat-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 10px; }
+  @media (min-width: 700px) { .pd-pat-grid { grid-template-columns: repeat(7, minmax(0,1fr)); } }
+  .pd-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .pd-f label { font-size: .7rem; font-weight: 700; color: #455a64; text-transform: uppercase; letter-spacing: .3px; }
+  .pd-f input, .pd-f select { width: 100%; padding: 7px 8px; border: 1.5px solid #cfd8dc; border-radius: 8px; font-size: .92rem; background: #fafafa; }
+  .pd-f input:focus, .pd-f select:focus { outline: none; border-color: #00796b; background: #fff; }
+  .pd-warn-inline { font-size: .74rem; color: #c62828; }
+  .pd-small { font-size: .76rem; color: #607d8b; }
+  .pd-btn { padding: 7px 12px; border-radius: 8px; border: 1.5px solid #00796b; background: #fff; color: #00796b; font-size: .8rem; font-weight: 700; cursor: pointer; }
+  .pd-btn:hover { background: #e0f2f1; }
+  .pd-btn-solid { background: #00796b; color: #fff; }
+  .pd-btn-solid:hover { background: #004d40; }
+
+  /* Tabs */
+  .pd-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: thin; }
+  .pd-tab { flex-shrink: 0; padding: 8px 12px; border-radius: 20px; border: 1.5px solid #b2dfdb; background: #fff; color: #00695c; font-size: .84rem; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; }
+  .pd-tab.active { background: #00796b; border-color: #00796b; color: #fff; }
+  .pd-panel { display: none; }
+  .pd-panel.active { display: block; }
+
+  /* Formulare im Tab */
+  .pd-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 10px; }
+  @media (min-width: 700px) { .pd-grid2 { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  .pd-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pd-seg label { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 1.5px solid #cfd8dc; border-radius: 8px; font-size: .85rem; cursor: pointer; background: #fafafa; text-transform: none; letter-spacing: 0; font-weight: 500; color: #263238; }
+  .pd-seg input { accent-color: #00796b; width: auto; padding: 0; }
+  .pd-check { display: flex; gap: 8px; align-items: flex-start; font-size: .88rem; margin-bottom: 6px; }
+  .pd-check input { margin-top: 3px; accent-color: #00796b; flex-shrink: 0; }
+
+  /* Ergebnisboxen */
+  .pd-res { margin-top: 10px; border-radius: 10px; padding: 10px 12px; font-size: .88rem; background: #f5f7f7; border-left: 4px solid #90a4ae; }
+  .pd-res.ok { background: #e8f5e9; border-left-color: #2e7d32; }
+  .pd-res.alarm { background: #ffebee; border-left-color: #c62828; }
+  .pd-res.info { background: #e0f2f1; border-left-color: #00796b; }
+  .pd-res.miss { background: #fff8e1; border-left-color: #ffa000; }
+  .pd-res strong.big { font-size: 1.05rem; }
+  .pd-res .pd-dose { font-size: 1.15rem; font-weight: 700; color: #004d40; }
+  .pd-calc { font-size: .78rem; color: #455a64; margin-top: 6px; font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .pd-hint { background: #fff8e1; border-left: 4px solid #ffa000; border-radius: 8px; padding: 8px 10px; font-size: .84rem; margin: 8px 0; }
+  .pd-conflict { background: #fce4ec; border-left: 4px solid #ad1457; border-radius: 8px; padding: 8px 10px; font-size: .84rem; margin: 8px 0; }
+  .pd-nw { white-space: nowrap; }
+
+  /* Tabellen */
+  .pd-tw { overflow-x: auto; }
+  table.pd-t { width: 100%; border-collapse: collapse; font-size: .8rem; }
+  table.pd-t th { background: #e0f2f1; color: #004d40; text-align: left; padding: 6px 7px; border-bottom: 2px solid #80cbc4; }
+  table.pd-t td { padding: 6px 7px; border-bottom: 1px solid #eceff1; vertical-align: top; }
+
+  details.pd-more { margin-top: 10px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 6px 10px; background: #fcfcfc; }
+  details.pd-more summary { cursor: pointer; font-weight: 600; color: #00695c; font-size: .86rem; }
+  details.pd-more[open] summary { margin-bottom: 6px; }
+
+  .pd-disclaimer { background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 10px 12px; font-size: .8rem; color: #5d4037; margin-top: 16px; }
+  .pd-todo { text-align: center; padding: 26px 12px; color: #607d8b; }
+  .pd-todo div { font-size: 2rem; }
+  .pd-copy-ok { font-size: .76rem; color: #2e7d32; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<header class="pd-header">
+  <span class="pd-logo">💧</span>
+  <div>
+    <h1>PD-Tool</h1>
+    <p>Peritonealdialyse · leitlinienbasiert</p>
+  </div>
+  <a class="pd-back" href="index.html" title="Zurück zum Nephro-Tool">← Nephro-Tool</a>
+</header>
+
+<div class="pd-wrap">
+  <span class="pd-adult">Nur für Erwachsene</span>
+
+  <!-- ===================== PATIENTENLEISTE ===================== -->
+  <section class="pd-pat" aria-label="Patientendaten">
+    <div class="pd-pat-head">
+      <strong>Patient</strong>
+      <span class="pd-small" id="pd-handover-note"></span>
+      <button type="button" class="pd-btn" onclick="pdClearPatient()">Leeren</button>
+    </div>
+    <div class="pd-pat-grid">
+      <div class="pd-f"><label for="pd-gewicht">Gewicht (kg)</label><input autocomplete="off" type="number" id="pd-gewicht" inputmode="decimal" min="0" step="0.1" placeholder="z. B. 70"></div>
+      <div class="pd-f"><label for="pd-groesse">Größe (cm)</label><input autocomplete="off" type="number" id="pd-groesse" inputmode="decimal" min="0" step="1" placeholder="z. B. 175"></div>
+      <div class="pd-f"><label for="pd-alter">Alter (Jahre)</label><input autocomplete="off" type="number" id="pd-alter" inputmode="numeric" min="0" step="1" placeholder="z. B. 65"></div>
+      <div class="pd-f"><label for="pd-geschlecht">Geschlecht</label>
+        <select autocomplete="off" id="pd-geschlecht"><option value="">–</option><option value="m">männlich</option><option value="w">weiblich</option></select></div>
+      <div class="pd-f"><label for="pd-urin">Urin (ml/Tag)</label><input autocomplete="off" type="number" id="pd-urin" inputmode="numeric" min="0" step="10" placeholder="z. B. 500"></div>
+      <div class="pd-f"><label for="pd-verfahren">Verfahren</label>
+        <select autocomplete="off" id="pd-verfahren"><option value="">–</option><option value="CAPD">CAPD</option><option value="APD">APD</option></select></div>
+      <div class="pd-f"><label for="pd-beutel">Beutel (l)</label><input autocomplete="off" type="number" id="pd-beutel" inputmode="decimal" min="0" step="0.1" placeholder="z. B. 2"></div>
+    </div>
+    <div id="pd-pat-warn" class="pd-warn-inline"></div>
+    <div class="pd-small" style="margin-top:4px;">CAPD = kontinuierliche ambulante Peritonealdialyse (PD), APD = automatisierte PD (Cycler). Es wird nichts gespeichert.</div>
+  </section>
+
+  <!-- ===================== TABS ===================== -->
+  <nav class="pd-tabs" role="tablist">
+    <a class="pd-tab" href="#katheter" data-tab="katheter">Katheteranlage</a>
+    <a class="pd-tab" href="#andialyse" data-tab="andialyse">Andialyse</a>
+    <a class="pd-tab" href="#peritonitis" data-tab="peritonitis">Peritonitis</a>
+    <a class="pd-tab" href="#pet" data-tab="pet">PET</a>
+    <a class="pd-tab" href="#regime" data-tab="regime">Regime und Dosis</a>
+    <a class="pd-tab" href="#troubleshooting" data-tab="troubleshooting">Troubleshooting</a>
+    <a class="pd-tab" href="#quellen" data-tab="quellen">Quellen</a>
+  </nav>
+
+  <!-- ===================== KATHETERANLAGE (Etappe 3) ===================== -->
+  <section class="pd-panel" id="pd-tab-katheter">
+    <div class="pd-card pd-todo"><div>🛠️</div><p>Der Tab Katheteranlage ist in Arbeit.</p></div>
+  </section>
+
+  <!-- ===================== ANDIALYSE (Etappe 3) ===================== -->
+  <section class="pd-panel" id="pd-tab-andialyse">
+    <div class="pd-card pd-todo"><div>🛠️</div><p>Der Tab Andialyse ist in Arbeit.</p></div>
+  </section>
+
+  <!-- ===================== PERITONITIS ===================== -->
+  <section class="pd-panel" id="pd-tab-peritonitis">
+
+    <p class="pd-small" style="margin-bottom:10px;">Grundlage: Leitlinie der International Society for Peritoneal Dialysis (ISPD) zur Peritonitis 2022 <span class="pd-src pd-src-ispd">ISPD 2022</span> und zu Katheterinfektionen 2023 <span class="pd-src pd-src-ispd">ISPD 2023</span>. Evidenzgrad nach GRADE: 1 = Empfehlung, 2 = Vorschlag, A–D = Sicherheit der Evidenz.</p>
+
+    <!-- 1 SOFORT -->
+    <div class="pd-card">
+      <h2><span class="pd-num">1</span>Sofort: die ersten Minuten</h2>
+      <div class="pd-hint"><strong>Trübes Dialysat = Peritonitis</strong>, bis das Gegenteil bewiesen ist, und so behandeln. <span class="pd-src pd-src-ispd">ISPD 2022 · S. 119 · 1C</span></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-c1"><label for="pd-c1">Anamnese: Kontamination oder Diskonnektion, Endoskopie oder gynäkologischer Eingriff, Verstopfung oder Durchfall, frühere Peritonitis und Exit-Site-Infekte <span class="pd-src pd-src-ispd">S. 120</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-c2"><label for="pd-c2">Exit-Site, Katheterlumen und Tunnel ansehen und abtasten; Sekret an der Exit-Site abstreichen und kultivieren <span class="pd-src pd-src-ispd">Abb. 1, S. 120</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-c3"><label for="pd-c3">Dialysat ablassen und ansehen</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-c4"><label for="pd-c4">Zellzahl mit Differenzierung, Gramfärbung</label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-c5"><label for="pd-c5">Kultur in Blutkulturflaschen <span class="pd-src pd-src-ispd">S. 121 · 1C</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-c6"><label for="pd-c6"><strong>Antibiotikum sofort beginnen</strong>, i.p. (intraperitoneal) oder systemisch, sobald die Proben abgenommen sind; nicht auf Befunde warten <span class="pd-src pd-src-ispd">S. 122 · 1B</span>. Bevorzugt i.p., außer bei Sepsis <span class="pd-src pd-src-ispd">S. 123 · 1B</span>; Verweilzeit mindestens 6 h <span class="pd-src pd-src-ispd">Abb. 1</span></label></div>
+      <div class="pd-check"><input autocomplete="off" type="checkbox" id="pd-c7"><label for="pd-c7">Pilzprophylaxe dazu verordnen (→ Abschnitt 3)</label></div>
+
+      <h3>APD ohne Dialysat im Bauch (kein Tageswechsel)</h3>
+      <p>1 l Dialyselösung einlaufen lassen, 2 h verweilen lassen, dann ablassen und untersuchen. <span class="pd-src pd-src-ispd">S. 120–121</span></p>
+
+      <h3>Weiteres</h3>
+      <ul>
+        <li>Blutkulturen meist negativ; nur bei Sepsis oder Immunsuppression abnehmen. <span class="pd-src pd-src-ispd">S. 120</span></li>
+        <li>Röntgen Abdomen meist unnötig und irreführend: freie Luft bei etwa einem Drittel der CAPD-Patienten. <span class="pd-src pd-src-ispd">S. 120</span></li>
+        <li>Umschriebener Schmerz oder Druckschmerz → an chirurgische Ursache denken. <span class="pd-src pd-src-ispd">S. 120</span></li>
+        <li>Kann i.p. nicht sofort gegeben werden (Notaufnahme, nachts), vorübergehend systemisch beginnen und so bald wie möglich auf i.p. umstellen. <span class="pd-src pd-src-ispd">S. 123</span></li>
+      </ul>
+      <details class="pd-more"><summary>Differenzialdiagnose trübes Dialysat (Tab. 4)</summary>
+        <p><strong>Zellulär:</strong> Polymorphkernige (infektiöse Peritonitis mit positiver oder steriler Kultur, chemische Peritonitis); Eosinophile (Dialysat-Eosinophilie, chemische Peritonitis); Monozyten/Makrophagen (Probe aus „trockenem“ Bauch nach langer Pause); Erythrozyten (Hämoperitoneum); maligne Zellen (Lymphom, Peritonealmetastasen).</p>
+        <p><strong>Nicht zellulär:</strong> Fibrin; Triglyzeride, milchig (Kalziumantagonisten, Lymphabflussstörung, akute Pankreatitis). <span class="pd-src pd-src-ispd">ISPD 2022 · S. 121</span></p>
+      </details>
+    </div>
+
+    <!-- 2 DIAGNOSE -->
+    <div class="pd-card">
+      <h2><span class="pd-num">2</span>Diagnose-Check</h2>
+      <p>Peritonitis, wenn mindestens <strong>2 von 3</strong> Kriterien erfüllt sind: (1) Bauchschmerz und/oder trübes Dialysat; (2) Leukozyten im Dialysat &gt; 100/µl (= 0,1 × 10⁹/l) nach mindestens 2 h Verweilzeit mit &gt; 50 % Polymorphkernigen (PMN); (3) positive Dialysatkultur. <span class="pd-src pd-src-ispd">ISPD 2022 · S. 112, 119 · 1C</span></p>
+      <div class="pd-grid2" style="margin-top:10px;">
+        <div class="pd-f"><label>Bauchschmerz</label><div class="pd-seg"><label><input autocomplete="off" type="radio" name="pd-dx-schmerz" value="1">ja</label><label><input autocomplete="off" type="radio" name="pd-dx-schmerz" value="0">nein</label></div></div>
+        <div class="pd-f"><label>Dialysat</label><div class="pd-seg"><label><input autocomplete="off" type="radio" name="pd-dx-trueb" value="1">trüb</label><label><input autocomplete="off" type="radio" name="pd-dx-trueb" value="0">klar</label></div></div>
+        <div class="pd-f"><label for="pd-dx-leuko">Leukozyten</label><input autocomplete="off" type="number" id="pd-dx-leuko" inputmode="decimal" min="0" step="any" placeholder="z. B. 150"></div>
+        <div class="pd-f"><label for="pd-dx-einheit">Einheit</label><select autocomplete="off" id="pd-dx-einheit"><option value="ul">/µl</option><option value="g">× 10⁹/l</option></select></div>
+        <div class="pd-f"><label for="pd-dx-pmn">PMN-Anteil (%)</label><input autocomplete="off" type="number" id="pd-dx-pmn" inputmode="decimal" min="0" max="100" placeholder="z. B. 60"></div>
+        <div class="pd-f"><label for="pd-dx-dwell">Verweilzeit (h)</label><input autocomplete="off" type="number" id="pd-dx-dwell" inputmode="decimal" min="0" step="0.5" placeholder="z. B. 3"></div>
+        <div class="pd-f"><label for="pd-dx-kultur">Kultur</label><select autocomplete="off" id="pd-dx-kultur"><option value="">ausstehend</option><option value="pos">positiv</option><option value="neg">negativ</option></select></div>
+        <div class="pd-f"><label>APD kurze Zyklen</label><div class="pd-seg"><label><input autocomplete="off" type="checkbox" id="pd-dx-apdkurz">Probe aus kurzen Zyklen</label></div></div>
+      </div>
+      <div id="pd-dx-out" class="pd-res">Eingaben fehlen noch.</div>
+      <div style="margin-top:8px;"><button type="button" class="pd-btn" onclick="pdCopy('pd-dx-out', this)">Ergebnis kopieren</button></div>
+    </div>
+
+    <!-- 3 EMPIRISCH + DOSISRECHNER -->
+    <div class="pd-card" id="pd-dosis">
+      <h2><span class="pd-num">3</span>Empirische Therapie und Dosisrechner i.p.</h2>
+      <ul>
+        <li>Zentrumsspezifisch, <strong>grampositiv und gramnegativ</strong> abdecken. <span class="pd-src pd-src-ispd">S. 122 · 1C</span></li>
+        <li>Grampositiv: Cephalosporin der 1. Generation (Cefazolin) <em>oder</em> Vancomycin. Gramnegativ: Cephalosporin der 3. Generation (Ceftazidim) <em>oder</em> Aminoglykosid. <span class="pd-src pd-src-ispd">S. 122 · 1B</span></li>
+        <li>Alternative: Cefepim allein. <span class="pd-src pd-src-ispd">S. 122 · 2B</span></li>
+        <li>i.p. bevorzugt, solange Verträglichkeit und Stabilität im Beutel es erlauben, außer bei systemischer Sepsis. <span class="pd-src pd-src-ispd">S. 123 · 1B</span></li>
+        <li>Aminoglykosid i.p. 1 × täglich (intermittierend) <span class="pd-src pd-src-ispd">S. 123 · 2B</span>; lange Gabe vermeiden <span class="pd-src pd-src-ispd">S. 123 · 1C</span>; N-Acetylcystein 600 mg 2 ×/Tag oral zum Ohrschutz möglich <span class="pd-src pd-src-ispd">S. 123, 126 · 2B</span>.</li>
+      </ul>
+
+      <h3>Dosisrechner (Tabelle 5)</h3>
+      <div class="pd-grid2">
+        <div class="pd-f" style="grid-column: span 2;"><label for="pd-ab">Wirkstoff</label><select autocomplete="off" id="pd-ab"></select></div>
+        <div class="pd-f" style="grid-column: span 2;"><label>Gabe</label><div class="pd-seg">
+          <label><input autocomplete="off" type="radio" name="pd-modus" value="int">intermittierend (1 Beutel/Tag)</label>
+          <label><input autocomplete="off" type="radio" name="pd-modus" value="kont">kontinuierlich (jeder Beutel)</label></div></div>
+        <div class="pd-f" style="grid-column: span 2;" id="pd-dwell-wrap"><label>Verweilzeit des Antibiotika-Beutels</label><div class="pd-seg">
+          <label><input autocomplete="off" type="radio" name="pd-dwell" value="lang">lang</label>
+          <label><input autocomplete="off" type="radio" name="pd-dwell" value="kurz">kurz</label></div>
+          <span class="pd-small">Eine Stundengrenze zwischen lang und kurz nennt die Leitlinie nicht. Für den Antibiotika-Beutel gilt: Verweilzeit mindestens 6 h (Tab. 5, Abb. 1).</span></div>
+      </div>
+      <div class="pd-small" style="margin-top:6px;">Gewicht, Verfahren, Beutelvolumen und Urinmenge kommen aus der Patientenleiste oben.</div>
+      <div id="pd-dose-out" class="pd-res">Bitte einen Wirkstoff wählen.</div>
+      <div style="margin-top:8px;"><button type="button" class="pd-btn" onclick="pdCopy('pd-dose-out', this)">Ergebnis kopieren</button></div>
+
+      <details class="pd-more"><summary>Gesamte Tabelle 5 ansehen</summary>
+        <div class="pd-tw" id="pd-tab5"></div>
+        <p class="pd-small" style="margin-top:6px;">Fußnoten: a) Ampicillin i.p. nicht bei Enterokokken-Peritonitis. b) zusammen mit 500 mg i.v. 2 ×/Tag. c) Bei APD evtl. Zusatzdosen nötig, Verweilzeit ≥ 6 h bevorzugt. d) Bei relevanter Restfunktion evtl. Dosis +25 %. <span class="pd-src pd-src-ispd">ISPD 2022 · Tab. 5, S. 124</span></p>
+      </details>
+
+      <h3>Im selben Beutel</h3>
+      <ul>
+        <li><strong>Nicht mischen:</strong> Aminoglykosid und Penicillin (chemisch unverträglich). <span class="pd-src pd-src-ispd">S. 126</span></li>
+        <li>Verträglich: Gentamicin mit Cefazolin oder Vancomycin; Ceftazidim mit Cefazolin oder Vancomycin. <span class="pd-src pd-src-ispd">S. 126</span></li>
+        <li>Haltbarkeit in Glukoselösung: Vancomycin 28 Tage bei Raumtemperatur; Gentamicin 14 Tage (kürzer mit Heparin); Cefazolin 8 Tage, gekühlt 14 Tage; Ceftazidim 4 Tage, gekühlt 7 Tage; Cefepim gekühlt 14 Tage. <span class="pd-src pd-src-ispd">S. 126</span></li>
+      </ul>
+
+      <h3>Begleitend</h3>
+      <ul>
+        <li><strong>Pilzprophylaxe bei jeder Antibiotikagabe:</strong> Nystatin 500.000 IE 4 ×/Tag oral oder Fluconazol 200 mg alle 48 h. <span class="pd-src pd-src-ispd">S. 119 · 1B</span></li>
+        <li>Heparin 500 IE/l i.p. bei trübem Dialysat (gegen Fibrinverschluss). <span class="pd-src pd-src-ispd">S. 127</span></li>
+        <li>Überwässerung: Icodextrin erwägen. <span class="pd-src pd-src-ispd">S. 127 · 2C</span> Bei Diabetes Blutzucker engmaschig.</li>
+        <li>Spülung (Lavage) nicht, um die Heilung zu verbessern. <span class="pd-src pd-src-ispd">S. 127 · 2B</span></li>
+        <li>Vancomycin-Spiegel: Ein Zielwert wird nicht empfohlen; die Leitlinie beschreibt nur Studien (u. a. Spiegel &lt; 10,1 mg/l an Tag 5 mit schlechterem Verlauf). <span class="pd-src pd-src-ispd">S. 123</span></li>
+        <li>APD: Dosen aus der CAPD nicht einfach übertragen; Umstellung auf CAPD bei kontinuierlicher Gabe erwägen. Cefazolin und Ceftazidim sind auch bei kurzen Cycler-Wechseln einsetzbar. <span class="pd-src pd-src-ispd">S. 126</span></li>
+      </ul>
+    </div>
+
+    <!-- 4 VERLAUF -->
+    <div class="pd-card">
+      <h2><span class="pd-num">4</span>Verlauf: Tag 2, 3 und 5</h2>
+      <ul>
+        <li><strong>Tag 2 (48 h):</strong> meist deutlich besser. Ohne Besserung Zellzahl und Kultur wiederholen, Katheterlumen, Exit-Site und Tunnel erneut ansehen. Therapie nach Erreger und Resistenz anpassen. <span class="pd-src pd-src-ispd">S. 128 · 1C</span></li>
+        <li><strong>Tag 3:</strong> Zellzahl und Kultur wiederholen (Abb. 2, 4). Leukozyten ≥ 1090/µl an Tag 3 bzw. &gt; 1000/µl an Tag 3–4 sagten in retrospektiven Studien Therapieversagen voraus. <span class="pd-src pd-src-ispd">S. 128</span></li>
+        <li><strong>Tag 5:</strong> Entscheidung unten.</li>
+      </ul>
+      <div class="pd-grid2">
+        <div class="pd-f" style="grid-column: span 2;"><label>Dialysat nach 5 Tagen passender Therapie</label><div class="pd-seg">
+          <label><input autocomplete="off" type="radio" name="pd-t5" value="klar">klar</label>
+          <label><input autocomplete="off" type="radio" name="pd-t5" value="faellt">nicht klar, Zellzahl fällt deutlich</label>
+          <label><input autocomplete="off" type="radio" name="pd-t5" value="nein">nicht klar, keine deutliche Besserung</label>
+          <label><input autocomplete="off" type="radio" name="pd-t5" value="schlecht">klinisch schlechter</label></div></div>
+      </div>
+      <div id="pd-t5-out" class="pd-res">Bitte den Befund an Tag 5 wählen.</div>
+
+      <h3>Ambulant oder stationär</h3>
+      <p>Stationär bei Fieber, Sepsis, starken Schmerzen oder wenn die PD zu Hause nicht möglich ist. <span class="pd-src pd-src-ispd">Abb. 1, S. 120</span> Bei geringen Schmerzen ambulant mit i.p. Therapie möglich, Kontrolle innerhalb von 3 Tagen. <span class="pd-src pd-src-ispd">S. 120</span> Die Entscheidung hängt außerdem ab von Versorgung zu Hause, Kreislauf, Verfahren und Zuverlässigkeit. <span class="pd-src pd-src-ispd">S. 127</span></p>
+    </div>
+
+    <!-- 5 ERREGER -->
+    <div class="pd-card">
+      <h2><span class="pd-num">5</span>Erreger</h2>
+      <div class="pd-f"><label for="pd-err">Erreger auswählen</label><select autocomplete="off" id="pd-err"></select></div>
+      <div id="pd-err-out" class="pd-res">Bitte einen Erreger wählen.</div>
+      <div style="margin-top:8px;"><button type="button" class="pd-btn" onclick="pdCopy('pd-err-out', this)">Ergebnis kopieren</button></div>
+      <p class="pd-small" style="margin-top:8px;">Für die Erreger der Abb. 2–7 und 10: Ohne Besserung nach 5 Tagen passender Therapie Katheter entfernen und danach noch 14 Tage weiterbehandeln. Ausnahmen: Pilze (sofort entfernen, S. 136) und polymikrobiell gramnegativ (Abb. 8). Längere Antibiotikagabe senkt das Rückfallrisiko nicht und erhöht das Pilzrisiko. <span class="pd-src pd-src-ispd">S. 130</span></p>
+
+      <details class="pd-more"><summary>Systemische und orale Dosen bei Peritonitis (Tab. 6)</summary>
+        <div class="pd-tw"><table class="pd-t">
+          <tr><th>Wirkstoff</th><th>Dosis</th></tr>
+          <tr><td>Amoxicillin</td><td>oral 500 mg 3 ×/Tag</td></tr>
+          <tr><td>Ciprofloxacin</td><td>oral 500–750 mg 1 ×/Tag; bei CCPD (kontinuierliche zyklische PD mit Cycler) 750 mg 2 ×/Tag</td></tr>
+          <tr><td>Clarithromycin</td><td>oral 250 mg 2 ×/Tag</td></tr>
+          <tr><td>Colistin</td><td>i.v. 300 mg Ladedosis (kritisch Kranke), dann 60–200 mg/Tag (als Colistin-Base)</td></tr>
+          <tr><td>Dalbavancin</td><td>i.v. 1500 mg über 30 min, einmalig</td></tr>
+          <tr><td>Daptomycin</td><td>i.v. 4–6 mg/kg alle 48 h</td></tr>
+          <tr><td>Ertapenem</td><td>i.v. 500 mg/Tag (nicht wirksam gegen Pseudomonas und Acinetobacter)</td></tr>
+          <tr><td>Levofloxacin</td><td>oral 250 mg/Tag oder 500 mg alle 48 h</td></tr>
+          <tr><td>Linezolid</td><td>i.v. oder oral 600 mg 2 ×/Tag für 48 h, dann 300 mg 2 ×/Tag</td></tr>
+          <tr><td>Moxifloxacin</td><td>oral 400 mg/Tag</td></tr>
+          <tr><td>Rifampicin</td><td>oral oder i.v. 450 mg/Tag (&lt; 50 kg), 600 mg/Tag (≥ 50 kg)</td></tr>
+          <tr><td>Ticarcillin/Clavulansäure</td><td>i.v. 3 g/0,2 g alle 12 h</td></tr>
+          <tr><td>Tigecyclin</td><td>i.v. 100 mg Ladedosis, dann 50 mg alle 12 h</td></tr>
+          <tr><td>Cotrimoxazol</td><td>oral 160/800 mg 2 ×/Tag</td></tr>
+          <tr><td>Amphotericin B (Desoxycholat)</td><td>i.v. 0,75–1,0 mg/kg/Tag über 4–6 h</td></tr>
+          <tr><td>Amphotericin B (liposomal)</td><td>i.v. 3–5 mg/kg/Tag</td></tr>
+          <tr><td>Anidulafungin</td><td>i.v. 200 mg Ladedosis, dann 100 mg/Tag</td></tr>
+          <tr><td>Caspofungin</td><td>i.v. 70 mg Ladedosis, dann 50 mg/Tag</td></tr>
+          <tr><td>Fluconazol</td><td>oral 200 mg Ladedosis, dann 100 mg/Tag</td></tr>
+          <tr><td>Flucytosin</td><td>oral 1 g/Tag</td></tr>
+          <tr><td>Isavuconazol</td><td>oral oder i.v. 200 mg alle 8 h für 6 Gaben (48 h), dann 200 mg/Tag</td></tr>
+          <tr><td>Micafungin</td><td>i.v. 100 mg/Tag</td></tr>
+          <tr><td>Posaconazol</td><td>oral (Tablette) 300 mg alle 12 h für 2 Gaben, dann 300 mg/Tag</td></tr>
+          <tr><td>Voriconazol</td><td>oral 200 mg alle 12 h</td></tr>
+        </table></div>
+        <p class="pd-small"><span class="pd-src pd-src-ispd">ISPD 2022 · Tab. 6, S. 125</span></p>
+      </details>
+      <details class="pd-more"><summary>Tuberkulöse Peritonitis: Dosen (Tab. 8)</summary>
+        <div class="pd-tw"><table class="pd-t">
+          <tr><th>Wirkstoff</th><th>Dosis (alle oral)</th></tr>
+          <tr><td>Isoniazid</td><td>5 mg/kg/Tag (höchstens 300 mg/Tag)</td></tr>
+          <tr><td>Rifampicin</td><td>450 mg/Tag (&lt; 50 kg), 600 mg/Tag (≥ 50 kg)</td></tr>
+          <tr><td>Pyrazinamid</td><td>30 mg/kg 3 ×/Woche</td></tr>
+          <tr><td>Levofloxacin</td><td>250 mg alle 48 h</td></tr>
+          <tr><td>Ofloxacin</td><td>200 mg/Tag</td></tr>
+          <tr><td>Ethambutol</td><td>15 mg/kg alle 48 h</td></tr>
+          <tr><td>Moxifloxacin</td><td>400 mg/Tag</td></tr>
+          <tr><td>Pyridoxin</td><td>50–100 mg/Tag</td></tr>
+        </table></div>
+        <p class="pd-small">Rifampicin senkt die Spiegel vieler Blutdruckmittel (z. B. Amlodipin, Metoprolol): Blutdruck überwachen. Auf Sehnerventzündung (Ethambutol) und Neuropathie (Isoniazid) achten. <span class="pd-src pd-src-ispd">ISPD 2022 · S. 137–139</span></p>
+      </details>
+    </div>
+
+    <!-- 6 RÜCKFALL -->
+    <div class="pd-card">
+      <h2><span class="pd-num">6</span>Rückfall-Einordnung</h2>
+      <div class="pd-grid2">
+        <div class="pd-f"><label for="pd-rf-abstand">Abstand seit letztem Antibiotikatag</label><input autocomplete="off" type="number" id="pd-rf-abstand" inputmode="decimal" min="0" step="any" placeholder="z. B. 3"></div>
+        <div class="pd-f"><label for="pd-rf-einheit">Einheit</label><select autocomplete="off" id="pd-rf-einheit"><option value="w">Wochen</option><option value="d">Tage</option></select></div>
+        <div class="pd-f" style="grid-column: span 2;"><label for="pd-rf-erreger">Erreger im Vergleich zur letzten Episode</label><select autocomplete="off" id="pd-rf-erreger">
+          <option value="">–</option><option value="gleich">gleicher Erreger</option><option value="anders">anderer Erreger</option><option value="kneg">eine der beiden Episoden kulturnegativ</option></select></div>
+      </div>
+      <div id="pd-rf-out" class="pd-res">Eingaben fehlen noch.</div>
+      <p class="pd-small" style="margin-top:6px;">Definitionen aus Tab. 1: Therapieende = letzter Tag der Antibiotikagabe. <span class="pd-src pd-src-ispd">ISPD 2022 · S. 114</span></p>
+    </div>
+
+    <!-- 7 KATHETER -->
+    <div class="pd-card">
+      <h2><span class="pd-num">7</span>Katheter entfernen oder erhalten</h2>
+      <h3>Entfernen</h3>
+      <ul>
+        <li>Refraktäre Peritonitis: nach 5 Tagen passender Therapie nicht klar (Text S. 128). Tab. 1 (S. 114) definiert sie als anhaltend trübes Dialysat oder Leukozyten &gt; 100/µl (0,1 × 10⁹/l) nach 5 Tagen. <span class="pd-src pd-src-ispd">S. 128 · 1D</span> Früher bei klinischer Verschlechterung.</li>
+        <li>Relapsing, recurrent oder repeat: rechtzeitige Entfernung erwägen. <span class="pd-src pd-src-ispd">S. 128 · 1C</span></li>
+        <li>Pilz im Dialysat: sofort. <span class="pd-src pd-src-ispd">S. 136 · 1C</span></li>
+        <li>Nicht-tuberkulöse Mykobakterien (NTM): Entfernung plus Antibiotika. <span class="pd-src pd-src-ispd">S. 138 · 2D</span></li>
+        <li>Pseudomonas mit gleichzeitigem Exit-Site- und Tunnelinfekt. <span class="pd-src pd-src-ispd">S. 132 · 2D</span></li>
+        <li>Exit-Site- oder Tunnelinfekt, der in eine Peritonitis mit demselben Erreger übergeht oder gleichzeitig besteht. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 11 · 2C</span></li>
+        <li>Laparotomie mit Befund im Bauch (polymikrobiell). <span class="pd-src pd-src-ispd">Abb. 8, S. 136</span></li>
+      </ul>
+      <h3>Einzeitiger Wechsel (Entfernung und Neuanlage in einer Operation)</h3>
+      <ul>
+        <li>Erwägen bei relapsing, recurrent oder repeat, <strong>erst wenn</strong> die Dialysatkultur negativ ist und die Leukozyten &lt; 100/µl liegen, ohne Exit-Site- oder Tunnelinfekt. <span class="pd-src pd-src-ispd">S. 128 · 2C</span> Unter perioperativer Antibiotikagabe. <span class="pd-src pd-src-ispd">S. 130</span></li>
+        <li>Nicht bei Befall der tiefen Muffe oder gleichzeitiger Peritonitis. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 11 · 1C</span></li>
+      </ul>
+      <h3>Zeitpunkt der Neuanlage nach Entfernung</h3>
+      <ul>
+        <li>Frühestens 2 Wochen nach der Entfernung und erst nach vollständiger Abheilung der Peritonitis; Übergang mit Hämodialyse. Wenig Daten, eine Mindestwartezeit von 2 Wochen gilt als vernünftig. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 12, ohne Grad</span></li>
+        <li>ISPD 2022 nennt keinen Abstand. Nach Pilzperitonitis wurde eine Neuanlage im Median nach 15 Wochen beobachtet (Beobachtung, keine Empfehlung). <span class="pd-src pd-src-ispd">ISPD 2022 · S. 137</span></li>
+      </ul>
+    </div>
+
+    <!-- 8 EXIT-SITE -->
+    <div class="pd-card">
+      <h2><span class="pd-num">8</span>Exit-Site und Tunnel</h2>
+      <h3>Definition</h3>
+      <ul>
+        <li><strong>Exit-Site-Infekt:</strong> eitriges Sekret, mit oder ohne Rötung der Haut am Katheteraustritt. Rötung, Druckschmerz, Schwellung, Granulom oder Kruste ohne Eiter reichen nicht. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 2, Not Graded</span></li>
+        <li>Positive Kultur bei unauffälliger Exit-Site = Besiedlung, keine Infektion. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 3</span></li>
+        <li><strong>Tunnelinfekt:</strong> Rötung, Schwellung, Druckschmerz oder Verhärtung entlang des Tunnels, mit oder ohne Flüssigkeit im Ultraschall. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 2, Not Graded</span></li>
+        <li>Innerhalb von 30 Tagen nach Anlage = anlageassoziiert. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 3</span></li>
+      </ul>
+      <h3>Therapie</h3>
+      <ul>
+        <li>Abstrich (Gramfärbung nur bei abfließendem Sekret); Tunnel abtasten, ggf. Ultraschall. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 8–9</span></li>
+        <li>Empirisch oral mit Wirkung gegen <em>Staphylococcus aureus</em>: Cephalosporin der 1. Generation oder staphylokokkenwirksames Penicillin. Bei früherem MRSA (Methicillin-resistenter S. aureus): Glykopeptid wie Vancomycin (oder Clindamycin bei Empfindlichkeit). Bei früherer Pseudomonas: pseudomonaswirksam. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 9 · 1C</span> Abb. 1 nennt Vancomycin i.p. bei bekanntem MRSA-Träger oder Penicillinallergie.</li>
+        <li>Pilzprophylaxe dazu. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 9</span> Exit-Site mindestens täglich ansehen und reinigen. <span class="pd-src pd-src-ispd">S. 9</span></li>
+        <li>Nach Kultur und Resistenz anpassen; Kontrolle innerhalb von 1 Woche. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 9 · 2C</span></li>
+        <li>Langsames Ansprechen bei S. aureus: Rifampicin dazu, nie allein. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 10</span> Pseudomonas spricht schlecht an: zweites pseudomonaswirksames Mittel dazu.</li>
+      </ul>
+      <h3>Dauer (ab Tag der wirksamen Therapie)</h3>
+      <div class="pd-tw"><table class="pd-t">
+        <tr><th>Situation</th><th>Dauer</th><th>Quelle</th></tr>
+        <tr><td>Exit-Site, andere Bakterien</td><td>2 Wochen oder 7–10 Tage, uneinheitlich (siehe unten)</td><td><span class="pd-src pd-src-ispd">2023 · S. 9–10 · 2D</span></td></tr>
+        <tr><td>Exit-Site, Pseudomonas</td><td>mindestens 3 Wochen</td><td><span class="pd-src pd-src-ispd">2023 · S. 9 · 1C</span></td></tr>
+        <tr><td>Jeder Tunnelinfekt</td><td>mindestens 3 Wochen</td><td><span class="pd-src pd-src-ispd">2023 · S. 9 · 1D</span></td></tr>
+        <tr><td>NTM</td><td>mindestens 4 Monate, 2 wirksame Mittel, Infektiologe</td><td><span class="pd-src pd-src-ispd">2023 · Abb. 1, S. 10–11</span></td></tr>
+      </table></div>
+      <div class="pd-conflict"><b>Exit-Site-Infekt, Dauer – Quelle uneinheitlich:</b> Empfehlung: feste 2 Wochen, auf 7–10 Tage kürzen, wenn nach etwa 1 Woche klinisch abgeheilt (ISPD 2023 · S. 9 · 2D). Text: 7–10 Tage sind vernünftig, die Daten für feste 2 Wochen reichen nicht (S. 10; Abb. 1).</div>
+      <details class="pd-more"><summary>Orale Dosen (Tab. 1 und 2, ISPD 2023)</summary>
+        <div class="pd-tw"><table class="pd-t">
+          <tr><th colspan="2">Erste Wahl, empirisch (Tab. 1)</th></tr>
+          <tr><td>Amoxicillin/Clavulansäure</td><td>500/125 mg oder 250/125 mg 2 ×/Tag</td></tr>
+          <tr><td>Cefalexin</td><td>250–500 mg 2 ×/Tag</td></tr>
+          <tr><td>Cloxacillin oder Dicloxacillin</td><td>500 mg 4 ×/Tag</td></tr>
+          <tr><th colspan="2">Alternativen (Tab. 2)</th></tr>
+          <tr><td>Ciprofloxacin</td><td>500–750 mg/Tag</td></tr>
+          <tr><td>Clarithromycin</td><td>500 mg Ladedosis, dann 250 mg 2 ×/Tag</td></tr>
+          <tr><td>Clindamycin</td><td>300–450 mg 3–4 ×/Tag</td></tr>
+          <tr><td>Levofloxacin</td><td>250 mg/Tag oder 500 mg alle 48 h</td></tr>
+          <tr><td>Linezolid</td><td>600 mg 2 ×/Tag für 48 h, dann 300 mg 2 ×/Tag; bei NTM 600 mg/Tag</td></tr>
+          <tr><td>Moxifloxacin</td><td>400 mg/Tag</td></tr>
+          <tr><td>Rifampicin</td><td>450 mg/Tag (&lt; 50 kg), 600 mg/Tag (≥ 50 kg); nie allein, nur zusammen mit anderen gegen S. aureus</td></tr>
+          <tr><td>Cotrimoxazol</td><td>80/400 mg 1–2 ×/Tag oder 160/800 mg 1 ×/Tag</td></tr>
+        </table></div>
+        <p class="pd-small"><span class="pd-src pd-src-ispd">ISPD 2023 · Tab. 1–2, S. 10</span></p>
+      </details>
+      <h3>Refraktär und Operation</h3>
+      <ul>
+        <li>Refraktär = kein Ansprechen nach 2 Wochen wirksamer Therapie und intensivierter Pflege (Pseudomonas: 3 Wochen). <span class="pd-src pd-src-ispd">ISPD 2023 · S. 3, Not Graded</span> An NTM denken (Ziehl-Neelsen-Färbung).</li>
+        <li>Einzeitiger Wechsel mit neuer Exit-Site unter Antibiotika, wenn der Infekt trotz wirksamer Therapie bleibt. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 11 · 2C</span></li>
+        <li>Alternativen bei ausgewählten Patienten: äußere Muffe entfernen oder abtragen (bei herausgetretener Muffe), Exit-Site verlegen. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 11–12 · 2C</span></li>
+        <li>Mycobacterium abscessus: Katheter entfernen. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 12</span></li>
+      </ul>
+      <h3>Vorbeugen</h3>
+      <ul>
+        <li>Täglich Mupirocin- oder Gentamicin-Creme an die Exit-Site. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 6 · 1C</span> Nicht abwechseln (mehr Pilzperitonitis). <span class="pd-src pd-src-ispd">S. 7</span></li>
+        <li>Reinigen mindestens 2 ×/Woche und nach jedem Duschen oder Sport. <span class="pd-src pd-src-ispd">S. 6 · 1C</span> Pflege fortsetzen, solange der Katheter liegt. <span class="pd-src pd-src-ispd">S. 6, Not Graded</span></li>
+        <li>Verband nach der Pflege nicht zwingend <span class="pd-src pd-src-ispd">S. 6 · 2D</span>; Katheter fixieren <span class="pd-src pd-src-ispd">S. 6 · 1C</span>.</li>
+        <li>Vor Anlage: nasale Prophylaxe bei Trägern von S. aureus <span class="pd-src pd-src-ispd">S. 4 · 1C</span>; Verband nach Anlage 7 Tage belassen, außer verschmutzt <span class="pd-src pd-src-ispd">S. 4, Not Graded</span>.</li>
+        <li>Zielrate Exit-Site-Infekt höchstens 0,40 Episoden pro Jahr unter Risiko. <span class="pd-src pd-src-ispd">ISPD 2023 · S. 4 · 2C</span></li>
+      </ul>
+    </div>
+
+    <!-- 9 VORBEUGEN -->
+    <div class="pd-card">
+      <h2><span class="pd-num">9</span>Vorbeugen und Zielraten</h2>
+      <h3>Kontamination</h3>
+      <ul>
+        <li>Sofort das PD-Team informieren. <span class="pd-src pd-src-ispd">S. 115, Not Graded</span></li>
+        <li><strong>Nass</strong> (offenes System: nach der Kontamination ist Lösung eingelaufen oder das Set war längere Zeit offen; z. B. Leck am Beutel, Defekt des Schlauchs vor der Klemme, Berührung der Konnektion beim Wechsel): Antibiotikaprophylaxe. <span class="pd-src pd-src-ispd">S. 115 · 2D</span> Unklar, ob die Klemme zu war: wie nass behandeln. Transferset wechseln, Dialysat für Zellzahl und Kultur gewinnen. Eine Dosis Cefazolin i.p. ist eine vertretbare Möglichkeit; ein festes Schema gibt es nicht. <span class="pd-src pd-src-ispd">S. 115–116</span></li>
+        <li><strong>Trocken</strong> (außerhalb des geschlossenen Systems, z. B. Diskonnektion hinter geschlossener Klemme): keine Prophylaxe. <span class="pd-src pd-src-ispd">S. 115</span></li>
+      </ul>
+      <h3>Eingriffe</h3>
+      <ul>
+        <li>Koloskopie: Antibiotikaprophylaxe. <span class="pd-src pd-src-ispd">S. 116 · 2C</span></li>
+        <li>Invasive gynäkologische Eingriffe: Antibiotikaprophylaxe. <span class="pd-src pd-src-ispd">S. 116 · 2D</span></li>
+        <li>Vor Endoskopie und gynäkologischem Eingriff den Bauch entleeren. <span class="pd-src pd-src-ispd">S. 116 · 2D</span></li>
+        <li>Beispiele, kein Standardschema: Cefazolin oder Ceftriaxon i.v.; vor gynäkologischen Eingriffen auch Cefadroxil 500 mg oral 1 ×/Tag für 3 Tage. <span class="pd-src pd-src-ispd">S. 116</span></li>
+        <li>Gastroskopie: Daten unsicher, keine Empfehlung. <span class="pd-src pd-src-ispd">S. 116–117</span></li>
+        <li>Vor Kathetereinlage: systemische Prophylaxe unmittelbar davor. <span class="pd-src pd-src-ispd">S. 115 · 1A</span></li>
+      </ul>
+      <h3>Weitere Risikofaktoren</h3>
+      <ul>
+        <li>Haustiere nicht in den Raum des Beutelwechsels und nicht an Schläuche und Gerät. <span class="pd-src pd-src-ispd">S. 118 · 2A</span></li>
+        <li>Hypokaliämie vermeiden und behandeln <span class="pd-src pd-src-ispd">S. 118 · 2C</span>; H2-Blocker meiden oder begrenzen <span class="pd-src pd-src-ispd">S. 118 · 2C</span>.</li>
+        <li>Wechseltechnik regelmäßig ansehen und nachschulen <span class="pd-src pd-src-ispd">S. 117 · 1C</span>; Anlässe: nach langem Krankenhausaufenthalt, nach Peritonitis oder Katheterinfekt, bei schlechterer Geschicklichkeit, Sicht oder Kognition, bei Wechsel des Systems oder des Helfers, nach PD-Pause (Tab. 3, S. 118).</li>
+      </ul>
+      <h3>Zielraten der Klinik (Tab. 2)</h3>
+      <div class="pd-tw"><table class="pd-t">
+        <tr><th>Kennzahl</th><th>Ziel</th><th>Quelle</th></tr>
+        <tr><td>Peritonitisrate</td><td>Text: höchstens 0,40 Episoden pro Patientenjahr (S. 113 · 1C); Tab. 2: &lt; 0,4 (S. 114)</td><td><span class="pd-src pd-src-ispd">S. 113–114 · 1C</span></td></tr>
+        <tr><td>Kulturnegativ</td><td>&lt; 15 % aller Episoden</td><td><span class="pd-src pd-src-ispd">S. 113 · 1C</span></td></tr>
+        <tr><td>Frei von Peritonitis</td><td>&gt; 80 % pro Jahr</td><td><span class="pd-src pd-src-ispd">S. 113 · 2C</span></td></tr>
+        <tr><td>Peritonitis nach Kathetereinlage (≤ 30 Tage)</td><td>&lt; 5 % der Anlagen</td><td><span class="pd-src pd-src-ispd">Tab. 2, S. 114</span></td></tr>
+        <tr><td>Erfassen</td><td>mindestens jährlich</td><td><span class="pd-src pd-src-ispd">S. 113 · 1C</span></td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ===================== PET (Etappe 4) ===================== -->
+  <section class="pd-panel" id="pd-tab-pet">
+    <div class="pd-card pd-todo"><div>🛠️</div><p>Der Tab PET (peritonealer Äquilibrationstest) ist in Arbeit.</p></div>
+  </section>
+
+  <!-- ===================== REGIME (Etappe 4) ===================== -->
+  <section class="pd-panel" id="pd-tab-regime">
+    <div class="pd-card pd-todo"><div>🛠️</div><p>Der Tab Regime und Dosis ist in Arbeit.</p></div>
+  </section>
+
+  <!-- ===================== TROUBLESHOOTING (Etappe 5) ===================== -->
+  <section class="pd-panel" id="pd-tab-troubleshooting">
+    <div class="pd-card pd-todo"><div>🛠️</div><p>Der Tab Troubleshooting ist in Arbeit.</p></div>
+  </section>
+
+  <!-- ===================== QUELLEN ===================== -->
+  <section class="pd-panel" id="pd-tab-quellen">
+    <div class="pd-card">
+      <h2>Quellen</h2>
+      <p>Herkunftsmarken: <span class="pd-src pd-src-ispd">ISPD</span> Leitlinie der International Society for Peritoneal Dialysis · <span class="pd-src pd-src-uk">UK 2017</span> UK Kidney Association / Renal Association · <span class="pd-src pd-src-rev">Review/Experte</span> keine Leitlinie.</p>
+      <h3>Tab Peritonitis</h3>
+      <ul>
+        <li><span class="pd-src pd-src-ispd">ISPD 2022</span> Li PKT, Chow KM, Cho Y, et al. ISPD peritonitis guideline recommendations: 2022 update on prevention and treatment. Perit Dial Int 2022;42(2):110–153. Seitenangaben = Journalseiten.</li>
+        <li><span class="pd-src pd-src-ispd">ISPD 2023</span> Chow KM, Li PKT, Cho Y, et al. ISPD catheter-related infection recommendations: 2023 update. Perit Dial Int 2023, doi:10.1177/08968608231172740. Seitenangaben = Seiten 1–19 der Online-Fassung.</li>
+      </ul>
+      <p class="pd-small">Evidenzgrad nach GRADE: 1 = „We recommend“, 2 = „We suggest“; A hohe, B mittlere, C niedrige, D sehr niedrige Sicherheit; Not Graded = ohne Grad.</p>
+      <p class="pd-small">Die weiteren Tabs folgen mit ihren Quellen.</p>
+    </div>
+  </section>
+
+  <div class="pd-disclaimer">
+    ⚠️ <strong>Haftungsausschluss:</strong> Dieses Tool dient der Orientierung und ersetzt nicht die klinische Beurteilung. Alle Angaben stammen aus den genannten Leitlinien und gelten nur für Erwachsene. Dosierungen, Resistenzlage, Organfunktion und Wechselwirkungen sind im Einzelfall zu prüfen; das Antibiogramm hat Vorrang vor der empirischen Therapie. Es werden keine Patientendaten gespeichert oder übertragen.
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Hilfsfunktionen ---------- */
+  function $(id){ return document.getElementById(id); }
+  function num(id){
+    var el = $(id); if (!el) return null;
+    var v = String(el.value).replace(',', '.').trim();
+    if (v === '') return null;
+    var n = parseFloat(v);
+    return isFinite(n) ? n : null;
+  }
+  function radio(name){
+    var r = document.querySelector('input[name="' + name + '"]:checked');
+    return r ? r.value : null;
+  }
+  function fmt(n){
+    if (n === null || n === undefined || !isFinite(n)) return '–';
+    var r = Math.round(n * 10) / 10;
+    var s = (Math.abs(r - Math.round(r)) < 1e-9) ? String(Math.round(r)) : r.toFixed(1).replace('.', ',');
+    if (Math.abs(r) >= 10000 && s.indexOf(',') < 0) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return s;
+  }
+  function rng(a, b){ return (b === undefined || b === null || Math.abs(a - b) < 1e-9) ? fmt(a) : fmt(a) + '–' + fmt(b); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* ---------- Patientenleiste ---------- */
+  function pat(){
+    return {
+      kg: num('pd-gewicht'), cm: num('pd-groesse'), alter: num('pd-alter'),
+      sex: $('pd-geschlecht').value, urin: num('pd-urin'),
+      verf: $('pd-verfahren').value, beutel: num('pd-beutel')
+    };
+  }
+  function patWarn(){
+    var p = pat(), w = [];
+    if (p.kg !== null && (p.kg < 30 || p.kg > 200)) w.push('Gewicht ' + fmt(p.kg) + ' kg unplausibel (< 30 oder > 200 kg) – bitte prüfen.');
+    if (p.beutel !== null && (p.beutel <= 0 || p.beutel > 3)) w.push('Beutelvolumen ' + fmt(p.beutel) + ' l unplausibel (> 3 l) – bitte prüfen.');
+    if (p.alter !== null && p.alter < 18) w.push('Das Tool gilt nur für Erwachsene.');
+    if (p.cm !== null && (p.cm < 100 || p.cm > 230)) w.push('Größe ' + fmt(p.cm) + ' cm unplausibel – bitte prüfen.');
+    if (p.urin !== null && p.urin < 0) w.push('Urinmenge negativ – bitte prüfen.');
+    $('pd-pat-warn').innerHTML = w.map(esc).join('<br>');
+    return w;
+  }
+  window.pdClearPatient = function(){
+    ['pd-gewicht','pd-groesse','pd-alter','pd-urin','pd-beutel'].forEach(function(id){ $(id).value = ''; });
+    $('pd-geschlecht').value = ''; $('pd-verfahren').value = '';
+    $('pd-handover-note').textContent = '';
+    updateAll();
+  };
+  function patLine(){
+    var p = pat(), t = [];
+    if (p.kg !== null) t.push(fmt(p.kg) + ' kg');
+    if (p.verf) t.push(p.verf);
+    if (p.beutel !== null) t.push('Beutel ' + fmt(p.beutel) + ' l');
+    if (p.urin !== null) t.push('Urin ' + fmt(p.urin) + ' ml/Tag');
+    return t.join(', ');
+  }
+
+  /* Übergabe aus index.html per sessionStorage (nicht über die Adresse) */
+  function readHandover(){
+    var raw = null;
+    try { raw = sessionStorage.getItem('pd-uebergabe'); sessionStorage.removeItem('pd-uebergabe'); } catch(e) {}
+    if (!raw) return;
+    var d; try { d = JSON.parse(raw); } catch(e) { return; }
+    var n = 0;
+    function set(id, v){ if (v !== undefined && v !== null && v !== '' && $(id).value === '') { $(id).value = v; n++; } }
+    set('pd-gewicht', d.gewicht); set('pd-groesse', d.groesse); set('pd-alter', d.alter);
+    if (d.geschlecht === 'm' || d.geschlecht === 'w') set('pd-geschlecht', d.geschlecht);
+    if (n) $('pd-handover-note').textContent = 'aus Nephro-Tool übernommen';
+  }
+
+  /* ---------- Tabs ---------- */
+  var TABS = ['katheter','andialyse','peritonitis','pet','regime','troubleshooting','quellen'];
+  function showTab(name){
+    if (TABS.indexOf(name) < 0) name = 'peritonitis';
+    TABS.forEach(function(t){
+      $('pd-tab-' + t).classList.toggle('active', t === name);
+    });
+    document.querySelectorAll('.pd-tab').forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-tab') === name); });
+  }
+  function fromHash(){
+    var h = (location.hash || '').replace('#', '');
+    showTab(TABS.indexOf(h) >= 0 ? h : 'peritonitis');
+  }
+  window.addEventListener('hashchange', fromHash);
+
+  /* ---------- Kopieren (ohne Datum und Uhrzeit) ---------- */
+  window.pdCopy = function(id, btn){
+    var el = $(id); if (!el) return;
+    var txt = el.innerText.trim();
+    var pl = patLine();
+    if (pl) txt = 'Patient: ' + pl + '\n' + txt;
+    function done(){
+      var s = document.createElement('span'); s.className = 'pd-copy-ok'; s.textContent = 'kopiert';
+      btn.parentNode.appendChild(s); setTimeout(function(){ s.remove(); }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function(){ fallback(txt); done(); });
+    } else { fallback(txt); done(); }
+  };
+  function fallback(txt){
+    var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e) {} ta.remove();
+  }
+
+  /* ---------- 2 Diagnose ---------- */
+  function diagnose(){
+    var out = $('pd-dx-out');
+    var schmerz = radio('pd-dx-schmerz'), trueb = radio('pd-dx-trueb');
+    var leuko = num('pd-dx-leuko'), pmn = num('pd-dx-pmn'), dwell = num('pd-dx-dwell');
+    var kultur = $('pd-dx-kultur').value, apdKurz = $('pd-dx-apdkurz').checked;
+    if (leuko !== null && $('pd-dx-einheit').value === 'g') leuko = leuko * 1000;
+
+    var miss = [];
+    if (schmerz === null) miss.push('Bauchschmerz ja/nein');
+    if (trueb === null) miss.push('Dialysat trüb/klar');
+    if (leuko === null && !apdKurz) miss.push('Leukozyten');
+    if (pmn === null) miss.push('PMN-Anteil');
+    if (dwell === null && !apdKurz) miss.push('Verweilzeit');
+
+    var lines = [], warn = [];
+    if (pmn !== null && (pmn < 0 || pmn > 100)) warn.push('PMN-Anteil muss zwischen 0 und 100 % liegen.');
+
+    var k1 = (schmerz === '1' || trueb === '1') ? 1 : ((schmerz === '0' && trueb === '0') ? 0 : null);
+    var k2 = null, k2apd = false;
+    if (pmn !== null) {
+      if (apdKurz && pmn > 50) { k2 = 1; k2apd = (leuko === null || leuko <= 100); }
+      else if (leuko !== null && dwell !== null) {
+        k2 = (leuko > 100 && pmn > 50 && dwell >= 2) ? 1 : 0;
+      } else if (apdKurz && pmn <= 50) { k2 = 0; }
+    }
+    var k3 = kultur === 'pos' ? 1 : (kultur === 'neg' ? 0 : null);
+
+    function zeile(nr, wert, text){
+      var z = wert === 1 ? '✔' : (wert === 0 ? '✘' : '?');
+      lines.push(z + ' Kriterium ' + nr + ': ' + text);
+    }
+    zeile(1, k1, 'Bauchschmerz und/oder trübes Dialysat');
+    var t2 = 'Leukozyten > 100/µl nach ≥ 2 h mit > 50 % PMN';
+    if (leuko !== null) t2 += ' (eingegeben: ' + fmt(leuko) + '/µl' + (pmn !== null ? ', ' + fmt(pmn) + ' % PMN' : '') + (dwell !== null ? ', ' + fmt(dwell) + ' h' : '') + ')';
+    if (k2apd) t2 += ' – bei APD mit kurzen Zyklen zählt > 50 % PMN auch unter 100/µl';
+    zeile(2, k2, t2);
+    zeile(3, k3, 'positive Kultur' + (k3 === null ? ' (ausstehend)' : ''));
+
+    if (dwell !== null && dwell < 2 && !apdKurz) warn.push('Verweilzeit < 2 h: Die Zellzahl ist nur eingeschränkt verwertbar (Kriterium verlangt ≥ 2 h).');
+
+    var erfuellt = (k1 === 1 ? 1 : 0) + (k2 === 1 ? 1 : 0) + (k3 === 1 ? 1 : 0);
+    var offen = (k1 === null ? 1 : 0) + (k2 === null ? 1 : 0) + (k3 === null ? 1 : 0);
+
+    var cls = 'pd-res', head = '';
+    if (erfuellt >= 2) {
+      cls += ' alarm';
+      head = k2apd ? '<strong class="big">Peritonitis wahrscheinlich</strong> – Therapie nicht verzögern.'
+                   : '<strong class="big">Kriterien erfüllt (' + erfuellt + ' von 3): Peritonitis</strong> – sofort i.p. behandeln.';
+    } else if (erfuellt + offen < 2) {
+      cls += ' ok';
+      head = '<strong class="big">Kriterien nicht erfüllt</strong> (' + erfuellt + ' von 3).';
+    } else {
+      cls += ' miss';
+      head = '<strong class="big">Noch nicht entscheidbar</strong> (' + erfuellt + ' von 3 erfüllt, ' + offen + ' offen).';
+    }
+    if (trueb === '1' && erfuellt < 2) warn.unshift('Trübes Dialysat: wie Peritonitis behandeln, bis die Diagnose bestätigt oder ausgeschlossen ist (ISPD 2022, S. 119, 1C).');
+    if (miss.length && erfuellt < 2) warn.push('Es fehlt: ' + miss.join(', ') + '.');
+
+    out.className = cls;
+    out.innerHTML = head + '<div style="margin-top:6px;">' + lines.map(esc).join('<br>') + '</div>' +
+      (warn.length ? '<div style="margin-top:6px;">' + warn.map(function(w){ return '⚠️ ' + esc(w); }).join('<br>') + '</div>' : '') +
+      '<div class="pd-small" style="margin-top:6px;">ISPD 2022, S. 112, 119–120, 1C. 100/µl = 0,1 × 10⁹/l.</div>';
+  }
+
+  /* ---------- 3 Dosisrechner: Tabelle 5, ISPD 2022, S. 124 ----------
+     int: intermittierend (1 Beutel/Tag, Verweilzeit ≥ 6 h)
+       {t:'kg', v:[lo,hi], every:'Tag'}  mg/kg
+       {t:'mg', v:[lo,hi], every:'Tag'}  feste Dosis
+       {t:'dwell', ...} abhängig von Verweilzeit/Verfahren
+       {t:'txt', s:'...'} nur Text, keine Rechnung
+       {t:'nd'} keine Daten / {t:'na', s:'...'} nicht empfohlen
+     kont: kontinuierlich (jeder Beutel)
+       ld/md: {t:'l', v:[lo,hi], u:'mg'} pro Liter · {t:'kg', v:[..]} pro kg · {t:'bag', v:[..], u} pro Beutel
+  */
+  var AB = [
+    {id:'gent', n:'Gentamicin', grp:'Aminoglykoside', int:{t:'kg', v:[0.6], every:'Tag'}, kont:{t:'na', s:'nicht empfohlen'}, amg:true},
+    {id:'amik', n:'Amikacin', grp:'Aminoglykoside', int:{t:'kg', v:[2], every:'Tag'}, kont:{t:'na', s:'nicht empfohlen'}, amg:true},
+    {id:'tobra', n:'Tobramycin', grp:'Aminoglykoside', int:{t:'kg', v:[0.6], every:'Tag'}, kont:{t:'na', s:'nicht empfohlen'}, amg:true},
+    {id:'netil', n:'Netilmicin', grp:'Aminoglykoside', int:{t:'kg', v:[0.6], every:'Tag'}, kont:{t:'na', s:'nicht empfohlen'}, amg:true},
+    {id:'cefaz', n:'Cefazolin', grp:'Cephalosporine', int:{t:'dwell', lang:{t:'kg', v:[15]}, kurz:{t:'kg', v:[20]}}, kont:{ld:{t:'l', v:[500], u:'mg'}, md:{t:'l', v:[125], u:'mg'}}, rest25:true},
+    {id:'cefep', n:'Cefepim', grp:'Cephalosporine', int:{t:'mg', v:[1000], every:'Tag'}, kont:{ld:{t:'l', v:[500], u:'mg'}, md:{t:'l', v:[125], u:'mg'}}, rest25:true},
+    {id:'ceftaz', n:'Ceftazidim', grp:'Cephalosporine', int:{t:'dwell', lang:{t:'mg', v:[1000,1500]}, kurz:{t:'kg', v:[20]}}, kont:{ld:{t:'l', v:[500], u:'mg'}, md:{t:'l', v:[125], u:'mg'}}, rest25:true},
+    {id:'ceftri', n:'Ceftriaxon', grp:'Cephalosporine', int:{t:'mg', v:[1000], every:'Tag'}, kont:{t:'nd'}},
+    {id:'cefota', n:'Cefotaxim', grp:'Cephalosporine', int:{t:'mg', v:[500,1000], every:'Tag'}, kont:{t:'nd'}},
+    {id:'cefope', n:'Cefoperazon', grp:'Cephalosporine', int:{t:'nd'}, kont:{ld:{t:'l', v:[500], u:'mg'}, md:{t:'l', v:[62.5,125], u:'mg'}}},
+    {id:'peng', n:'Penicillin G', grp:'Penicilline', int:{t:'nd'}, kont:{ld:{t:'l', v:[50000], u:'IE'}, md:{t:'l', v:[25000], u:'IE'}}, pen:true},
+    {id:'amox', n:'Amoxicillin', grp:'Penicilline', int:{t:'nd'}, kont:{ld:null, md:{t:'l', v:[150], u:'mg'}}, pen:true},
+    {id:'ampi', n:'Ampicillin', grp:'Penicilline', int:{t:'mg', v:[4000], every:'Tag'}, kont:{ld:null, md:{t:'l', v:[125], u:'mg'}}, pen:true, note:'i.p. nicht bei Enterokokken-Peritonitis (Tab. 5, Fußnote a; S. 132).'},
+    {id:'ampsul', n:'Ampicillin/Sulbactam', grp:'Penicilline', int:{t:'txt', s:'In Tab. 5 kein Eintrag (Feld leer).'}, kont:{t:'txt', s:'Ladedosis 1000 mg/500 mg, Erhaltung 133,3 mg/66,7 mg – in mg, ohne Angabe pro Liter oder pro Beutel; daher keine Umrechnung'}, pen:true},
+    {id:'piptaz', n:'Piperacillin/Tazobactam', grp:'Penicilline', int:{t:'nd'}, kont:{t:'txt', s:'Ladedosis 4 g/0,5 g, Erhaltung 1 g/0,125 g – ohne Angabe pro Liter oder pro Beutel; daher keine Umrechnung'}, pen:true},
+    {id:'ticar', n:'Ticarcillin/Clavulansäure', grp:'Penicilline', int:{t:'nd'}, kont:{t:'txt', s:'Ladedosis 3 g/0,2 g, Erhaltung 300 mg/20 mg pro l'}, pen:true},
+    {id:'aztr', n:'Aztreonam', grp:'Andere', int:{t:'mg', v:[2000], every:'Tag'}, kont:{ld:{t:'l', v:[500], u:'mg'}, md:{t:'l', v:[250], u:'mg'}}},
+    {id:'cipro', n:'Ciprofloxacin', grp:'Andere', int:{t:'nd'}, kont:{ld:null, md:{t:'l', v:[50], u:'mg'}}},
+    {id:'clinda', n:'Clindamycin', grp:'Andere', int:{t:'nd'}, kont:{ld:null, md:{t:'bag', v:[600], u:'mg'}}},
+    {id:'dapto', n:'Daptomycin', grp:'Andere', int:{t:'mg', v:[300], every:'Tag'}, kont:{ld:{t:'l', v:[100], u:'mg'}, md:{t:'l', v:[20], u:'mg'}}},
+    {id:'fosfo', n:'Fosfomycin', grp:'Andere', int:{t:'mg', v:[4000], every:'Tag'}, kont:{t:'nd'}},
+    {id:'imi', n:'Imipenem/Cilastatin', grp:'Andere', int:{t:'txt', s:'500 mg in jedem zweiten Beutel'}, kont:{ld:{t:'l', v:[250], u:'mg'}, md:{t:'l', v:[50], u:'mg'}}},
+    {id:'mero', n:'Meropenem', grp:'Andere', int:{t:'mero'}, kont:{ld:null, ldMissing:true, md:{t:'l', v:[125], u:'mg'}}},
+    {id:'oflo', n:'Ofloxacin', grp:'Andere', int:{t:'nd'}, kont:{ld:{t:'bag', v:[200], u:'mg'}, md:{t:'l', v:[25], u:'mg'}}},
+    {id:'polyb', n:'Polymyxin B', grp:'Andere', int:{t:'nd'}, kont:{ld:null, md:{t:'bag', v:[300000], u:'IE', extra:' (30 mg)'}}},
+    {id:'qd', n:'Quinupristin/Dalfopristin', grp:'Andere', int:{t:'txt', s:'25 mg/l in jedem zweiten Beutel, zusammen mit 500 mg i.v. 2 ×/Tag'}, kont:{t:'nd'}},
+    {id:'teico', n:'Teicoplanin', grp:'Andere', int:{t:'kg', v:[15], every:'5 Tage'}, kont:{ld:{t:'bag', v:[400], u:'mg'}, md:{t:'l', v:[20], u:'mg'}}},
+    {id:'vanco', n:'Vancomycin', grp:'Andere', int:{t:'vanco'}, kont:{ld:{t:'kg', v:[20,25], u:'mg'}, md:{t:'l', v:[25], u:'mg'}}},
+    {id:'fluco', n:'Fluconazol', grp:'Antimykotika', int:{t:'mg', v:[150,200], every:'24–48 h'}, kont:{t:'nd'}, note:'Oral bevorzugt (Tab. 6: 200 mg Ladedosis, dann 100 mg/Tag).'},
+    {id:'vori', n:'Voriconazol', grp:'Antimykotika', int:{t:'kg', v:[2.5], every:'Tag'}, kont:{t:'nd'}, note:'Oral bevorzugt (Tab. 6: 200 mg alle 12 h).'}
+  ];
+  function abById(id){ for (var i = 0; i < AB.length; i++) if (AB[i].id === id) return AB[i]; return null; }
+
+  function fillAbSelect(){
+    var sel = $('pd-ab'), grp = null, og = null;
+    sel.innerHTML = '<option value="">– wählen –</option>';
+    AB.forEach(function(a){
+      if (a.grp !== grp) { og = document.createElement('optgroup'); og.label = a.grp; sel.appendChild(og); grp = a.grp; }
+      var o = document.createElement('option'); o.value = a.id; o.textContent = a.n; og.appendChild(o);
+    });
+  }
+
+  function tab5Text(spec, which){
+    if (!spec) return '–';
+    if (which === 'int') {
+      if (spec.t === 'kg') return rng(spec.v[0], spec.v[1]) + ' mg/kg alle ' + spec.every;
+      if (spec.t === 'mg') return rng(spec.v[0], spec.v[1]) + ' mg alle ' + spec.every;
+      if (spec.t === 'dwell') return (spec.lang.t === 'kg' ? rng(spec.lang.v[0], spec.lang.v[1]) + ' mg/kg' : rng(spec.lang.v[0], spec.lang.v[1]) + ' mg') + '/Tag (lang), ' +
+                                     (spec.kurz.t === 'kg' ? rng(spec.kurz.v[0], spec.kurz.v[1]) + ' mg/kg' : rng(spec.kurz.v[0], spec.kurz.v[1]) + ' mg') + '/Tag (kurz)';
+      if (spec.t === 'mero') return '500 mg/Tag (lang, APD); 1000 mg/Tag (kurz, CAPD)';
+      if (spec.t === 'vanco') return 'CAPD: 15–30 mg/kg alle 5–7 Tage; APD: 15 mg/kg alle 4 Tage';
+      if (spec.t === 'txt') return spec.s;
+      if (spec.t === 'nd') return 'keine Daten';
+    } else {
+      if (spec.t === 'na') return spec.s;
+      if (spec.t === 'nd') return 'keine Daten';
+      if (spec.t === 'txt') return spec.s;
+      function part(x){
+        if (!x) return null;
+        if (x.t === 'l') return rng(x.v[0], x.v[1]) + ' ' + x.u + '/l';
+        if (x.t === 'kg') return rng(x.v[0], x.v[1]) + ' mg/kg';
+        if (x.t === 'bag') return rng(x.v[0], x.v[1]) + ' ' + x.u + '/Beutel' + (x.extra || '');
+      }
+      var s = [];
+      if (spec.ld) s.push('Ladedosis ' + part(spec.ld));
+      s.push('Erhaltung ' + part(spec.md));
+      return s.join(', ');
+    }
+    return '–';
+  }
+  function buildTab5(){
+    var h = '<table class="pd-t"><tr><th>Wirkstoff</th><th>Intermittierend (1 Beutel/Tag, ≥ 6 h)</th><th>Kontinuierlich (jeder Beutel)</th></tr>';
+    var grp = null;
+    AB.forEach(function(a){
+      if (a.grp !== grp) { h += '<tr><td colspan="3" style="font-weight:700;color:#00695c;background:#f5fbfa;">' + esc(a.grp) + '</td></tr>'; grp = a.grp; }
+      h += '<tr><td>' + esc(a.n) + '</td><td>' + esc(tab5Text(a.int, 'int')) + '</td><td>' + esc(tab5Text(a.kont, 'kont')) + (a.rest25 ? ' (d)' : '') + '</td></tr>';
+    });
+    $('pd-tab5').innerHTML = h + '</table>';
+  }
+
+  function needs(a, modus){
+    // welche Eingaben werden gebraucht?
+    var n = {kg:false, beutel:false, dwell:false, verf:false};
+    if (modus === 'int') {
+      var s = a.int;
+      if (s.t === 'kg') n.kg = true;
+      if (s.t === 'dwell') { n.dwell = true; if (s.lang.t === 'kg' || s.kurz.t === 'kg') n.kgMaybe = true; }
+      if (s.t === 'mero') { n.dwell = true; n.verf = true; }
+      if (s.t === 'vanco') { n.verf = true; n.kg = true; }
+    } else if (modus === 'kont') {
+      var k = a.kont;
+      if (k.ld || k.md) {
+        [k.ld, k.md].forEach(function(x){ if (!x) return; if (x.t === 'l') n.beutel = true; if (x.t === 'kg') n.kg = true; });
+      }
+    }
+    return n;
+  }
+
+  function dose(){
+    var out = $('pd-dose-out');
+    var a = abById($('pd-ab').value);
+    var modus = radio('pd-modus');
+    var dwell = radio('pd-dwell');
+    var p = pat();
+    var srcLine = '<div class="pd-small" style="margin-top:6px;">ISPD 2022, Tab. 5, S. 124.</div>';
+
+    // Verweilzeit-Auswahl nur zeigen, wenn nötig
+    var showDwell = !!(a && modus === 'int' && (a.int.t === 'dwell' || a.int.t === 'mero'));
+    $('pd-dwell-wrap').style.display = showDwell ? '' : 'none';
+
+    if (!a) { out.className = 'pd-res'; out.innerHTML = 'Bitte einen Wirkstoff wählen.'; return; }
+    if (!modus) { out.className = 'pd-res miss'; out.innerHTML = 'Es fehlt: Gabe intermittierend oder kontinuierlich.'; return; }
+
+    var spec = modus === 'int' ? a.int : a.kont;
+    var titel = '<strong>' + esc(a.n) + ' i.p., ' + (modus === 'int' ? 'intermittierend (in einen Beutel, Verweilzeit ≥ 6 h)' : 'kontinuierlich (jeder Beutel)') + '</strong>';
+
+    // nicht empfohlen / keine Daten / Text
+    if (spec.t === 'na') { out.className = 'pd-res alarm'; out.innerHTML = titel + '<div style="margin-top:4px;">' + esc(a.n) + ' kontinuierlich: <strong>' + esc(spec.s) + '</strong>. Aminoglykoside 1 × täglich geben (2B).</div>' + srcLine; return; }
+    if (spec.t === 'nd') { out.className = 'pd-res miss'; out.innerHTML = titel + '<div style="margin-top:4px;">In der Leitlinie keine Daten für diese Gabeform.</div>' + srcLine; return; }
+
+    var n = needs(a, modus), miss = [];
+    var warn = patWarn();
+    if (n.kg && p.kg === null) miss.push('Gewicht');
+    if (n.beutel && p.beutel === null) miss.push('Beutelvolumen');
+    if (n.verf && !p.verf) miss.push('Verfahren CAPD oder APD');
+    if (n.dwell && !dwell) miss.push('Verweilzeit lang oder kurz');
+    if (spec.t === 'dwell' && dwell) {
+      var sd = spec[dwell];
+      if (sd.t === 'kg' && p.kg === null && miss.indexOf('Gewicht') < 0) miss.push('Gewicht');
+    }
+    if (miss.length) {
+      out.className = 'pd-res miss';
+      out.innerHTML = titel + '<div style="margin-top:4px;">Keine Dosis ohne: <strong>' + esc(miss.join(', ')) + '</strong>.</div>';
+      return;
+    }
+
+    var res = [], calc = [], hints = [];
+    var bag = p.beutel;
+
+    function perL(mg){ return (bag !== null && bag > 0) ? ' (= ' + fmt(mg / bag) + ' mg/l bei ' + fmt(bag) + ' l)' : ''; }
+
+    if (modus === 'int') {
+      var s = spec, every = s.every || 'Tag';
+      if (s.t === 'dwell') { s = spec[dwell]; every = 'Tag'; }
+      if (s.t === 'mero') {
+        if (dwell === 'lang' && p.verf === 'APD') { s = {t:'mg', v:[500]}; every = 'Tag'; }
+        else if (dwell === 'kurz' && p.verf === 'CAPD') { s = {t:'mg', v:[1000]}; every = 'Tag'; }
+        else {
+          out.className = 'pd-res miss';
+          out.innerHTML = titel + '<div style="margin-top:4px;">Meropenem intermittierend bei ' + esc(p.verf) + ' mit ' + esc(dwell) + 'er Verweilzeit: <strong>in der Leitlinie nicht angegeben</strong>. Angegeben sind nur 500 mg/Tag (lange Verweilzeit, APD) und 1000 mg/Tag (kurze Verweilzeit, CAPD).</div>' + srcLine;
+          return;
+        }
+      }
+      if (s.t === 'vanco') {
+        if (p.verf === 'CAPD') { s = {t:'kg', v:[15,30]}; every = '5–7 Tage'; }
+        else { s = {t:'kg', v:[15]}; every = '4 Tage'; hints.push('APD: evtl. Zusatzdosen nötig; Verweilzeit ≥ 6 h bevorzugt (Tab. 5, Fußnote c). Mindestens 4 h, besser 6 h (S. 126).'); }
+      }
+      if (s.t === 'txt') {
+        out.className = 'pd-res info';
+        out.innerHTML = titel + '<div class="pd-dose" style="margin-top:4px;">' + esc(s.s) + '</div>' + srcLine;
+        return;
+      }
+      var lo, hi;
+      if (s.t === 'kg') {
+        lo = s.v[0] * p.kg; hi = s.v[1] !== undefined ? s.v[1] * p.kg : undefined;
+        calc.push(rng(s.v[0], s.v[1]) + ' mg/kg × ' + fmt(p.kg) + ' kg = ' + rng(lo, hi) + ' mg');
+      } else {
+        lo = s.v[0]; hi = s.v[1];
+        calc.push('feste Dosis ' + rng(lo, hi) + ' mg (unabhängig vom Gewicht)');
+      }
+      res.push('<div class="pd-dose">' + rng(lo, hi) + ' mg ' + (every === 'Tag' ? 'pro Tag' : 'alle ' + esc(every)) + '</div>');
+      res.push('mg pro Gabe: <strong>' + rng(lo, hi) + ' mg</strong>');
+      res.push('mg pro Beutel: <strong>' + rng(lo, hi) + ' mg</strong> in den einen Antibiotika-Beutel' + (hi === undefined ? perL(lo) : ''));
+      calc.push('Gabe = Inhalt des einen Antibiotika-Beutels');
+      if (a.amg) hints.push('Nicht im selben Beutel mit Penicillin (S. 126). Lange Gabe vermeiden (1C). N-Acetylcystein 600 mg 2 ×/Tag oral erwägen (2B).');
+    } else {
+      var k = spec;
+      if (k.t === 'txt') {
+        out.className = 'pd-res info';
+        out.innerHTML = titel + '<div class="pd-dose" style="margin-top:4px;">' + esc(k.s) + '</div>' + srcLine;
+        return;
+      }
+      var fak = 1;
+      var r25 = a.rest25 && p.urin !== null && p.urin > 100;
+      function bagDose(x){
+        if (x.t === 'l') { var lo2 = x.v[0] * bag, hi2 = x.v[1] !== undefined ? x.v[1] * bag : undefined;
+          calc.push(rng(x.v[0], x.v[1]) + ' ' + x.u + '/l × ' + fmt(bag) + ' l = ' + rng(lo2, hi2) + ' ' + x.u); return [lo2, hi2, x.u, '']; }
+        if (x.t === 'kg') { var lo3 = x.v[0] * p.kg, hi3 = x.v[1] !== undefined ? x.v[1] * p.kg : undefined;
+          calc.push(rng(x.v[0], x.v[1]) + ' mg/kg × ' + fmt(p.kg) + ' kg = ' + rng(lo3, hi3) + ' mg'); return [lo3, hi3, 'mg', '']; }
+        if (x.t === 'bag') { calc.push('feste Menge ' + rng(x.v[0], x.v[1]) + ' ' + x.u + ' pro Beutel'); return [x.v[0], x.v[1], x.u, x.extra || '']; }
+      }
+      if (k.ld) {
+        var L = bagDose(k.ld);
+        res.push('Ladedosis (erster Beutel): <span class="pd-dose">' + rng(L[0], L[1]) + ' ' + L[2] + L[3] + '</span>');
+        if (r25) res.push('&nbsp;&nbsp;mit +25 %: <strong>' + rng(L[0] * 1.25, L[1] !== undefined ? L[1] * 1.25 : undefined) + ' ' + L[2] + '</strong>');
+      } else if (k.ldMissing) {
+        res.push('Ladedosis: <strong>in der Leitlinie nicht angegeben</strong>');
+      } else {
+        res.push('Ladedosis: in Tab. 5 keine angegeben');
+      }
+      var M = bagDose(k.md);
+      res.push('Erhaltung (jeder weitere Beutel): <span class="pd-dose">' + rng(M[0], M[1]) + ' ' + M[2] + M[3] + '</span>');
+      if (r25) {
+        res.push('&nbsp;&nbsp;mit +25 %: <strong>' + rng(M[0] * 1.25, M[1] !== undefined ? M[1] * 1.25 : undefined) + ' ' + M[2] + '</strong>');
+        calc.push('+25 %: × 1,25');
+        hints.push('Urin ' + fmt(p.urin) + ' ml/Tag (> 100 ml/Tag): Lade- und Erhaltungsdosis um 25 % steigern erwägen (S. 123; Tab. 5, Fußnote d).');
+      } else if (a.rest25 && p.urin === null) {
+        hints.push('Urinmenge fehlt: Bei Urin > 100 ml/Tag Lade- und Erhaltungsdosis um 25 % steigern erwägen (S. 123).');
+      }
+      res.push('mg pro Gabe = mg pro Beutel (jeder Beutel enthält das Antibiotikum).');
+      if (a.id === 'vanco') hints.push('Ladedosis in mg/kg, Erhaltung als Konzentration pro Liter Beutelinhalt.');
+    }
+    if (a.pen) hints.push('Nicht im selben Beutel mit einem Aminoglykosid (S. 126).');
+    if (a.note) hints.push(a.note);
+    if (a.id === 'vanco' && modus === 'int' && p.verf === 'CAPD') hints.push('CAPD: Verweilzeit ≥ 6 h bevorzugt (Tab. 5, Fußnote c).');
+    if (a.id === 'cefaz' || a.id === 'ceftaz') { if (p.verf === 'APD') hints.push('Auch bei kurzen Cycler-Wechseln einsetzbar (S. 126).'); }
+    hints.push('Pilzprophylaxe dazu: Nystatin 500.000 IE 4 ×/Tag oder Fluconazol 200 mg alle 48 h (S. 119, 1B).');
+
+    out.className = 'pd-res info';
+    out.innerHTML = titel + '<div style="margin-top:6px;">' + res.join('<br>') + '</div>' +
+      '<div class="pd-calc">Rechenweg: ' + esc(calc.join('; ')) + '</div>' +
+      (warn.length ? '<div style="margin-top:6px;color:#c62828;">' + warn.map(function(w){ return '⚠️ ' + esc(w); }).join('<br>') + '</div>' : '') +
+      '<div style="margin-top:6px;">' + hints.map(function(h){ return '• ' + esc(h); }).join('<br>') + '</div>' + srcLine;
+  }
+
+  /* ---------- 4 Tag 5 ---------- */
+  function tag5(){
+    var v = radio('pd-t5'), out = $('pd-t5-out');
+    var m = {
+      klar: ['ok', 'Ansprechen. Therapie nach Erreger zu Ende führen (Dauer siehe Abschnitt 5).', 'S. 128'],
+      faellt: ['info', 'Längeres Abwarten unter Antibiotika ist vertretbar, wenn die Zellzahl Richtung normal fällt, statt den Katheter an Tag 5 zwingend zu entfernen. Verlauf der Zellzahl eng kontrollieren.', 'S. 128, 2C'],
+      nein: ['alarm', 'Refraktäre Peritonitis (Dialysat trüb oder Leukozyten > 100/µl nach 5 Tagen, Tab. 1): Katheter entfernen. Danach Antibiotika noch 14 Tage.', 'S. 114, S. 128, 1D; Abb. 2–7, 10'],
+      schlecht: ['alarm', 'Katheter früher entfernen, nicht bis Tag 5 warten.', 'S. 128']
+    };
+    if (!v) { out.className = 'pd-res'; out.textContent = 'Bitte den Befund an Tag 5 wählen.'; return; }
+    out.className = 'pd-res ' + m[v][0];
+    out.innerHTML = '<strong>' + esc(m[v][1]) + '</strong><div class="pd-small" style="margin-top:4px;">ISPD 2022, ' + esc(m[v][2]) + '.</div>';
+  }
+
+  /* ---------- 5 Erreger ---------- */
+  var ERR = [
+    {id:'kns', n:'Koagulasenegative Staphylokokken', html:
+      '<b>Therapie:</b> i.p. Cephalosporin oder Vancomycin nach Resistenz. Grampositive Abdeckung fortführen, gramnegative absetzen (Abb. 4).<br>' +
+      '<b>Dauer:</b> 2 Wochen.<br><b>Katheter:</b> bei Repeat-Episoden Entfernung erwägen; ist das Dialysat klar und die Kultur negativ, oft einzeitiger Wechsel möglich.<br>' +
+      '<b>Außerdem:</b> Wechseltechnik prüfen, Nachschulung erwägen (Not Graded). Methicillin-Resistenz &gt; 50 %.', src:'ISPD 2022 · S. 130–131 · 2C; Abb. 4'},
+    {id:'sa', n:'Staphylococcus aureus', html:
+      '<b>Therapie:</b> MSSA (Methicillin-sensibel): Cephalosporin der 1. Generation. MRSA: Vancomycin i.p. Rifampicin für 5–7 Tage dazu erwägen. Bei schlechtem Ansprechen auf Vancomycin: Daptomycin i.p. ± Rifampicin oral. Teicoplanin nicht bevorzugt.<br>' +
+      '<b>Dauer:</b> 3 Wochen (21 Tage).<br><b>Katheter:</b> bei gleichzeitigem Exit-Site- oder Tunnelinfekt Entfernung erwägen.<br><b>Tag 3:</b> Zellzahl und Kultur wiederholen.', src:'ISPD 2022 · S. 131 · 2C; Abb. 2'},
+    {id:'strep', n:'Streptokokken', html:
+      '<b>Therapie:</b> Cefazolin i.p. weiter, gramnegative Abdeckung absetzen. Bei Resistenz oder Allergie gegen Penicillin/Cephalosporin: Vancomycin i.p.<br>' +
+      '<b>Dauer:</b> 2 Wochen.<br><b>Hinweis:</b> Viridans-Streptokokken: höheres Rückfallrisiko (S. 131). Mögliche Zahnursache bedenken, nur Fallberichte (S. 119).', src:'ISPD 2022 · S. 131 · 2C; Abb. 3'},
+    {id:'cory', n:'Corynebakterien', html:
+      '<b>Therapie:</b> wirksames Antibiotikum. β-Laktam-resistente Arten (C. jeikeium, C. striatum): Vancomycin (2C).<br>' +
+      '<b>Dauer:</b> 2 Wochen (2D).<br><b>Katheter:</b> bei Exit-Site- oder Tunnelinfekt früh entfernen. Ohne Besserung früh statt spät entfernen.', src:'ISPD 2022 · S. 131–132'},
+    {id:'ente', n:'Enterokokken', html:
+      '<b>Therapie:</b> Ampicillin-sensibel: Amoxicillin oral (500 mg 3 ×/Tag, Tab. 6). Ampicillin-resistent, Vancomycin-sensibel: Vancomycin i.p. VRE (Vancomycin-resistente Enterokokken): Linezolid oral oder i.v. oder Daptomycin i.p.; Teicoplanin bei nachgewiesener Empfindlichkeit (2D).<br>' +
+      '<b>Nicht:</b> Cephalosporine (natürlich resistent), Aminoglykoside; Ampicillin und Linezolid nicht i.p. Amoxicillin oral weniger geeignet bei polymikrobieller Peritonitis, nicht bei E. faecium.<br>' +
+      '<b>Dauer:</b> 3 Wochen (21 Tage).<br><b>Katheter:</b> ohne Besserung nach 5 Tagen entfernen; polymikrobiell: früh entfernen, wenn keine Besserung (Abb. 5). Bei VRE Infektiologie oder Mikrobiologie fragen.', src:'ISPD 2022 · S. 132 · 2C; Abb. 5'},
+    {id:'pseu', n:'Pseudomonas', html:
+      '<b>Therapie:</b> 2 wirksame Antibiotika mit verschiedenem Wirkprinzip, z. B. Ceftazidim oder Cefepim i.p. plus Gentamicin, Tobramycin oder Amikacin i.p. oder Ciprofloxacin oral. Exit-Site und Tunnel erneut ansehen.<br>' +
+      '<b>Dauer:</b> 3 Wochen.<br><b>Katheter:</b> bei gleichzeitigem Exit-Site- und Tunnelinfekt entfernen (2D). Keine Besserung nach 5 Tagen: früh entfernen statt ein drittes Antibiotikum (2D).', src:'ISPD 2022 · S. 132–133 · 2C; Abb. 6'},
+    {id:'acin', n:'Acinetobacter', html:
+      '<b>Therapie:</b> nach örtlicher Resistenzlage: Ciprofloxacin oral oder Cotrimoxazol oral oder Meropenem i.p. oder Aminoglykosid i.p. Carbapenem-resistent (CRAB): Aminoglykosid plus Sulbactam-haltiges Mittel (2C); Abb. 6: Amikacin oder Colistin i.p. ± Ampicillin/Sulbactam.<br>' +
+      '<b>Dauer:</b> 21 Tage.<br><b>Katheter:</b> ohne Besserung nach 5 Tagen entfernen.', src:'ISPD 2022 · S. 133; Abb. 6'},
+    {id:'steno', n:'Stenotrophomonas maltophilia', html:
+      '<b>Therapie:</b> Cotrimoxazol (2D) plus ein zweites Mittel einer anderen Klasse (z. B. Levofloxacin oder Moxifloxacin, Ticarcillin/Clavulansäure i.v., Minocyclin, Tigecyclin, Ceftazidim). Hochdosiertes Cotrimoxazol bei Nierenversagen meist nicht.<br>' +
+      '<b>Dauer:</b> mindestens 3 Wochen (2D).<br><b>Katheter:</b> ohne Besserung nach 5 Tagen entfernen.', src:'ISPD 2022 · S. 133–134; Abb. 6'},
+    {id:'enter', n:'Enterale Gramnegative (E. coli, Klebsiella, Enterobacter u. a.)', html:
+      '<b>Therapie:</b> nicht näher bezeichnet: nach Resistenz, z. B. Ceftazidim oder Cefepim i.p. oder Ciprofloxacin oral. ESBL (Extended-Spectrum-Betalaktamase): Meropenem i.p. (Ciprofloxacin oral bei Empfindlichkeit). AmpC-Bildner (Enterobacter cloacae, Serratia, Citrobacter, Morganella u. a.): Cefepim i.p. oder Ciprofloxacin oral oder Meropenem i.p.; frühe Cephalosporine gelten trotz Testergebnis als unwirksam. Carbapenemase-Bildner: früh Mikrobiologie oder Infektiologie.<br>' +
+      '<b>Dauer:</b> mindestens 3 Wochen (2C).<br><b>Katheter:</b> niedrige Schwelle zur Entfernung bei Resistenz gegen Cephalosporine der 2./3. Generation und Chinolone.', src:'ISPD 2022 · S. 134–135; Abb. 7'},
+    {id:'paste', n:'Pasteurella multocida (Katze, Hund)', html:
+      '<b>Therapie:</b> Cefazolin, Ceftazidim oder Amoxicillin/Clavulansäure oral.<br><b>Dauer:</b> 14 Tage.<br><b>Außerdem:</b> Haustiere vom Wechselraum und von Schläuchen fernhalten.', src:'ISPD 2022 · S. 135, 118'},
+    {id:'polyp', n:'Polymikrobiell, nur grampositiv', html:
+      '<b>Therapie:</b> nach Resistenz weiter. An Kontamination beim Wechsel und an Katheterinfekt denken.<br>' +
+      '<b>Dauer:</b> mindestens 21 Tage (Abb. 8).<br><b>Katheter:</b> ohne Exit-Site- oder Tunnelinfekt behalten; mit Exit-Site- oder Tunnelinfekt entfernen. Meist gute Prognose.', src:'ISPD 2022 · S. 135–136; Abb. 8'},
+    {id:'polyn', n:'Polymikrobiell, gramnegativ oder gemischt (Verdacht auf Darm)', html:
+      '<div class="pd-conflict"><b>Die Quellen widersprechen sich:</b><br>' +
+      '• Text S. 135: Metronidazol plus Vancomycin, kombiniert mit Ceftazidim oder einem Aminoglykosid. Alternativ ein Carbapenem oder Piperacillin/Tazobactam allein.<br>' +
+      '• Abb. 8, S. 136: Metronidazol oral zusammen mit Amoxicillin oral und Gentamicin i.p., oder mit Ceftazidim i.p. (ohne Vancomycin).</div>' +
+      '<b>Außerdem:</b> dringend chirurgisch beurteilen lassen; CT (Computertomographie), besonders bei Kreislaufinstabilität. Hypotonie, Sepsis, Laktatazidose oder erhöhte Amylase im Dialysat sprechen für eine Katastrophe im Bauch.<br>' +
+      '<b>Dauer:</b> mindestens 21 Tage. Gentamicin nicht länger als 7 Tage ohne Rücksprache mit Nephrologie oder Infektiologie (Abb. 8).<br><b>Katheter:</b> bei Laparotomie mit Befund entfernen; Antibiotika dann i.v. weiter.', src:'ISPD 2022 · S. 135–136; Abb. 8'},
+    {id:'pilz', n:'Pilze', html:
+      '<b>Katheter:</b> <strong>sofort entfernen</strong> (1C). Antimykotisch beginnen, schon auf Grundlage der Gramfärbung.<br>' +
+      '<b>Therapie:</b> Candida: Fluconazol. Fluconazol-resistente Arten (C. glabrata, Kodamaea ohmeri, Pichia kudriavzevii): Echinocandin i.v. oder Voriconazol oral. Aspergillus: Voriconazol, Posaconazol oder Isavuconazol oral oder Amphotericin B i.v. Mucormyceten: Amphotericin B i.v. oder Posaconazol. Echinocandine nur i.v., Voriconazol bevorzugt oral. Dosen: Tab. 6 unten.<br>' +
+      '<b>Dauer:</b> mindestens 2 Wochen nach Katheterentfernung (2C), teils bis 4 Wochen.<br><b>Neuanlage:</b> beobachtet im Median nach 15 Wochen, bei weniger als einem Drittel.', src:'ISPD 2022 · S. 136–137 · 1C/2C; Abb. 9'},
+    {id:'kneg', n:'Kulturnegativ', html:
+      '<b>Tag 1–2:</b> Anfangstherapie weiter.<br><b>Tag 3 noch negativ:</b> klinisch beurteilen, Zellzahl und Differenzierung wiederholen.<br>' +
+      '• Besserung: Gentamicin absetzen, Cefazolin i.p. 14 Tage.<br>' +
+      '• Keine Besserung: Spezialkulturen (Mykobakterien, Legionellen, Pilze). Dann positiv: nach Erreger. Weiter negativ und keine Besserung nach Tag 5: Katheter entfernen, Antibiotika noch mindestens 14 Tage.<br>' +
+      '• Später doch Erreger nachgewiesen und Besserung: mindestens 14 Tage, je nach Erreger (Abb. 10).<br>' +
+      '<b>Dauer bei rascher Besserung:</b> auf 2 Wochen begrenzen (S. 137; Abb. 10: Cefazolin 14 Tage).<br>' +
+      '<b>Außerdem:</b> Proben- und Kulturmethode überprüfen, wenn &gt; 15 % der Episoden kulturnegativ sind (S. 121 · 2C).', src:'ISPD 2022 · S. 137; Abb. 10 (S. 139)'},
+    {id:'tb', n:'Tuberkulose', html:
+      '<b>Therapie:</b> antituberkulöse Therapie, nicht primär den Katheter entfernen (2C). 4 Medikamente für 2 Monate, dann Isoniazid und Rifampicin bis insgesamt mindestens 12 Monate. Dosen: Tab. 8 unten. Ethambutol weglassen, wenn voll empfindlich.<br>' +
+      '<b>Diagnose:</b> anfangs oft Polymorphkernige im Dialysat; säurefeste Stäbchen anfordern, PCR (Polymerase-Kettenreaktion) ergänzend.', src:'ISPD 2022 · S. 137–139 · 2C; Tab. 8'},
+    {id:'ntm', n:'Nicht-tuberkulöse Mykobakterien (NTM)', html:
+      '<b>Diagnose:</b> Ziehl-Neelsen-Färbung anfordern bei Verdacht, auch bei anhaltend kulturnegativer Peritonitis (2D); Labor informieren (Bebrütung 7 Tage, Spezialmedien).<br>' +
+      '<b>Therapie:</b> 2 wirksame Mittel nach Art und Resistenz, mindestens 6 Wochen (Expertenmeinung im Text); Infektiologie fragen. Meist empfindlich auf Amikacin, Clarithromycin-Resistenz häufig.<br>' +
+      '<b>Katheter:</b> entfernen (2D).', src:'ISPD 2022 · S. 138–139 · 2D'}
+  ];
+  function fillErr(){
+    var sel = $('pd-err');
+    sel.innerHTML = '<option value="">– wählen –</option>' + ERR.map(function(e){ return '<option value="' + e.id + '">' + esc(e.n) + '</option>'; }).join('');
+  }
+  function erreger(){
+    var id = $('pd-err').value, out = $('pd-err-out');
+    var e = null; ERR.forEach(function(x){ if (x.id === id) e = x; });
+    if (!e) { out.className = 'pd-res'; out.textContent = 'Bitte einen Erreger wählen.'; return; }
+    out.className = 'pd-res info';
+    out.innerHTML = '<strong class="big">' + esc(e.n) + '</strong><div style="margin-top:6px;">' + e.html + '</div><div class="pd-small" style="margin-top:6px;">' + esc(e.src) + '</div>';
+  }
+
+  /* ---------- 6 Rückfall ---------- */
+  function rueckfall(){
+    var out = $('pd-rf-out');
+    var a = num('pd-rf-abstand'), unit = $('pd-rf-einheit').value, err = $('pd-rf-erreger').value;
+    var miss = [];
+    if (a === null) miss.push('Abstand seit letztem Antibiotikatag');
+    if (!err) miss.push('Erreger im Vergleich');
+    if (miss.length) { out.className = 'pd-res miss'; out.innerHTML = 'Es fehlt: ' + esc(miss.join(', ')) + '.'; return; }
+    if (a < 0) { out.className = 'pd-res miss'; out.textContent = 'Abstand darf nicht negativ sein.'; return; }
+    var tage = unit === 'w' ? a * 7 : a;
+    var in4 = tage <= 28;
+    var typ, txt, cls = 'pd-res alarm';
+    if (in4 && (err === 'gleich' || err === 'kneg')) { typ = 'Relapsing'; txt = 'innerhalb von 4 Wochen, gleicher Erreger oder eine Episode kulturnegativ.'; }
+    else if (in4 && err === 'anders') { typ = 'Recurrent'; txt = 'innerhalb von 4 Wochen, anderer Erreger.'; }
+    else if (!in4 && err === 'gleich') { typ = 'Repeat'; txt = 'mehr als 4 Wochen, gleicher Erreger.'; }
+    else { typ = null; }
+    if (!typ) {
+      out.className = 'pd-res info';
+      out.innerHTML = '<strong>Keine der Kategorien aus Tab. 1</strong> (mehr als 4 Wochen, ' + (err === 'anders' ? 'anderer Erreger' : 'eine Episode kulturnegativ') + '): als neue Episode werten.<div class="pd-small" style="margin-top:4px;">ISPD 2022, Tab. 1, S. 114.</div>';
+      return;
+    }
+    out.className = cls;
+    out.innerHTML = '<strong class="big">' + typ + '-Peritonitis</strong>: ' + esc(txt) + ' (' + fmt(tage) + ' Tage nach Therapieende)' +
+      '<div style="margin-top:6px;">Konsequenz: rechtzeitige Katheterentfernung erwägen (1C). Einzeitiger Wechsel möglich, wenn die Kultur negativ ist und die Leukozyten &lt; 100/µl liegen, ohne Exit-Site- oder Tunnelinfekt (2C). Antibiotika nicht einfach verlängern (S. 130).</div>' +
+      (typ === 'Recurrent' ? '<div style="margin-top:4px;">Recurrent hat eine schlechtere Prognose als relapsing (S. 128).</div>' : '') +
+      '<div class="pd-small" style="margin-top:4px;">ISPD 2022, Tab. 1, S. 114; S. 128.</div>';
+  }
+
+  /* ---------- Verdrahtung ---------- */
+  function updateAll(){ patWarn(); diagnose(); dose(); tag5(); erreger(); rueckfall(); }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    fillAbSelect(); fillErr(); buildTab5();
+    readHandover();
+    var ids = ['pd-gewicht','pd-groesse','pd-alter','pd-geschlecht','pd-urin','pd-verfahren','pd-beutel',
+               'pd-dx-leuko','pd-dx-einheit','pd-dx-pmn','pd-dx-dwell','pd-dx-kultur','pd-dx-apdkurz',
+               'pd-ab','pd-err','pd-rf-abstand','pd-rf-einheit','pd-rf-erreger'];
+    ids.forEach(function(id){ var el = $(id); if (!el) return; el.addEventListener('input', updateAll); el.addEventListener('change', updateAll); });
+    ['pd-dx-schmerz','pd-dx-trueb','pd-modus','pd-dwell','pd-t5'].forEach(function(n){
+      document.querySelectorAll('input[name="' + n + '"]').forEach(function(r){ r.addEventListener('change', updateAll); });
+    });
+    fromHash();
+    updateAll();
+  });
+})();
+</script>
+</body>
+</html>

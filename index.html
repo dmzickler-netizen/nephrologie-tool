@@ -1473,15 +1473,41 @@ label .lip-optional {
 <!-- ============================================================
      SHARED HEADER
      ============================================================ -->
+<style>
+/* Kopfzeile auf schmalen Bildschirmen umbrechen (PD-Tool, Textbausteine, Neuer Patient) */
+@media (max-width: 600px) {
+  header.shared-header { flex-wrap: wrap; row-gap: 8px; justify-content: flex-start !important; }
+  header.shared-header > .home-link { flex-basis: 100% !important; }
+  header.shared-header > a:not(.home-link), header.shared-header > button { padding: 7px 10px !important; font-size: .78rem !important; margin-right: 6px !important; }
+}
+</style>
 <header class="shared-header">
   <a href="#" onclick="window.goHome&&window.goHome(event);" class="home-link" title="Zum Anfang" style="display:flex; align-items:center; gap:16px; text-decoration:none; color:inherit; cursor:pointer; flex:1; min-width:0;">
     <img class="logo" src="img/kidney-logo.jpg" alt="Nephro-Tool">
     <h1 style="margin:0;">Nephro-Tool</h1>
   </a>
+  <a href="pd.html" onclick="window.pdHandover&&window.pdHandover()" title="PD-Tool: Peritonealdialyse, Peritonitis, i.p. Antibiotika" style="flex-shrink:0; padding:10px 16px; background:#fff; color:#00796b; border:2px solid #00796b; border-radius:9px; font-size:.88rem; font-weight:700; text-decoration:none; white-space:nowrap; margin-right:8px;">💧 PD-Tool</a>
   <a href="textbausteine.html" title="Journaltexte für iMedOne aus Klicks erzeugen" style="flex-shrink:0; padding:10px 16px; background:#fff; color:#1d4e89; border:2px solid #1d4e89; border-radius:9px; font-size:.88rem; font-weight:700; text-decoration:none; white-space:nowrap; margin-right:8px;">📝 Textbausteine iMedOne</a>
   <button onclick="clearAllTabs()" title="Alle Tabs leeren — neuer Patient" style="flex-shrink:0; padding:10px 20px; background:#c62828; color:#fff; border:none; border-radius:9px; font-size:.88rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:7px; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.3);">👤 Neuer Patient</button>
 </header>
 <script>
+// PD-Tool: Patientendaten per sessionStorage übergeben (nicht über die Adresse)
+window.pdHandover = function(){
+  try {
+    var v = function(id){ var el = document.getElementById(id); return el ? el.value : ''; };
+    var r = document.querySelector('input[name="sex"]:checked');
+    sessionStorage.setItem('pd-uebergabe', JSON.stringify({
+      gewicht: v('weight'), groesse: v('height'), alter: v('age'),
+      geschlecht: r ? (r.value === 'male' ? 'm' : (r.value === 'female' ? 'w' : '')) : ''
+    }));
+  } catch(e) {}
+  return true;
+};
+// Link auf das PD-Tool im CKD-Tab nur bei Peritonealdialyse zeigen
+window.pdLinkAutoImport = function(){
+  var s = document.getElementById('dialysis_status'), l = document.getElementById('ckd-pd-link');
+  if (l) l.style.display = (s && s.value === 'peritoneal') ? 'inline-block' : 'none';
+};
 window.goHome = function(e){
   if (e && e.preventDefault) e.preventDefault();
   if (typeof window.switchToolTab === 'function') { try { window.switchToolTab('ckd'); } catch(_){} }
@@ -2156,13 +2182,15 @@ window.goHome = function(e){
       <div class="form-row">
         <div class="form-group">
           <label>Dialysestatus</label>
-          <select id="dialysis_status" onchange="ckdPushLive()">
+          <select id="dialysis_status" onchange="ckdPushLive(); window.pdLinkAutoImport && window.pdLinkAutoImport()">
             <option value="praedialysis">Prä-Dialyse</option>
             <option value="haemodialysis">Hämodialyse (HD)</option>
             <option value="peritoneal">Peritonealdialyse (PD)</option>
           </select>
         </div>
-        <div class="form-group"></div>
+        <div class="form-group">
+          <a id="ckd-pd-link" href="pd.html#peritonitis" onclick="window.pdHandover&&window.pdHandover()" style="display:none; margin-top:20px; padding:8px 14px; background:#00796b; color:#fff; border-radius:8px; font-size:.86rem; font-weight:700; text-decoration:none;">💧 PD-Tool öffnen (Peritonitis, i.p. Dosen)</a>
+        </div>
       </div>
 
       <!-- Hidden fields kept for backward-compat with generateCKDMBDPanel -->
@@ -20301,7 +20329,7 @@ window.clearAllTabs = clearAllTabs;
         window.medcheckAutoImport, window.hiAutoImport, window.abxAutoImport,
         window.hwiAutoImport, window.sdAutoImport, window.elekAutoImport,
         window.gnAutoImport, window.nsAutoImport, window.tmaAutoImport,
-        window.ckmAutoImport
+        window.ckmAutoImport, window.pdLinkAutoImport
       ];
       fns.forEach(function(fn){ if (typeof fn === 'function') { try { fn(); } catch(e){} } });
     }, 600);

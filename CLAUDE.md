@@ -29,6 +29,7 @@ Alle Berechnungen laufen clientseitig — kein Backend, kein Build-Schritt, kein
 │
 ├── index.html              ← HAUPTDATEI 1 — Nephrologie/Kardiologie, 9 Tabs (~530 KB)
 ├── crit-care.html          ← HAUPTDATEI 2 — Intensivmedizin, eigene Tabs (rot/crimson)
+├── pd.html                 ← PD-Tool (Peritonealdialyse), eigenständig, Petrol #00796b
 │
 ├── lae.html                ← Standalone LAE-Tool (Altbestand, aufgegangen in crit-care.html)
 ├── ckd-staging.html        ← Standalone CKD-Staging (Altbestand)
@@ -215,7 +216,7 @@ if (tabName === 'xyz' && window.xyzAutoImport) { window.xyzAutoImport(); }
 ### ABx-Tab (`abx`) — Detail
 
 - **`abxData` steht zeichengleich in `index.html` und `crit-care.html`.** Änderungen immer in beiden Dateien machen und prüfen, dass die Blöcke identisch bleiben.
-- **PD-Zeilen:** i.p. Dosen bei PD-Peritonitis nach ISPD 2022 (Li PK et al., *Perit Dial Int* 2022;42(2)), Tabelle 5, S. 124. Sobald `pd.html` mit dem Tab Peritonitis live ist, werden i.p. Dosen nur noch dort gepflegt.
+- **PD-Zeilen:** i.p. Dosen bei PD-Peritonitis nach ISPD 2022 (Li PK et al., *Perit Dial Int* 2022;42(2)), Tabelle 5, S. 124. i.p. Dosen werden ab Etappe 2 nur noch in `pd.html` gepflegt (siehe Tool 3).
 - **`abxAutoImport()` (nur `index.html`):** `dialysis_status` hat Vorrang vor der eGFR (`peritoneal` → `PD`, `haemodialysis` → `HD`). Manuelle Auswahl bleibt möglich, bis der Tab neu geöffnet oder der CKD-Tab geändert wird.
 
 ### Wichtige Element-IDs (für Auto-Import aus CKD-Tab)
@@ -304,6 +305,21 @@ document.getElementById('tool-sepsis').style.display = name === 'sepsis' ? 'bloc
 
 ---
 
+## Tool 3: pd.html — Peritonealdialyse
+
+Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-Präfix `pd-`, zuerst für 390 px gestaltet. Reines HTML/CSS/JS, ein IIFE, Auto-Berechnung bei jeder Eingabe.
+
+- **Tabs per Anker:** `pd.html#katheter`, `#andialyse`, `#peritonitis`, `#pet`, `#regime`, `#troubleshooting`, `#quellen`. Ohne Anker öffnet sich `#peritonitis`. Navigation über `<a class="pd-tab" data-tab="…">`, Panels `pd-tab-<name>`, Umschalten über `hashchange`.
+- **Stand:** Peritonitis fertig (Etappe 2). Katheteranlage, Andialyse, PET, Regime/Dosis und Troubleshooting zeigen „in Arbeit“ (Etappen 3–5).
+- **Patientenleiste:** `pd-gewicht`, `pd-groesse`, `pd-alter`, `pd-geschlecht` (m/w), `pd-urin`, `pd-verfahren` (CAPD/APD), `pd-beutel`. Warnung bei Gewicht < 30 oder > 200 kg und Beutel > 3 l. Nichts wird gespeichert, nichts in die Adresse geschrieben, `autocomplete="off"`.
+- **Übergabe aus index.html:** `window.pdHandover()` schreibt `{gewicht, groesse, alter, geschlecht:'m'|'w'}` in `sessionStorage['pd-uebergabe']`. `pd.html` liest den Schlüssel einmal, löscht ihn sofort und füllt nur leere Felder. Das Tool funktioniert auch ohne Übergabe.
+- **Links auf pd.html:** Kopf von `index.html` („💧 PD-Tool“), CKD-Tab (`#ckd-pd-link`, nur sichtbar bei `dialysis_status === 'peritoneal'`, gesteuert über `window.pdLinkAutoImport`, das auch in `ckdPushLive` hängt), Feature-Karte auf `nephro-tool-landing.html`.
+- **Dosisrechner:** Array `AB` = ISPD 2022 Tab. 5 (S. 124). Fehlt eine nötige Eingabe, erscheint keine Dosis, sondern „Keine Dosis ohne: …“. Keine Höchstdosis erfinden. +25 % (Fußnote d) nur bei kontinuierlicher Gabe von Cefazolin, Cefepim, Ceftazidim und Urin > 100 ml/Tag. „Ergebnis kopieren“ ohne Datum und Uhrzeit.
+- **Einmalige Pflege:** i.p. Dosen bei PD-Peritonitis werden nur in `pd.html` gepflegt. `abxData` in `index.html` und `crit-care.html` soll für PD nur noch i.v./p.o. plus Link auf `pd.html#peritonitis` führen (Umstellung nach dem Go-live von Etappe 2).
+- **Quellenregeln:** Jeder Wert stammt aus `PD/` (lokal, gitignored; Werte und Abgleich in `PD/Werte.md`). Herkunftsmarken `ISPD`, `UK 2017`, `Review/Experte` mit Jahr, Seite und GRADE-Grad. Tabellen als Seitenbild prüfen. Leukozyten im Dialysat pro µl. Widersprechen sich Quellen, beide nennen. ISPD 2022: Journalseite = PDF-Seite + 109.
+
+---
+
 ## Gemeinsame Konventionen (beide Tools)
 
 1. **Deutsche Sprache** — alle Labels, Hinweise, Warnungen auf Deutsch
@@ -355,6 +371,8 @@ document.getElementById('tool-sepsis').style.display = name === 'sepsis' ? 'bloc
 - ⬜ **Glomerulonephritis / ANCA-Vaskulitis** — KDIGO 2024 Leitlinie vorhanden
 - ⬜ **Druckansicht** verbessern (aktuell nur CKD-Arztbrief print-optimiert)
 - ⬜ Navigation/Links zwischen index.html und crit-care.html
+- ⬜ **pd.html Etappen 3–5:** Katheteranlage/Andialyse, PET/Regime und Dosis, Troubleshooting
+- ⬜ **abxData PD-Zeilen** auf i.v./p.o. plus Link `pd.html#peritonitis` umstellen (beide Dateien)
 
 ---
 
