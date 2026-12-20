@@ -315,7 +315,7 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 - **Übergabe aus index.html:** `window.pdHandover()` schreibt `{gewicht, groesse, alter, geschlecht:'m'|'w'}` in `sessionStorage['pd-uebergabe']`. `pd.html` liest den Schlüssel einmal, löscht ihn sofort und füllt nur leere Felder. Das Tool funktioniert auch ohne Übergabe.
 - **Links auf pd.html:** Kopf von `index.html` („💧 PD-Tool“), CKD-Tab (`#ckd-pd-link`, nur sichtbar bei `dialysis_status === 'peritoneal'`, gesteuert über `window.pdLinkAutoImport`, das auch in `ckdPushLive` hängt), Feature-Karte auf `nephro-tool-landing.html`.
 - **Dosisrechner:** Array `AB` = ISPD 2022 Tab. 5 (S. 124). Fehlt eine nötige Eingabe, erscheint keine Dosis, sondern „Keine Dosis ohne: …“. Keine Höchstdosis erfinden. +25 % (Fußnote d) nur bei kontinuierlicher Gabe von Cefazolin, Cefepim, Ceftazidim und Urin > 100 ml/Tag. „Ergebnis kopieren“ ohne Datum und Uhrzeit.
-- **Einmalige Pflege:** i.p. Dosen bei PD-Peritonitis werden nur in `pd.html` gepflegt. `abxData` in `index.html` und `crit-care.html` soll für PD nur noch i.v./p.o. plus Link auf `pd.html#peritonitis` führen (Umstellung nach dem Go-live von Etappe 2).
+- **Einmalige Pflege:** i.p. Dosen bei PD-Peritonitis werden nur in `pd.html` gepflegt. `abxData` in `index.html` und `crit-care.html` führt für PD nur noch i.v./p.o. plus Link auf `pd.html#peritonitis` (umgestellt nach dem Go-live von Etappe 2).
 - **Quellenregeln:** Jeder Wert stammt aus `PD/` (lokal, gitignored; Werte und Abgleich in `PD/Werte.md`). Herkunftsmarken `ISPD`, `UK 2017`, `Review/Experte` mit Jahr, Seite und GRADE-Grad. Tabellen als Seitenbild prüfen. Leukozyten im Dialysat pro µl. Widersprechen sich Quellen, beide nennen. ISPD 2022: Journalseite = PDF-Seite + 109.
 
 ---
@@ -372,7 +372,6 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 - ⬜ **Druckansicht** verbessern (aktuell nur CKD-Arztbrief print-optimiert)
 - ⬜ Navigation/Links zwischen index.html und crit-care.html
 - ⬜ **pd.html Etappen 3–5:** Katheteranlage/Andialyse, PET/Regime und Dosis, Troubleshooting
-- ⬜ **abxData PD-Zeilen** auf i.v./p.o. plus Link `pd.html#peritonitis` umstellen (beide Dateien)
 
 ---
 
