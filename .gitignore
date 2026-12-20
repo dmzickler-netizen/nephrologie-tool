@@ -30,3 +30,6 @@ Dienstplan/
 *Dienstwunsch*
 Dienstplan_*.json
 Dienstplan_*.xlsx
+
+# PD-Leitlinien und Werte-Datei — Verlagsmaterial, NIEMALS ins öffentliche Repo
+/PD/

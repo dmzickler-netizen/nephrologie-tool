@@ -47,6 +47,7 @@ Alle Berechnungen laufen clientseitig — kein Backend, kein Build-Schritt, kein
 ├── Lipide/                 ← Referenz-PDFs: Lipidtherapie
 ├── LuAE/                   ← Referenz-PDFs: Lungenarterienembolie
 ├── Thromboagg und AK/      ← Referenz-PDFs: Antiaggregation & Antikoagulation
+├── PD/                     ← Referenz-PDFs Peritonealdialyse + Werte.md (in .gitignore, nie hochladen)
 │
 └── KDIGO-*.pdf, Plan 2-*.pdf, *.pdf   ← Leitlinien direkt im Root
 ```
@@ -211,6 +212,12 @@ if (tabName === 'xyz' && window.xyzAutoImport) { window.xyzAutoImport(); }
 - `akCalcHIT()` — HIT-II-Empfehlung + Argatra-Rechner
 - `akAutoImport()` — wird von `switchToolTab('antikoag')` aufgerufen
 
+### ABx-Tab (`abx`) — Detail
+
+- **`abxData` steht zeichengleich in `index.html` und `crit-care.html`.** Änderungen immer in beiden Dateien machen und prüfen, dass die Blöcke identisch bleiben.
+- **PD-Zeilen:** i.p. Dosen bei PD-Peritonitis nach ISPD 2022 (Li PK et al., *Perit Dial Int* 2022;42(2)), Tabelle 5, S. 124. Sobald `pd.html` mit dem Tab Peritonitis live ist, werden i.p. Dosen nur noch dort gepflegt.
+- **`abxAutoImport()` (nur `index.html`):** `dialysis_status` hat Vorrang vor der eGFR (`peritoneal` → `PD`, `haemodialysis` → `HD`). Manuelle Auswahl bleibt möglich, bis der Tab neu geöffnet oder der CKD-Tab geändert wird.
+
 ### Wichtige Element-IDs (für Auto-Import aus CKD-Tab)
 
 | ID | Inhalt |
@@ -219,6 +226,7 @@ if (tabName === 'xyz' && window.xyzAutoImport) { window.xyzAutoImport(); }
 | `age` | Alter (Jahre) |
 | `egfr-result-val` | Berechneter eGFR-Wert (Text) |
 | `sex` | Geschlecht (radio: `male`/`female`) |
+| `dialysis_status` | Dialysestatus (`praedialysis`/`haemodialysis`/`peritoneal`) |
 
 ---
 
@@ -364,6 +372,7 @@ document.getElementById('tool-sepsis').style.display = name === 'sepsis' ? 'bloc
 | VHF | ESC + JAMA Reviews |
 | ANCA/Vaskulitis | KDIGO 2024 |
 | LAE | ESC 2019 LAE-Leitlinie + aktuelle Reviews |
+| PD-Peritonitis (i.p. Antibiotika) | ISPD 2022 (Li et al.) |
 
 ---
 

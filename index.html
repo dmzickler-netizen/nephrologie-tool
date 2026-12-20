@@ -12355,6 +12355,12 @@ window.gichtAutoImport = function() {
 .abx-table tr.hl-crrt td:first-child { border-left: 3px solid #00695c; }
 .abx-table tr.hl-pd { background: #fff3e0; }
 .abx-table tr.hl-pd td:first-child { border-left: 3px solid #e65100; }
+.abx-nw { white-space:nowrap; }
+@media (max-width:600px) {
+  .abx-card-body { overflow-x:auto; }
+  .abx-card-body .abx-table th, .abx-card-body .abx-table td { padding-left:5px; padding-right:5px; overflow-wrap:anywhere; }
+  .abx-card-body .abx-table th { overflow-wrap:normal; font-size:.72rem; }
+}
 .abx-egfr-badge { display:inline-flex; align-items:center; gap:6px; background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:4px 10px; font-size:.82rem; color:#1b5e20; font-weight:600; }
 .abx-gruppe-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .abx-grp-btn { padding: 4px 12px; border: 1.5px solid #ccc; background: #fafafa; color: #555; border-radius: 14px; cursor: pointer; font-size: .8rem; font-weight: 600; transition: all .15s; }
@@ -12445,7 +12451,7 @@ window.gichtAutoImport = function() {
           <button class="abx-egfr-btn pd" data-val="PD" onclick="abxSetEgfr('PD',this)">PD</button>
         </div>
         <div id="abx-egfr-badge" style="display:none;" class="abx-egfr-badge">
-          <span>📊 eGFR aus CKD-Tab:</span><span id="abx-egfr-badge-val"></span>
+          <span id="abx-egfr-badge-label">📊 eGFR aus CKD-Tab:</span><span id="abx-egfr-badge-val"></span>
         </div>
       </div>
     </div>
@@ -12564,7 +12570,7 @@ var abxData = [
       '<15':   { dosis: '1 g q24h i.v.', hinweis: '' },
       'HD':    { dosis: '1\u20132 g nach HD', hinweis: 'nach jeder Dialyse; alternativ 0,5 g q12h' },
       'CRRT':  { dosis: '2 g q12h i.v.', hinweis: 'CRRT entfernt moderat; Dosisintervall wie eGFR 30\u201350' },
-      'PD':    { dosis: '1 g q24h i.v. | oder i.p. 250 mg/l Dialysat (Peritonitis)', hinweis: 'bei PD-Peritonitis: i.p. Gabe bevorzugen' }
+      'PD':    { dosis: '1 g q24h i.v.<br>Bei PD-Peritonitis i.p.:<br>• 1 Beutel/Tag: <span class="abx-nw">15 mg/kg/Tag</span> (lange Verweilzeit) oder <span class="abx-nw">20 mg/kg/Tag</span> (kurze)<br>• oder in jeden Beutel: Ladedosis <span class="abx-nw">500 mg/l</span>, dann <span class="abx-nw">125 mg/l</span>', hinweis: 'i.p. bei PD-Peritonitis bevorzugt, außer bei systemischer Sepsis; bei Urin > 100 ml/Tag i.p. Dosis um 25 % steigern erwägen (S. 123)<br>Quelle i.p.: ISPD 2022, S. 124' }
     },
     tdm: false, cave: ''
   },
@@ -12609,7 +12615,7 @@ var abxData = [
       '<15':   { dosis: '1\u20132 g q24\u201348h i.v.', hinweis: '' },
       'HD':    { dosis: '1 g nach HD', hinweis: 'nach jeder Dialyse; HD entfernt ~50%' },
       'CRRT':  { dosis: '2 g q12h i.v.', hinweis: 'CRRT entfernt signifikant; Dosisintervall anpassen' },
-      'PD':    { dosis: '1 g q24h i.v. | i.p.: 250 mg/l Dialysat (Peritonitis)', hinweis: 'bei PD-Peritonitis: i.p. Gabe bevorzugen' }
+      'PD':    { dosis: '1 g q24h i.v.<br>Bei PD-Peritonitis i.p.:<br>• 1 Beutel/Tag: <span class="abx-nw">1000–1500 mg/Tag</span> (lange Verweilzeit) oder <span class="abx-nw">20 mg/kg/Tag</span> (kurze)<br>• oder in jeden Beutel: Ladedosis <span class="abx-nw">500 mg/l</span>, dann <span class="abx-nw">125 mg/l</span>', hinweis: 'i.p. bei PD-Peritonitis bevorzugt, außer bei systemischer Sepsis; bei Urin > 100 ml/Tag i.p. Dosis um 25 % steigern erwägen (S. 123)<br>Quelle i.p.: ISPD 2022, S. 124' }
     },
     tdm: false, cave: 'Neurotoxizit\u00e4t (Enzephalopathie, Myoklonus) bei Akkumulation \u2014 auch unter CRRT m\u00f6glich!'
   },
@@ -12624,7 +12630,7 @@ var abxData = [
       '<15':   { dosis: '1 g q24h i.v.', hinweis: '' },
       'HD':    { dosis: '0,5\u20131 g nach HD', hinweis: 'nach jeder Dialyse; HD entfernt ~68%' },
       'CRRT':  { dosis: '2 g q12h i.v.', hinweis: 'CRRT entfernt signifikant; Talspiegel-Monitoring empfohlen' },
-      'PD':    { dosis: '1 g q24h i.v.', hinweis: 'wie HD; geringe PD-Clearance' }
+      'PD':    { dosis: '1 g q24h i.v.<br>Bei PD-Peritonitis i.p.:<br>• 1 Beutel/Tag: <span class="abx-nw">1000 mg/Tag</span><br>• oder in jeden Beutel: Ladedosis <span class="abx-nw">500 mg/l</span>, dann <span class="abx-nw">125 mg/l</span>', hinweis: 'i.v.: wie HD; geringe PD-Clearance<br>bei Urin > 100 ml/Tag i.p. Dosis um 25 % steigern erwägen (S. 123)<br>Quelle i.p.: ISPD 2022, S. 124' }
     },
     tdm: false, cave: '\u26a0\ufe0f NEUROTOXIZIT\u00c4T (Enzephalopathie, nicht-konvulsiver Status epilepticus) bei Akkumulation \u2014 auch bei CRRT! Engmaschige neurologische \u00dcberwachung'
   },
@@ -12640,7 +12646,7 @@ var abxData = [
       '<15':   { dosis: '500 mg\u20131 g q12\u201324h i.v.', hinweis: '' },
       'HD':    { dosis: '500 mg\u20131 g q24h i.v.', hinweis: 'nach HD supplementieren' },
       'CRRT':  { dosis: '1 g q8\u201312h i.v. | schwere Infektion: 2 g q8\u201312h', hinweis: 'CRRT entfernt signifikant; Standard-Dosierung meist ausreichend' },
-      'PD':    { dosis: '500 mg\u20131 g q12\u201324h i.v.', hinweis: 'wie <15 ml/min; geringe PD-Clearance' }
+      'PD':    { dosis: '500 mg\u20131 g q12\u201324h i.v.<br>Bei PD-Peritonitis i.p.:<br>• 1 Beutel/Tag: <span class="abx-nw">500 mg/Tag</span> (lange Verweilzeit, APD) oder <span class="abx-nw">1000 mg/Tag</span> (kurze, CAPD)<br>• oder in jeden Beutel: <span class="abx-nw">125 mg/l</span>', hinweis: 'i.v.: wie <15 ml/min; geringe PD-Clearance<br>i.p. Ladedosis in der Leitlinie nicht angegeben<br>Quelle i.p.: ISPD 2022, S. 124' }
     },
     tdm: false, cave: ''
   },
@@ -12732,7 +12738,7 @@ var abxData = [
       '<15':   { dosis: '15\u201320 mg/kg q48\u201372h i.v.', hinweis: 'stark verl\u00e4ngerte Intervalle; nur nach TDM' },
       'HD':    { dosis: '15\u201320 mg/kg nach HD', hinweis: 'high-flux HD entfernt 30\u201340%; Spiegel vor n\u00e4chster Gabe; low-flux: kaum Entfernung' },
       'CRRT':  { dosis: '15\u201320 mg/kg Ladedosis, dann 10\u201315 mg/kg q24\u201348h', hinweis: '\u26a0\ufe0f Hohe Variabilit\u00e4t je nach CRRT-Modus + Flussrate! TDM zwingend obligat; Ziel-Talspiegel 15\u201320 mg/l' },
-      'PD':    { dosis: '15\u201320 mg/kg q4\u20137d i.v. | bei PD-Peritonitis: 30 mg/kg i.p. im Wechselbeutel', hinweis: 'sehr geringe PD-Clearance (~10\u201315 ml/min); Spiegel w\u00f6chentlich; i.p. Gabe bei Peritonitis bevorzugt' }
+      'PD':    { dosis: '15\u201320 mg/kg q4\u20137d i.v.<br>Bei PD-Peritonitis i.p.:<br>• 1 Beutel, CAPD: <span class="abx-nw">15–30 mg/kg</span> alle <span class="abx-nw">5–7 Tage</span><br>• 1 Beutel, APD: <span class="abx-nw">15 mg/kg</span> alle <span class="abx-nw">4 Tage</span><br>• oder in jeden Beutel: Ladedosis <span class="abx-nw">20–25 mg/kg</span>, dann <span class="abx-nw">25 mg/l</span>', hinweis: 'i.v.: sehr geringe PD-Clearance (~10\u201315 ml/min); Spiegel w\u00f6chentlich<br>i.p. Verweilzeit mindestens 4 h, besser 6 h (S. 126); bei APD evtl. Zusatzdosen<br>Quelle i.p.: ISPD 2022, S. 124' }
     },
     tdm: true, cave: 'Nephrotoxizit\u00e4t (besonders mit Aminoglykosiden/Schleifendiuretika); Ototoxizit\u00e4t; Red-Man-Syndrom (Infusion \u226560 min)'
   },
@@ -12747,7 +12753,7 @@ var abxData = [
       '<15':   { dosis: 'Loading wie normal, ab Tag 4\u20137: 6\u201310 mg/kg q72h', hinweis: 'nach Spiegel titrieren' },
       'HD':    { dosis: '6\u201310 mg/kg q72h i.v.', hinweis: 'kaum dialysierbar; Talspiegel-basierte Dosierung' },
       'CRRT':  { dosis: 'Loading wie normal, dann 6\u201310 mg/kg q24\u201348h', hinweis: 'CRRT entfernt wenig; TDM obligat; Intervall nach Spiegel' },
-      'PD':    { dosis: '6\u201310 mg/kg q48\u201372h i.v.', hinweis: 'kaum PD-dialysierbar; wie <15 ml/min dosieren; TDM' }
+      'PD':    { dosis: '6\u201310 mg/kg q48\u201372h i.v.<br>Bei PD-Peritonitis i.p.:<br>• 1 Beutel: <span class="abx-nw">15 mg/kg</span> alle <span class="abx-nw">5 Tage</span><br>• oder in jeden Beutel: Ladedosis <span class="abx-nw">400 mg/Beutel</span>, dann <span class="abx-nw">20 mg/l</span>', hinweis: 'i.v.: kaum PD-dialysierbar; wie <15 ml/min dosieren; TDM<br>Quelle i.p.: ISPD 2022, S. 124' }
     },
     tdm: true, cave: 'Talspiegel: >10 mg/l (leicht), >20 mg/l (Endokarditis/Knochen/Sepsis)'
   },
@@ -12763,7 +12769,7 @@ var abxData = [
       '<15':   { dosis: '2\u20133 mg/kg q48\u201372h i.v.', hinweis: 'nur nach TDM; m\u00f6glichst vermeiden' },
       'HD':    { dosis: '1,5\u20132 mg/kg nach HD', hinweis: 'HD entfernt ~50%; TDM nach jeder Gabe' },
       'CRRT':  { dosis: '2\u20133 mg/kg q24\u201336h i.v.', hinweis: '\u26a0\ufe0f CRRT erh\u00f6ht Clearance signifikant; TDM zwingend obligat; Talspiegel <1 mg/l vor jeder Gabe sicherstellen!' },
-      'PD':    { dosis: '1,5\u20132 mg/kg q24\u201348h i.v.', hinweis: 'geringe PD-Clearance; TDM obligat; m\u00f6glichst vermeiden' }
+      'PD':    { dosis: '1,5\u20132 mg/kg q24\u201348h i.v.<br>Bei PD-Peritonitis i.p.:<br>• 1 Beutel/Tag: <span class="abx-nw">0,6 mg/kg/Tag</span>', hinweis: 'i.v.: geringe PD-Clearance; TDM obligat; m\u00f6glichst vermeiden<br>i.p. nicht in jeden Beutel geben; nicht mit Penicillin im selben Beutel (S. 126); lange i.p. Therapie vermeiden (S. 123)<br>Quelle i.p.: ISPD 2022, S. 124' }
     },
     tdm: true, cave: '\u26a0\ufe0f Nephrotoxizit\u00e4t + Ototoxizit\u00e4t (kumulativ, irreversibel!); kurze Therapiedauer (<5 Tage); Kombination mit Vancomycin vermeiden'
   },
@@ -12884,7 +12890,7 @@ var abxData = [
       '<15':   { dosis: '6\u20138 mg/kg q48h i.v.', hinweis: '' },
       'HD':    { dosis: '6\u20138 mg/kg q48h i.v.', hinweis: 'nach HD geben; HD entfernt ~11\u201315%' },
       'CRRT':  { dosis: '6\u20138 mg/kg q24\u201348h i.v.', hinweis: 'CRRT-Clearance variabel; TDM erw\u00e4gen; Intervall nach Nierenfunktion' },
-      'PD':    { dosis: '6\u20138 mg/kg q48h i.v.', hinweis: 'geringe PD-Clearance; wie HD dosieren' }
+      'PD':    { dosis: '6\u20138 mg/kg q48h i.v.<br>Bei PD-Peritonitis i.p.:<br>• 1 Beutel/Tag: <span class="abx-nw">300 mg/Tag</span><br>• oder in jeden Beutel: Ladedosis <span class="abx-nw">100 mg/l</span>, dann <span class="abx-nw">20 mg/l</span>', hinweis: 'i.v.: geringe PD-Clearance; wie HD dosieren<br>Quelle i.p.: ISPD 2022, S. 124' }
     },
     tdm: false, cave: '\u26a0\ufe0f Myopathie/Rhabdomyolyse \u2192 CK w\u00f6chentlich; NICHT bei Pneumonie (Surfactant-Inaktivierung); Statin pausieren'
   },
@@ -13387,9 +13393,9 @@ window.abxRender = function() {
       }
       var dosisClass = isKI ? ' abx-ki' : ' abx-dosis';
       var label;
-      if (stufe === 'HD') label = '<strong style="color:#6a1b9a;">HD (Hämodialyse)</strong>';
+      if (stufe === 'HD') label = '<strong style="color:#6a1b9a;">HD (Hämo&shy;dialyse)</strong>';
       else if (stufe === 'CRRT') label = '<strong style="color:#00695c;">CRRT</strong>';
-      else if (stufe === 'PD') label = '<strong style="color:#e65100;">PD (Peritonealdialyse)</strong>';
+      else if (stufe === 'PD') label = '<strong style="color:#e65100;">PD (Peritoneal&shy;dialyse)</strong>';
       else label = 'eGFR <strong>' + stufe + '</strong>';
       html += '<tr class="' + rowClass + '">';
       html += '<td>' + label + '</td>';
@@ -13412,28 +13418,40 @@ window.abxRender = function() {
   grid.innerHTML = html;
 };
 
+var abxAutoStufe = ''; // zuletzt automatisch gesetzte Stufe
+
 window.abxAutoImport = function() {
-  // eGFR aus CKD-Tab importieren
+  // Dialysestatus und eGFR aus CKD-Tab importieren (Dialyse hat Vorrang vor eGFR)
+  var dialEl = document.getElementById('dialysis_status');
   var egfrEl = document.getElementById('egfr-result-val');
   var badge = document.getElementById('abx-egfr-badge');
+  var badgeLabel = document.getElementById('abx-egfr-badge-label');
   var badgeVal = document.getElementById('abx-egfr-badge-val');
-  if (egfrEl && egfrEl.textContent) {
-    var raw = egfrEl.textContent.trim();
-    var val = parseFloat(raw);
-    if (!isNaN(val)) {
-      var stufe = val > 50 ? '>50' : val >= 30 ? '30-50' : val >= 15 ? '15-30' : '<15';
-      abxCurrentEgfr = stufe;
-      document.querySelectorAll('.abx-egfr-btn').forEach(function(b){ b.classList.remove('active'); });
-      document.querySelectorAll('.abx-egfr-btn').forEach(function(b){
-        if (b.getAttribute('data-val') === stufe) b.classList.add('active');
-      });
-      if (badge && badgeVal) {
-        badgeVal.textContent = Math.round(val) + ' ml/min/1,73m² → Stufe ' + stufe;
-        badge.style.display = 'inline-flex';
-      }
-    }
-  } else {
-    if (badge) badge.style.display = 'none';
+  var dial = dialEl ? dialEl.value : '';
+  var val = egfrEl ? parseFloat(egfrEl.textContent.trim()) : NaN;
+  var stufe = '', label = '', text = '';
+  if (dial === 'peritoneal' || dial === 'haemodialysis') {
+    stufe = dial === 'peritoneal' ? 'PD' : 'HD';
+    label = '📊 Dialysestatus aus CKD-Tab:';
+    text = stufe;
+  } else if (!isNaN(val)) {
+    stufe = val > 50 ? '>50' : val >= 30 ? '30-50' : val >= 15 ? '15-30' : '<15';
+    label = '📊 eGFR aus CKD-Tab:';
+    text = Math.round(val) + ' ml/min/1,73m² → Stufe ' + stufe;
+  }
+  if (stufe) {
+    abxCurrentEgfr = stufe;
+  } else if (abxAutoStufe && abxCurrentEgfr === abxAutoStufe) {
+    abxCurrentEgfr = ''; // Quelle entfallen: automatische Markierung zurücknehmen
+  }
+  abxAutoStufe = stufe;
+  document.querySelectorAll('.abx-egfr-btn').forEach(function(b){
+    b.classList.toggle('active', !!abxCurrentEgfr && b.getAttribute('data-val') === abxCurrentEgfr);
+  });
+  if (badge && badgeLabel && badgeVal) {
+    badgeLabel.textContent = label;
+    badgeVal.textContent = text;
+    badge.style.display = stufe ? 'inline-flex' : 'none';
   }
   abxRender();
 };
