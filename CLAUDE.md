@@ -49,6 +49,7 @@ Alle Berechnungen laufen clientseitig — kein Backend, kein Build-Schritt, kein
 ├── LuAE/                   ← Referenz-PDFs: Lungenarterienembolie
 ├── Thromboagg und AK/      ← Referenz-PDFs: Antiaggregation & Antikoagulation
 ├── GI-Eisen-Pleura/        ← Quellen GI-Blutung, iFOBT, Eisen, Pleura + Werte.md (in .gitignore, nie hochladen)
+├── Herzinsuffizienz/       ← ESC 2026 + Anhang, NVL 2023 + Werte.md (in .gitignore, nie hochladen)
 ├── PD/                     ← Referenz-PDFs Peritonealdialyse + Werte.md (in .gitignore, nie hochladen)
 │
 └── KDIGO-*.pdf, Plan 2-*.pdf, *.pdf   ← Leitlinien direkt im Root
@@ -71,6 +72,7 @@ Alle Berechnungen laufen clientseitig — kein Backend, kein Build-Schritt, kein
 | `lipid` | `tab-lipid` | 💊 | 5-Schritt-Wizard: Lipidtherapie nach ACC/AHA 2026 |
 | `diabetes` | `tab-diabetes` | 🩺 | Diabetes-Management bei CKD nach KDIGO 2022/2026 |
 | `htn` | `tab-htn` | ❤️‍🩹 | Hypertonie bei CKD, KDIGO 2021 BP Guideline |
+| `hi` | `tab-hi` | 💔 | Herzinsuffizienz nach ESC 2026: Einteilung, vier Säulen, HFpEF, Zusatzmedikamente, Geräte |
 | `vhf` | `tab-vhf` | 💜 | Vorhofflimmern: CHA₂DS₂-VASc, HAS-BLED, Therapieempfehlung |
 | `tah` | `tab-tah` | 🔴 | Antiaggregation: KHK, Stent, ACS, Stroke, pAVK |
 | `antikoag` | `tab-antikoag` | 💉 | NMH/UFH Antikoagulation: Prophylaxe, Therapie, UFH-Perfusor, HIT II |
@@ -81,7 +83,7 @@ Alle Berechnungen laufen clientseitig — kein Backend, kein Build-Schritt, kein
 | `cvrisk` | `tab-cvrisk` | 📈 | KV-Risiko bei CKD: KDIGO-/ESC-Kategorien, PREVENT, Score-Vergleich, Biomarker, Bildgebung |
 
 > ⚠️ **Diese Tabelle ist unvollständig.** `index.html` enthält tatsächlich **23 Tabs** (Stand 12/2026).
-> Nicht dokumentiert sind u.a.: `sd` (Schilddrüse), `hi` (Herzinsuffizienz), `gicht`, `tma` (TTP/HUS/HELLP),
+> Nicht dokumentiert sind u.a.: `sd` (Schilddrüse), `gicht`, `tma` (TTP/HUS/HELLP),
 > `gn` (Glomerulonephritis), `ns` (Nephrotisches Syndrom), `elektrolyte`, `abx`, `hwi`, `medcheck`.
 
 ### CKM-Tab — Detail
@@ -235,6 +237,21 @@ Nur für Erwachsene. Quellen-PDFs und geprüfte Werte liegen lokal in `GI-Eisen-
 - **Abgrenzung:** Leck bei Peritonealdialyse bleibt in `pd.html#troubleshooting` (`pleura()`), hier nur Link. Eisentherapie rechnet weiter der Tab `mbd`.
 - **Widersprüche zwischen Quellen** stehen in lila Kästen (`gp-conf`) und werden nicht gemittelt.
 
+### Herzinsuffizienz-Tab (`hi`) — Detail
+
+**Quelle:** ESC 2026 (Køber L, Adamo M et al., *Eur Heart J* 2026;47:5346–5457) mit Anhang („Suppl. S.“). Ersetzt ESC 2021/2023. PDFs und geprüfte Werte liegen lokal in `Herzinsuffizienz/` (`Werte.md`, in `.gitignore`, **nie hochladen**).
+
+- **HFmrEF ist abgeschafft, nicht wieder einführen:** HFrEF = LVEF < 50 %, HFpEF = LVEF ≥ 50 % und früher nie < 50 %. Das gilt auch für die Radios `diab-hf-type`, `htn-hf-type` und die Checkboxen `vhf-hfref`/`vhf-hfpef`. Nur die Texterkennung im CKD-Tab kennt `hfmref` noch, damit alte Arztbriefe als Herzinsuffizienz erkannt werden.
+- **`classify(lvef)`** liefert `hfref`, `hfpef` oder `gebessert` (LVEF ≥ 50 % und Radio `hi-lvef-frueher` = `ja`). `gebessert` heißt: Therapie fortsetzen (I C), keine HFpEF.
+- **Grenzen je Säule** stehen in `hiCalcGDMT()`; ACE-Hemmer/Sartan und ARNI unterscheiden sich (Kalium > 5,5: stoppen bzw. halbieren; RR < 90: Vorsicht bzw. kontraindiziert).
+- **NT-proBNP:** ambulant 125/250/500, akut < 300 Ausschluss und > 450/900/1800; Altersgrenzen < 50, 50–74, ≥ 75.
+- **Eisenmangel:** nur TSAT < 20 %, Ferritin zählt nicht mehr. Eisen i.v. nur bei HFrEF empfohlen.
+- **In der Leitlinie nicht angegeben:** Eisendosis (1000/1500 mg ist alte Tool-Angabe ohne geprüfte Quelle), Zielherzfrequenz, SGLT2-Inhibitor an der Dialyse, Dosis Semaglutid/Tirzepatid.
+- **Widersprüche** stehen im Unterreiter „Quellen“: NVL 2023 (führt HFmrEF weiter), Finerenon bei LVEF 40–49 % (ESC gegen KDIGO 2026), eGFR-Grenze zum Absetzen, Kalium vor MRA, Ivabradin. Nicht mitteln.
+- **Vorhofflimmern:** Bei HFrEF mit eingetragener LVEF > 40 % zeigt der Tab die Ablation nur als „erwägen“ (ESC 2026, IIa C). LVEF < 50 % ohne HFrEF-Häkchen löst einen Hinweis aus.
+- **`clearAllTabs()`** leert den ganzen Tab, sonst bliebe die frühere LVEF beim nächsten Patienten stehen.
+- **US-Leitlinie:** neue Fassung laut ACC erst Ende 2027. Dann neu abgleichen.
+
 ### Wichtige Element-IDs (für Auto-Import aus CKD-Tab)
 
 | ID | Inhalt |
@@ -364,6 +381,7 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 - ✅ Diabetes-Management (KDIGO 2022/2026)
 - ✅ Hypertonie (KDIGO 2021 BP)
 - ✅ Vorhofflimmern (CHA₂DS₂-VASc, HAS-BLED)
+- ✅ Herzinsuffizienz (ESC 2026)
 - ✅ Antiaggregation (KHK, Stent, ACS, Stroke, pAVK)
 - ✅ Antikoagulation NMH/UFH (Prophylaxe, Therapie, Perfusor, HIT II)
 - ✅ AKI (Staging, Ätiologie, Management)
@@ -410,6 +428,7 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 | Antikoagulation | Plan 2 – Version 18.2 (09/2024, KSchlieps) |
 | AKI | KDIGO + UpToDate-basierte Artikel |
 | VHF | ESC + JAMA Reviews |
+| Herzinsuffizienz | ESC 2026 (Køber L, Adamo M et al.) mit Anhang; Abgleich NVL 2023 |
 | ANCA/Vaskulitis | KDIGO 2024 |
 | LAE | ESC 2019 LAE-Leitlinie + aktuelle Reviews |
 | PD-Peritonitis (i.p. Antibiotika) | ISPD 2022 (Li et al.) |
