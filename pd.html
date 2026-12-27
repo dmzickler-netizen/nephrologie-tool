@@ -99,6 +99,9 @@
   .pd-disclaimer { background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 10px 12px; font-size: .8rem; color: #5d4037; margin-top: 16px; }
   .pd-todo { text-align: center; padding: 26px 12px; color: #607d8b; }
   .pd-todo div { font-size: 2rem; }
+  .pd-ts { display: none; }
+  .pd-ts.show { display: block; }
+  .pd-ts .pd-btn { padding: 3px 8px; font-size: .76rem; margin: 2px 0; }
   .pd-copy-ok { font-size: .76rem; color: #2e7d32; margin-left: 6px; }
 </style>
 </head>
@@ -1021,7 +1024,199 @@
 
   <!-- ===================== TROUBLESHOOTING (Etappe 5) ===================== -->
   <section class="pd-panel" id="pd-tab-troubleshooting">
-    <div class="pd-card pd-todo"><div>🛠️</div><p>Der Tab Troubleshooting ist in Arbeit.</p></div>
+    <div class="pd-card">
+      <h2>Troubleshooting nach Symptom</h2>
+      <p class="pd-small" style="margin-bottom:8px;">Symptom wählen. Die Schritte gehen vom Einfachen zum Invasiven. Grundsatz bei Katheterproblemen: Diagnostik und Therapie vom Konservativen zum Invasiven <span class="pd-src pd-src-ispd">ISPD 2019 · S. 427 · nicht graduiert</span>. „Ohne Grad“ heißt: Die Aussage steht nur im Fließtext. Wo belastbare Daten fehlen, steht „schwache Datenlage“.</p>
+      <div class="pd-seg" role="radiogroup" aria-label="Symptom">
+        <label><input type="radio" name="pd-ts-sym" value="auslauf">Läuft schlecht aus</label>
+        <label><input type="radio" name="pd-ts-sym" value="uf">Zu wenig UF</label>
+        <label><input type="radio" name="pd-ts-sym" value="leck">Leck</label>
+        <label><input type="radio" name="pd-ts-sym" value="hernie">Hernie</label>
+        <label><input type="radio" name="pd-ts-sym" value="pleura">Luftnot, Pleuraerguss</label>
+        <label><input type="radio" name="pd-ts-sym" value="trueb">Trübes Dialysat</label>
+        <label><input type="radio" name="pd-ts-sym" value="blutig">Blutiges Dialysat</label>
+        <label><input type="radio" name="pd-ts-sym" value="schmerz">Schmerz beim Ein- oder Auslaufen</label>
+        <label><input type="radio" name="pd-ts-sym" value="kontam">Kontamination, Diskonnektion</label>
+        <label><input type="radio" name="pd-ts-sym" value="wasser">Überwässerung</label>
+        <label><input type="radio" name="pd-ts-sym" value="eps">Verdacht auf EPS</label>
+        <label><input type="radio" name="pd-ts-sym" value="alle">Alle zeigen</label>
+      </div>
+      <p class="pd-small" style="margin-top:6px;">UF = Ultrafiltration, EPS = enkapsulierende peritoneale Sklerose.</p>
+    </div>
+
+    <!-- 1 Auslaufstörung -->
+    <div class="pd-card pd-ts" data-ts="auslauf">
+      <h2>Läuft schlecht aus (Auslaufstörung)</h2>
+      <p>Meist ist der Auslauf deutlich kleiner als der Einlauf <span class="pd-src pd-src-ispd">ISPD 2019 · S. 427</span>. Häufigste Ursache ist Verstopfung (Obstipation), seltener ein Harnverhalt. Knick oder Fibrin stören meist in beide Richtungen <span class="pd-src pd-src-ispd">S. 427–428 · ohne Grad</span>.</p>
+      <ol class="pd-steps">
+        <li><strong>Röntgen Abdomenübersicht</strong> ist oft hilfreich: Stuhl, Katheterlage, Knick. Ein Knick ist eventuell nur in seitlicher Aufnahme im Liegen und im Sitzen sichtbar; CT (Computertomographie) möglich <span class="pd-src pd-src-ispd">S. 428 · ohne Grad</span></li>
+        <li><strong>Obstipation:</strong> osmotische Abführmittel (Laktulose, Sorbit, Polyethylenglykol). Bisacodyl und Einläufe nur, wenn das nicht wirkt (Risiko Durchwanderung, Peritonitis) <span class="pd-src pd-src-ispd">S. 428 · ohne Grad</span></li>
+        <li><strong>Blase:</strong> Blasenscan oder Einmalkatheter. Restharn &gt; 50–100 ml ist auffällig, bei chronischem Harnverhalt oft &gt; 300 ml <span class="pd-src pd-src-ispd">S. 428 · ohne Grad</span></li>
+        <li><strong>Fibrin:</strong> erst kräftig mit Kochsalzlösung (NaCl) spülen, dann tPA (Gewebeplasminogenaktivator) 1 mg/ml, Menge nach dem Volumen des Kathetersystems. Erfolg bei Gerinnsel fast 100 %; Überfüllen oder Wiederholen ohne beschriebene Nachteile <span class="pd-src pd-src-ispd">S. 428 · ohne Grad</span> <span class="pd-src pd-src-uk">UK 2021 · S. 33</span><br><span class="pd-small">tPA-Menge in mg und Einwirkzeit: in der Leitlinie nicht angegeben.</span></li>
+        <li><strong>Radiologische Korrektur</strong> bei Fehllage oder Verwachsung: Erfolg 46–75 %, oft mehrere Sitzungen; schwierig bei vorgeformtem Bogen oder prästernalem Katheter <span class="pd-src pd-src-ispd">S. 428</span> <span class="pd-src pd-src-uk">UK 2021 · S. 34</span></li>
+        <li><strong>Laparoskopie:</strong> langfristiger Erfolg 63–100 %, Vollnarkose. Oft der nächste Schritt, wenn Obstipation, Blase und Fibrin ausgeschlossen sind <span class="pd-src pd-src-ispd">S. 428</span> <span class="pd-src pd-src-uk">UK 2021 · S. 34</span></li>
+        <li><strong>Gleichzeitiger Katheterwechsel:</strong> ungünstigste Option, wenn keine Laparoskopie möglich ist <span class="pd-src pd-src-ispd">S. 429 · ohne Grad</span></li>
+      </ol>
+      <p class="pd-small">Welcher Eingriff, richtet sich nach Patient, Ressourcen und Erfahrung <span class="pd-src pd-src-ispd">S. 427 · nicht graduiert</span>. Früh multidisziplinär besprechen und Pfade für einen raschen Eingriff vorhalten <span class="pd-src pd-src-uk">UK 2021 · S. 33 · 1D</span>. Schmerz am Ende des Auslaufs: <button type="button" class="pd-btn" data-ts-go="schmerz">Schmerz</button></p>
+    </div>
+
+    <!-- 2 Zu wenig UF -->
+    <div class="pd-card pd-ts" data-ts="uf">
+      <h2>Zu wenig Ultrafiltration</h2>
+      <p>Verdacht auf UF-Insuffizienz bei Netto-UF im 4-Stunden-PET (peritonealer Äquilibrationstest) &lt; 400 ml mit 3,86 % oder &lt; 100 ml mit 2,27 % Glukose <span class="pd-src pd-src-ispd">ISPD 2021 · S. 353 · 1B</span>, oder wenn die tägliche UF für den Volumenstatus nicht reicht <span class="pd-src pd-src-ispd">S. 353 · Practice Point</span>. Abweichender UK-Grenzwert bei 2,27 %: siehe <a href="#pet">Tab PET</a>.</p>
+      <ol class="pd-steps">
+        <li><strong>Mechanik und Leck zuerst ausschließen</strong>, bevor die Membran beurteilt wird <span class="pd-src pd-src-ispd">ISPD 2021 · S. 353, 357, Abb. 3 S. 359</span>. <button type="button" class="pd-btn" data-ts-go="auslauf">Auslaufstörung</button> <button type="button" class="pd-btn" data-ts-go="leck">Leck</button></li>
+        <li><strong>Trink- und Salzmenge</strong> erfragen: Wie viel UF nötig ist, hängt unter anderem von Restfunktion und Trinkmenge ab <span class="pd-src pd-src-ispd">ISPD 2021 · S. 365 · Begründungstext</span>. Der Zusammenhang zwischen UF und Volumenstatus hängt von Salz- und Trinkmenge ab <span class="pd-src pd-src-ispd">ISPD 2015 · S. 382 · Begründungstext</span>; eine niedrige UF kann zu einer niedrigen Trinkmenge passen <span class="pd-src pd-src-uk">UK 2017 · S. 24 · Begründungstext</span></li>
+        <li><strong>Vermehrte Resorption</strong> bedenken, die nicht durch schnellen Transport erklärt ist <span class="pd-src pd-src-ispd">ISPD 2021 · S. 353</span></li>
+        <li><strong>PET</strong> und Membranklassifikation: <a href="#pet">Tab PET</a></li>
+      </ol>
+      <p class="pd-small">UF regelmäßig messen, mindestens alle 6 Monate <span class="pd-src pd-src-ispd">ISPD 2015 · S. 382 · 1C</span>.</p>
+    </div>
+
+    <!-- 3 Leck -->
+    <div class="pd-card pd-ts" data-ts="leck">
+      <h2>Leck</h2>
+      <p>Früh heißt &lt; 30 Tage, spät &gt; 30 Tage nach Anlage; die Grenze ist willkürlich <span class="pd-src pd-src-ispd">ISPD 2019 · S. 427</span>.</p>
+      <ol class="pd-steps">
+        <li><strong>Glukose-Teststreifen:</strong> positiv bestätigt ein fragliches Leck <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span></li>
+        <li><strong>Bildgebung:</strong> CT-Peritoneographie oder Peritonealszintigraphie bei Verdacht auf Leck <span class="pd-src pd-src-ispd">S. 427 · 1A</span></li>
+        <li><strong>PD-Pause 1–3 Wochen</strong> beendet ein frühes Leck meist; sonst liegend mit kleinen Volumina <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span></li>
+        <li><strong>Leck über Exit-Site oder Inzision:</strong> Antibiotikaprophylaxe erwägen <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span></li>
+        <li><strong>Dramatisches frühes Leck:</strong> sofort chirurgisch. <strong>Anhaltendes Leck:</strong> Katheterwechsel <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span></li>
+      </ol>
+      <p><strong>Spätes Leck:</strong> an Hernie, Pseudohernie oder verborgenen Tunnelinfekt denken; Ultraschall oder CT unterscheidet. Leck durch Tunnelinfekt: Katheter entfernen, vorübergehend HD (Hämodialyse) <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span>.</p>
+      <h3>Vorbeugen</h3>
+      <ul>
+        <li>PD möglichst erst 2 Wochen nach Anlage beginnen <span class="pd-src pd-src-ispd">S. 426 · 1B</span>; Frühstart unter 2 Wochen liegend, kleine Volumina, intermittierend, Bauch tagsüber trocken <span class="pd-src pd-src-ispd">S. 426–427 · 1C</span>. Siehe <a href="#andialyse">Tab Andialyse</a>.</li>
+        <li>Hebebeschränkung 7–10 kg, flexibel gehandhabt <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span></li>
+      </ul>
+    </div>
+
+    <!-- 4 Hernie -->
+    <div class="pd-card pd-ts" data-ts="hernie">
+      <h2>Hernie</h2>
+      <ol class="pd-steps">
+        <li><strong>Verborgene Hernie:</strong> CT-Peritoneographie oder Szintigraphie <span class="pd-src pd-src-ispd">ISPD 2019 · S. 427</span></li>
+        <li><strong>Versorgung mit Netz</strong> gilt als essenziell (Rezidiv). Extraperitoneales Netz vorgeschlagen, weil die Sicherheit intraperitonealer Netze nicht belegt ist <span class="pd-src pd-src-ispd">S. 422 · ohne Grad</span></li>
+        <li><strong>Nach der Versorgung</strong> 2 Wochen liegend, kleine Volumina, intermittierend, Bauch tagsüber trocken <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span> <span class="pd-src pd-src-uk">UK 2021 · S. 31</span></li>
+        <li><strong>Perikatheterhernie oder Pseudohernie:</strong> Katheterwechsel mit Faszienverschluss <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span></li>
+      </ol>
+    </div>
+
+    <!-- 5 Pleuraerguss -->
+    <div class="pd-card pd-ts" data-ts="pleura">
+      <h2>Luftnot, Pleuraerguss</h2>
+      <p>Betrifft 1–2 % der PD-Patienten, meist einseitig rechts, meist im ersten Jahr. Luftnot, eventuell nur Pleuraschmerz oder Abnahme der UF <span class="pd-src pd-src-ispd">ISPD 2019 · S. 427</span> <span class="pd-src pd-src-uk">UK 2021 · S. 31</span>.</p>
+      <ol class="pd-steps">
+        <li><strong>Punktion:</strong> Der Erguss ist eiweißarm und glukosereich <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span>. Alternativ CT-Peritoneographie oder Szintigraphie <span class="pd-src pd-src-ispd">S. 427</span>. Glukose-Rechner unten.</li>
+        <li><strong>Konservativ</strong> (Pause, kleine Volumina) selten erfolgreich <span class="pd-src pd-src-ispd">S. 427</span>. PD-Pause 2–6 Wochen oder HD als erste Maßnahme <span class="pd-src pd-src-rev">Review/Experte · Bohra 2020</span>. Fallberichte: Neustart nach 6 Wochen Pause mit kleinen Volumina <span class="pd-src pd-src-uk">UK 2021 · S. 32</span></li>
+        <li><strong>Thorakoskopische Pleurodese</strong> (Talk oder mechanisch): Erfolg 85–100 %, danach etwa 3 Wochen HD <span class="pd-src pd-src-ispd">S. 427 · ohne Grad</span> <span class="pd-src pd-src-uk">UK 2021 · S. 32</span></li>
+      </ol>
+      <h3>Glukose Pleura und Serum</h3>
+      <div class="pd-seg" style="margin-bottom:8px;">
+        <label><input type="radio" name="pd-ts-einheit" value="mmol">mmol/l</label>
+        <label><input type="radio" name="pd-ts-einheit" value="mgdl">mg/dl</label>
+      </div>
+      <div class="pd-grid2">
+        <div class="pd-f"><label for="pd-ts-pl">Glukose Pleura</label><input autocomplete="off" type="number" id="pd-ts-pl" inputmode="decimal" min="0" step="0.1" placeholder="z. B. 12,5"></div>
+        <div class="pd-f"><label for="pd-ts-se">Glukose Serum</label><input autocomplete="off" type="number" id="pd-ts-se" inputmode="decimal" min="0" step="0.1" placeholder="z. B. 5,1"></div>
+      </div>
+      <div id="pd-ts-pl-out"></div>
+      <div class="pd-conflict"><b>Grenzwerte widersprechen sich:</b> Fallbericht mit Literaturübersicht: Differenz &gt; 50 mg/dl spricht für ein Leck (Spezifität 100 % in einigen Studien, Sensitivität schwankend); Quotient &gt; 1 auch bei kleinerer Differenz als Hinweis <span class="pd-src pd-src-rev">Review/Experte · Bohra 2020</span>. UK 2021: Quotient &gt; 1 <em>oder</em> Differenz &gt; 0,1 mmol/l ist sensitiv; eine niedrige Differenz schließt ein Leck nicht aus <span class="pd-src pd-src-uk">UK 2021 · S. 31 · ohne Grad</span>. Die ISPD-Leitlinie 2019 nennt keine Grenzwerte. Eine Umrechnung zwischen mmol/l und mg/dl nennt keine der Quellen; das Tool rechnet deshalb nicht um.</div>
+    </div>
+
+    <!-- 6 Trübes Dialysat -->
+    <div class="pd-card pd-ts" data-ts="trueb">
+      <h2>Trübes Dialysat</h2>
+      <p><strong>Zuerst Peritonitis ausschließen:</strong> <a href="#peritonitis">Diagnose-Check im Tab Peritonitis</a>. Ein Neutrophilen-Anteil &gt; 50 % ist ein starker Hinweis auf Peritonitis, auch unter 100 Leukozyten/µl <span class="pd-src pd-src-ispd">ISPD 2022 · S. 120</span>.</p>
+      <h3>Ursachen trüben Dialysats <span class="pd-src pd-src-ispd">ISPD 2022 · S. 121, Tab. 4</span></h3>
+      <div class="pd-tw"><table class="pd-t">
+        <tr><th>Befund</th><th>Ursache</th></tr>
+        <tr><td colspan="2"><strong>Zellulär</strong></td></tr>
+        <tr><td>Neutrophile</td><td>Kulturpositive Peritonitis; infektiöse Peritonitis mit steriler Kultur; chemische Peritonitis</td></tr>
+        <tr><td>Eosinophile</td><td>Dialysat-Eosinophilie; chemische Peritonitis</td></tr>
+        <tr><td>Monozyten, Makrophagen</td><td>Probe aus „trockenem“ Bauch nach längerer Pause</td></tr>
+        <tr><td>Erythrozyten</td><td>Hämoperitoneum</td></tr>
+        <tr><td>Maligne Zellen</td><td>Lymphom, Peritonealmetastasen</td></tr>
+        <tr><td colspan="2"><strong>Nicht zellulär</strong></td></tr>
+        <tr><td>Fibrin</td><td></td></tr>
+        <tr><td>Triglyzeride (milchig)</td><td>Calciumantagonisten; Lymphabflussstörung; akute Pankreatitis</td></tr>
+      </table></div>
+      <p class="pd-small" style="margin-top:6px;">Kulturnegative Trübung kann auch nicht infektiös sein (eosinophil, chemisch, z. B. Icodextrin). Hämoperitoneum nicht mit Peritonitis verwechseln <span class="pd-src pd-src-ispd">ISPD 2022 · S. 112</span>.</p>
+    </div>
+
+    <!-- 7 Blutiges Dialysat -->
+    <div class="pd-card pd-ts" data-ts="blutig">
+      <h2>Blutiges Dialysat</h2>
+      <div class="pd-hint"><b>Schwache Datenlage.</b> Keine Leitlinie behandelt das Thema eigens; der ausgewertete Review war nur als Zusammenfassung zugänglich.</div>
+      <ul>
+        <li>Hämoperitoneum (überwiegend Erythrozyten) nicht mit Peritonitis verwechseln <span class="pd-src pd-src-ispd">ISPD 2022 · S. 112</span></li>
+        <li>Ursachen: meist gynäkologisch; außerdem Niere, Leber, Milz, Magen-Darm-Trakt; PD-typisch der Katheter selbst, urämische Blutung, Peritonitis <span class="pd-src pd-src-rev">Review/Experte · Lew 2007</span></li>
+        <li>Blutiger Auslauf nach Katheteranlage: innerhalb von 24 h spülen, wiederholen bis klar; Heparin 1000 IE/l im Spülwasser möglich <span class="pd-src pd-src-ispd">ISPD 2019 · S. 424 · ohne Grad</span></li>
+        <li>Warnzeichen für eine chirurgische Ursache, Vorgehen und Grenzwerte: in den Leitlinien nicht angegeben.</li>
+      </ul>
+    </div>
+
+    <!-- 8 Schmerz -->
+    <div class="pd-card pd-ts" data-ts="schmerz">
+      <h2>Schmerz beim Ein- oder Auslaufen</h2>
+      <h3>Beim Einlaufen</h3>
+      <ul>
+        <li>Biokompatible Lösungen (normaler pH-Wert und/oder wenig Glukoseabbauprodukte) bei Einlaufschmerz <span class="pd-src pd-src-uk">UK 2017 · S. 13 · 2B</span></li>
+        <li>Randomisierte, doppelblinde Crossover-Studie mit 18 Patienten: Bikarbonat- und Bikarbonat/Laktat-Lösung senken den Einlaufschmerz gegenüber reiner Laktatlösung, Bikarbonat/Laktat am stärksten <span class="pd-src pd-src-rev">Review/Experte · Mactier 1998, Studie</span></li>
+      </ul>
+      <h3>Beim Auslaufen</h3>
+      <ul>
+        <li>Ursache kann eine zu tiefe Katheterlage im Becken sein: Auslaufstörung und Schmerz am Ende des Auslaufs, vor allem mit dem Sog der APD <span class="pd-src pd-src-ispd">ISPD 2019 · S. 416–417</span></li>
+        <li>Tidal-APD <span class="pd-src pd-src-uk">UK 2017 · S. 18 · ohne Grad</span></li>
+        <li>Weiter wie bei <button type="button" class="pd-btn" data-ts-go="auslauf">Auslaufstörung</button></li>
+      </ul>
+    </div>
+
+    <!-- 9 Kontamination -->
+    <div class="pd-card pd-ts" data-ts="kontam">
+      <h2>Kontamination, Diskonnektion</h2>
+      <ul>
+        <li>Sofort das PD-Team informieren <span class="pd-src pd-src-ispd">ISPD 2022 · S. 115 · Not Graded</span></li>
+        <li><strong>Nass</strong> (Lösung ist nach der Kontamination eingelaufen oder das Set war länger offen): Antibiotikaprophylaxe <span class="pd-src pd-src-ispd">S. 115 · 2D</span>. <strong>Trocken</strong> (hinter geschlossener Klemme): keine Prophylaxe <span class="pd-src pd-src-ispd">S. 115</span></li>
+        <li>Äußerer Katheterschaden mit Leck gilt als Kontamination: Peritonitisdiagnostik und Antibiotikaprophylaxe. Äußere Reparatur möglich, wenn mindestens 2 cm Schlauch hinter der Exit-Site liegen <span class="pd-src pd-src-uk">UK 2021 · S. 34</span></li>
+      </ul>
+      <p>Vollständiges Vorgehen: <a href="#peritonitis">Tab Peritonitis, Abschnitt Kontamination</a>.</p>
+    </div>
+
+    <!-- 10 Überwässerung -->
+    <div class="pd-card pd-ts" data-ts="wasser">
+      <h2>Überwässerung</h2>
+      <ol class="pd-steps">
+        <li><strong>Volumenstatus</strong> bei jeder Visite klinisch beurteilen <span class="pd-src pd-src-ispd">ISPD 2015 · S. 382 · 1D</span></li>
+        <li><strong>Salz</strong> unter 2 g Natrium bzw. 5 g Kochsalz pro Tag, außer bei Volumenmangel oder niedrigem Blutdruck <span class="pd-src pd-src-ispd">S. 381 · 1C</span>. Schulung zu Salz- und Trinkmenge <span class="pd-src pd-src-uk">UK 2017 · S. 23 · Begründungstext</span></li>
+        <li><strong>UF messen</strong>, mindestens alle 6 Monate <span class="pd-src pd-src-ispd">S. 382 · 1C</span>. Bei wenig UF: <button type="button" class="pd-btn" data-ts-go="uf">Zu wenig UF</button></li>
+        <li><strong>Restfunktion erhalten:</strong> ACE-Hemmer (Angiotensin-Converting-Enzym-Hemmer), Angiotensin-Rezeptorblocker, Diuretika; Austrocknung vermeiden <span class="pd-src pd-src-uk">UK 2017 · S. 23 · 1B</span>. Als Beispiel nennt der Begründungstext Furosemid 250 mg/Tag <span class="pd-src pd-src-uk">S. 23 · ohne Grad</span>; eine Höchstdosis ist in der Leitlinie nicht angegeben.</li>
+        <li><strong>Lösungen:</strong> routinemäßige Wechsel mit 3,86 % Glukose möglichst vermeiden, stattdessen Icodextrin oder Diuretika <span class="pd-src pd-src-uk">UK 2017 · S. 23 · 1B</span>. Icodextrin statt hypertoner Glukose für die lange Verweilzeit bei unzureichender UF, Transport berücksichtigen <span class="pd-src pd-src-ispd">ISPD 2015 · S. 382 · 1B</span></li>
+        <li><strong>Bluthochdruck:</strong> erst das Volumen optimieren, dann blutdrucksenkende Medikamente <span class="pd-src pd-src-ispd">S. 384 · 1C</span></li>
+        <li><strong>Anurisch, überwässert, Tages-UF &lt; 750 ml:</strong> eng überwachen, Verordnung ändern oder Verfahren wechseln <span class="pd-src pd-src-uk">UK 2017 · S. 24 · 1B</span>. Regime: <a href="#regime">Tab Regime und Dosis</a></li>
+      </ol>
+    </div>
+
+    <!-- 11 EPS -->
+    <div class="pd-card pd-ts" data-ts="eps">
+      <h2>Verdacht auf EPS (enkapsulierende peritoneale Sklerose)</h2>
+      <p class="pd-small">Quelle ist ein Positionspapier ohne Evidenzgrade <span class="pd-src pd-src-ispd">ISPD 2017</span>.</p>
+      <p><strong>Verdacht:</strong> Zeichen eines Darmverschlusses (Ileus) zusammen mit Zeichen der Verkapselung. Appetitlosigkeit, Übelkeit, Erbrechen, Gewichtsverlust; früh auch blutiger Aszites, Durchfall, Bauchschmerz; eventuell Entzündung mit Fieber, CRP-Anstieg (C-reaktives Protein), Anämie, niedrigem Albumin <span class="pd-src pd-src-ispd">S. 366</span>. Tritt bei PD über 5 Jahre auf <span class="pd-src pd-src-ispd">S. 370</span>.</p>
+      <ol class="pd-steps">
+        <li><strong>CT als erste Untersuchung.</strong> Verlässliche Zeichen: Verkalkung des Peritoneums, verdickte Darmwand, fixierte Darmschlingen („Tethering“), erweiterter Darm. Ein CT-Befund ohne Beschwerden reicht für die Diagnose nicht <span class="pd-src pd-src-ispd">S. 366</span></li>
+        <li><strong>Keine Biopsie</strong> bei einem Gelegenheitseingriff zur Diagnose <span class="pd-src pd-src-ispd">S. 366</span></li>
+        <li><strong>Therapie:</strong> meist PD beenden und zur HD wechseln, Katheter meist entfernen. Ernährung, oft parenteral, ist entscheidend <span class="pd-src pd-src-ispd">S. 367</span></li>
+        <li><strong>Medikamente</strong> (Steroide, Tamoxifen, Immunsuppression): keine sichere Aussage möglich <span class="pd-src pd-src-ispd">S. 367</span></li>
+        <li><strong>Chirurgie</strong> nur in spezialisierten Zentren; Sterblichkeit dort 32–35 % <span class="pd-src pd-src-ispd">S. 367</span></li>
+      </ol>
+      <ul>
+        <li>Sterblichkeit insgesamt etwa 50 %, meist innerhalb von 12 Monaten <span class="pd-src pd-src-ispd">S. 362</span></li>
+        <li>Kein verlässliches Screening: EPS auch weniger als 1 Jahr nach normalem CT <span class="pd-src pd-src-ispd">S. 367</span>; das CT sagt eine EPS nicht vorher <span class="pd-src pd-src-ispd">S. 370</span></li>
+        <li>Mit dem Patienten etwa nach 3–4 Jahren PD über EPS sprechen <span class="pd-src pd-src-ispd">S. 370</span></li>
+        <li>Keine feste Obergrenze der PD-Dauer; PD nicht aus Sorge vor EPS vorenthalten <span class="pd-src pd-src-ispd">S. 371</span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ===================== QUELLEN ===================== -->
@@ -1054,7 +1249,20 @@
         <li><span class="pd-src pd-src-rev">Review/Experte</span> Teitelbaum I. (siehe oben).</li>
         <li><span class="pd-src pd-src-rev">Review</span> Htay H, Johnson DW, Wiggins KJ, et al. Biocompatible dialysis fluids for peritoneal dialysis. Cochrane Database Syst Rev 2018;10:CD007554. Keine Leitlinie; Vertrauenswürdigkeit der Evidenz nach GRADE.</li>
       </ul>
-      <p class="pd-small">ISPD 2020 und 2021 führen Empfehlungen mit niedriger Evidenz (2C, 2D) als Practice Point. ISPD 2026 nennt 2C und 2D als Grad; Practice Points sind dort Expertenkonsens. Der Tab Troubleshooting folgt mit seinen Quellen.</p>
+      <p class="pd-small">ISPD 2020 und 2021 führen Empfehlungen mit niedriger Evidenz (2C, 2D) als Practice Point. ISPD 2026 nennt 2C und 2D als Grad; Practice Points sind dort Expertenkonsens.</p>
+      <h3>Tab Troubleshooting</h3>
+      <ul>
+        <li><span class="pd-src pd-src-ispd">ISPD 2019</span> Crabtree JH, et al. (siehe oben).</li>
+        <li><span class="pd-src pd-src-uk">UK 2021</span> Sood BR, Kessaris N, et al. (siehe oben).</li>
+        <li><span class="pd-src pd-src-ispd">ISPD 2021</span> Morelle J, et al. (siehe oben).</li>
+        <li><span class="pd-src pd-src-ispd">ISPD 2022</span> Li PKT, et al. (siehe oben).</li>
+        <li><span class="pd-src pd-src-uk">UK 2017</span> Woodrow G, et al. (siehe oben).</li>
+        <li><span class="pd-src pd-src-ispd">ISPD 2015</span> Wang AYM, Brimble KS, Brunier G, et al. ISPD cardiovascular and metabolic guidelines in adult peritoneal dialysis patients. Part I – Assessment and management of various cardiovascular risk factors. Perit Dial Int 2015;35(4):379–387. Seitenangaben = Journalseiten.</li>
+        <li><span class="pd-src pd-src-ispd">ISPD 2017</span> Brown EA, Bargman J, van Biesen W, et al. Length of time on peritoneal dialysis and encapsulating peritoneal sclerosis – position paper for ISPD: 2017 update. Perit Dial Int 2017;37(4):362–374. Positionspapier ohne Evidenzgrade; Seitenangaben = Journalseiten.</li>
+        <li><span class="pd-src pd-src-rev">Review/Experte</span> Bohra N, Sullivan A, Chaudhary H, et al. The use of pleural fluid to serum glucose ratio in establishing the diagnosis of a not so sweet PD-related hydrothorax: case report and literature review. Case Rep Nephrol 2020;2020:8811288. Fallbericht mit Literaturübersicht.</li>
+        <li><span class="pd-src pd-src-rev">Review/Experte</span> Lew SQ. Hemoperitoneum: bloody peritoneal dialysate in ESRD patients receiving peritoneal dialysis. Perit Dial Int 2007;27(3):226–233. Nur die Zusammenfassung ausgewertet.</li>
+        <li><span class="pd-src pd-src-rev">Review/Experte</span> Mactier RA, Sprosen TS, Gokal R, et al. Bicarbonate and bicarbonate/lactate peritoneal dialysis solutions for the treatment of infusion pain. Kidney Int 1998;53(4):1061–1067. Randomisierte Studie; nur die Zusammenfassung ausgewertet.</li>
+      </ul>
     </div>
   </section>
 
@@ -1935,7 +2143,49 @@
     out.innerHTML = box('info', h) + warn;
   }
 
-  function updateAll(){ patWarn(); diagnose(); dose(); tag5(); erreger(); rueckfall(); technik(); andialyse(); aki(); pet(); vOut(); startCalc(); ktv(); ern(); regime(); }
+  /* ---------- Etappe 5: Troubleshooting ---------- */
+  function tsShow(){
+    var v = radio('pd-ts-sym');
+    document.querySelectorAll('.pd-ts').forEach(function(c){
+      c.classList.toggle('show', v === 'alle' || v === c.getAttribute('data-ts'));
+    });
+  }
+  function tsGo(name){
+    var r = document.querySelector('input[name="pd-ts-sym"][value="' + name + '"]');
+    if (!r) return;
+    r.checked = true; tsShow();
+    var c = document.querySelector('.pd-ts[data-ts="' + name + '"]');
+    if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function pleura(){
+    var out = $('pd-ts-pl-out'); if (!out) return;
+    var u = radio('pd-ts-einheit'), pl = num('pd-ts-pl'), se = num('pd-ts-se');
+    var miss = [];
+    if (!u) miss.push('Einheit');
+    if (pl === null) miss.push('Glukose Pleura');
+    if (se === null) miss.push('Glukose Serum');
+    if (pl === null && se === null && !u) { out.innerHTML = ''; return; }
+    if (miss.length) { out.innerHTML = box('miss', 'Es fehlt: ' + miss.join(', ') + '.'); return; }
+    if (pl < 0 || se <= 0) { out.innerHTML = box('miss', 'Serumwert muss größer als 0 sein, Pleurawert darf nicht negativ sein.'); return; }
+    var q = pl / se, d = pl - se, eh = (u === 'mmol') ? 'mmol/l' : 'mg/dl';
+    var dTxt = fd(d, u === 'mmol' ? 1 : 0) + ' ' + eh;
+    function k(ok, text, src){ return '<li>' + (ok === null ? 'nicht geprüft' : (ok ? '<strong>erfüllt</strong>' : 'nicht erfüllt')) + ': ' + text + src + '</li>'; }
+    var h = '<div class="pd-res info" id="pd-ts-pl-res">' +
+      '<div>Quotient Pleura/Serum: <span class="pd-dose">' + fd(q, 2) + '</span></div>' +
+      '<div>Differenz Pleura − Serum: <span class="pd-dose">' + dTxt + '</span></div>' +
+      '<div class="pd-calc">' + fmt(pl) + ' / ' + fmt(se) + ' = ' + fd(q, 2) + '\n' + fmt(pl) + ' − ' + fmt(se) + ' = ' + dTxt + '</div>' +
+      '<ul style="margin-top:6px;">' +
+      k(q > 1, 'Quotient &gt; 1', S('uk', 'UK 2021 · S. 31') + S('rev', 'Review/Experte · Bohra 2020')) +
+      k(u === 'mmol' ? d > 0.1 : null, 'Differenz &gt; 0,1 mmol/l' + (u === 'mmol' ? '' : ' (Grenzwert in mmol/l, Eingabe in mg/dl)'), S('uk', 'UK 2021 · S. 31')) +
+      k(u === 'mgdl' ? d > 50 : null, 'Differenz &gt; 50 mg/dl' + (u === 'mgdl' ? '' : ' (Grenzwert in mg/dl, Eingabe in mmol/l)'), S('rev', 'Review/Experte · Bohra 2020')) +
+      '</ul>' +
+      '<div class="pd-small">Ein erfülltes Kriterium spricht nach der jeweiligen Quelle für ein Leck; eine niedrige Differenz schließt es nicht aus' + S('uk', 'UK 2021 · S. 31') + '. Alternative Diagnostik: CT-Peritoneographie oder Szintigraphie' + S('ispd', 'ISPD 2019 · S. 427') + '.</div>' +
+      '</div>' +
+      '<div style="margin-top:6px;"><button type="button" class="pd-btn" onclick="pdCopy(\'pd-ts-pl-res\', this)">Ergebnis kopieren</button></div>';
+    out.innerHTML = h;
+  }
+
+  function updateAll(){ patWarn(); diagnose(); dose(); tag5(); erreger(); rueckfall(); technik(); andialyse(); aki(); pet(); vOut(); startCalc(); ktv(); ern(); regime(); tsShow(); pleura(); }
 
   document.addEventListener('DOMContentLoaded', function(){
     fillAbSelect(); fillErr(); buildTab5();
@@ -1944,11 +2194,12 @@
                'pd-dx-leuko','pd-dx-einheit','pd-dx-pmn','pd-dx-dwell','pd-dx-kultur','pd-dx-apdkurz',
                'pd-ab','pd-err','pd-rf-abstand','pd-rf-einheit','pd-rf-erreger','pd-ad-tage','pd-ad-kof',
                'pd-pet-dkrea','pd-pet-pkrea','pd-pet-ein','pd-pet-aus','pd-pet-na0','pd-pet-na60',
-               'pd-rg-veigen','pd-rg-ph','pd-rg-uh','pd-rg-uf','pd-rg-kof','pd-rg-dh','pd-rg-dv'];
+               'pd-rg-veigen','pd-rg-ph','pd-rg-uh','pd-rg-uf','pd-rg-kof','pd-rg-dh','pd-rg-dv','pd-ts-pl','pd-ts-se'];
     ids.forEach(function(id){ var el = $(id); if (!el) return; el.addEventListener('input', updateAll); el.addEventListener('change', updateAll); });
-    ['pd-dx-schmerz','pd-dx-trueb','pd-modus','pd-dwell','pd-t5','pd-kt-narkose','pd-kt-voroper','pd-ad-dring','pd-pet-lsg','pd-rg-rkf','pd-rg-trans','pd-rg-vol','pd-rg-alltag','pd-rg-v'].forEach(function(n){
+    ['pd-dx-schmerz','pd-dx-trueb','pd-modus','pd-dwell','pd-t5','pd-kt-narkose','pd-kt-voroper','pd-ad-dring','pd-pet-lsg','pd-rg-rkf','pd-rg-trans','pd-rg-vol','pd-rg-alltag','pd-rg-v','pd-ts-sym','pd-ts-einheit'].forEach(function(n){
       document.querySelectorAll('input[name="' + n + '"]').forEach(function(r){ r.addEventListener('change', updateAll); });
     });
+    document.querySelectorAll('[data-ts-go]').forEach(function(b){ b.addEventListener('click', function(){ tsGo(b.getAttribute('data-ts-go')); }); });
     fromHash();
     updateAll();
   });
