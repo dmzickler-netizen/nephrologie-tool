@@ -48,6 +48,7 @@ Alle Berechnungen laufen clientseitig — kein Backend, kein Build-Schritt, kein
 ├── Lipide/                 ← Referenz-PDFs: Lipidtherapie
 ├── LuAE/                   ← Referenz-PDFs: Lungenarterienembolie
 ├── Thromboagg und AK/      ← Referenz-PDFs: Antiaggregation & Antikoagulation
+├── GI-Eisen-Pleura/        ← Quellen GI-Blutung, iFOBT, Eisen, Pleura + Werte.md (in .gitignore, nie hochladen)
 ├── PD/                     ← Referenz-PDFs Peritonealdialyse + Werte.md (in .gitignore, nie hochladen)
 │
 └── KDIGO-*.pdf, Plan 2-*.pdf, *.pdf   ← Leitlinien direkt im Root
@@ -75,9 +76,11 @@ Alle Berechnungen laufen clientseitig — kein Backend, kein Build-Schritt, kein
 | `antikoag` | `tab-antikoag` | 💉 | NMH/UFH Antikoagulation: Prophylaxe, Therapie, UFH-Perfusor, HIT II |
 | `aki` | `tab-aki` | 🚨 | AKI-Staging, Ätiologie, Management |
 | `ckm` | `tab-ckm` | 🫀 | CKM-Syndrom: Stadien 0–4, PREVENT-Rechner, nierenprotektive Therapiekaskade, Screening-Intervalle |
+| `gib` | `tab-gib` | 🩸 | GI-Blutung (akut, Oakland-Score, Blutverdünner), iFOBT und Eisenmangel |
+| `pleura` | `tab-pleura` | 🫁 | Pleurapunktion: Empyem/Infektion, Light-Kriterien, Chylothorax, Vorbereitung, Ursachen |
 | `cvrisk` | `tab-cvrisk` | 📈 | KV-Risiko bei CKD: KDIGO-/ESC-Kategorien, PREVENT, Score-Vergleich, Biomarker, Bildgebung |
 
-> ⚠️ **Diese Tabelle ist unvollständig.** `index.html` enthält tatsächlich **20 Tabs** (Stand 07/2026).
+> ⚠️ **Diese Tabelle ist unvollständig.** `index.html` enthält tatsächlich **23 Tabs** (Stand 12/2026).
 > Nicht dokumentiert sind u.a.: `sd` (Schilddrüse), `hi` (Herzinsuffizienz), `gicht`, `tma` (TTP/HUS/HELLP),
 > `gn` (Glomerulonephritis), `ns` (Nephrotisches Syndrom), `elektrolyte`, `abx`, `hwi`, `medcheck`.
 
@@ -218,6 +221,19 @@ if (tabName === 'xyz' && window.xyzAutoImport) { window.xyzAutoImport(); }
 - **`abxData` steht zeichengleich in `index.html` und `crit-care.html`.** Änderungen immer in beiden Dateien machen und prüfen, dass die Blöcke identisch bleiben.
 - **PD-Zeilen:** i.p. Dosen bei PD-Peritonitis nach ISPD 2022 (Li PK et al., *Perit Dial Int* 2022;42(2)), Tabelle 5, S. 124. i.p. Dosen werden ab Etappe 2 nur noch in `pd.html` gepflegt (siehe Tool 3).
 - **`abxAutoImport()` (nur `index.html`):** `dialysis_status` hat Vorrang vor der eGFR (`peritoneal` → `PD`, `haemodialysis` → `HD`). Manuelle Auswahl bleibt möglich, bis der Tab neu geöffnet oder der CKD-Tab geändert wird.
+
+### GI-Blutung/iFOBT (`gib`) und Pleurapunktion (`pleura`) — Detail
+
+Nur für Erwachsene. Quellen-PDFs und geprüfte Werte liegen lokal in `GI-Eisen-Pleura/` (`Werte.md`, in `.gitignore`, **nie hochladen**).
+
+- **Gemeinsame Bausteine:** CSS `gp-*` steht im `<style>` von `#tab-gib` und gilt auch für `#tab-pleura`. `window.gpUtil` (Hilfsfunktionen), `window.gpShow(tab, id, btn)` (Unterreiter), `window.gpReset()` (für `clearAllTabs()`) stehen im IIFE von `#tab-gib`; `#tab-pleura` muss danach geladen werden.
+- **Berechnung:** `gibCalc()` und `pleuraCalc()` rechnen alles neu, dazu `gibAutoImport()` und `pleuraAutoImport()` (beide auch in `ckdPushLive`). `gib-age`, `gib-hb`, `gib-fer`, `gib-tsat` hängen in `NUMERIC_GROUPS`, `gib-sex-m/f` in `SEX_GROUPS`. Blutdruck und Puls werden bewusst nicht übernommen (Akutwerte). Ein Dialysestatus im CKD-Tab setzt `pleura-hd` bzw. `pleura-pd`.
+- **Herkunftsmarken:** `<span class="gp-src gp-s-X">`, X = D (DGVS S2k 12/2025), K (S3 KRK 3.2), G (G-BA), O (Onkopedia), N (KDIGO 2026), B (BTS bzw. im GI-Tab BSG), S (Studie). Jeder Wert braucht Jahr, Seite und Grad.
+- **Oakland-Score:** Objekt `OAK` nach Oakland 2020, Tab. 1. Testfälle: 72 J., Mann, Hb 8,2, RR 95, Puls 112, Voraufnahme und Blut rektal ja → 29; 39 J., Frau, Hb 13, RR 130, Puls 69, beides nein → 6.
+- **Bewusst nicht enthalten:** Glasgow-Blatchford-Punktetabelle (steht nur im nicht gelesenen Supplement; nur Kriterien für 0–1 Punkt, S. 24) und Dosen der Gegenmittel (Edoxaban-Angabe in Tab. 7, S. 50 unplausibel). Desmopressin, heparinfreie Dialyse und Transfusionsgrenzen bei Dialyse: „in der Leitlinie nicht angegeben“.
+- **Pleura, Reihenfolge ist Absicht:** eitrig → drainieren; pH ≤ 7,2 → drainieren; > 7,2 bis < 7,4 → LDH (Text > 900, Entscheidungspfad ≥ 900; umgesetzt ab 900 mit Hinweis); ≥ 7,4 → keine sofortige Drainage. Ohne pH ersatzweise Glukose < 3,3 mmol/l, keine stille Umrechnung aus mg/dl. „Transsudat“ nur, wenn alle drei Light-Kriterien geprüft sind.
+- **Abgrenzung:** Leck bei Peritonealdialyse bleibt in `pd.html#troubleshooting` (`pleura()`), hier nur Link. Eisentherapie rechnet weiter der Tab `mbd`.
+- **Widersprüche zwischen Quellen** stehen in lila Kästen (`gp-conf`) und werden nicht gemittelt.
 
 ### Wichtige Element-IDs (für Auto-Import aus CKD-Tab)
 
@@ -397,6 +413,9 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 | ANCA/Vaskulitis | KDIGO 2024 |
 | LAE | ESC 2019 LAE-Leitlinie + aktuelle Reviews |
 | PD-Peritonitis (i.p. Antibiotika) | ISPD 2022 (Li et al.) |
+| GI-Blutung | DGVS S2k V2.0 (12/2025); Oakland 2020 |
+| iFOBT / Eisenmangel | S3 KRK 3.2 (2026), G-BA 2025, Onkopedia 2025, BSG 2025, KDIGO Anämie 2026 |
+| Pleurapunktion | BTS Guideline + Clinical Statement 2023 |
 
 ---
 

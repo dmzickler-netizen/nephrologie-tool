@@ -124,6 +124,8 @@
 #tab-medcheck { display: none; }
 #tab-ckm { display: none; }
 #tab-cvrisk { display: none; }
+#tab-gib { display: none; }
+#tab-pleura { display: none; }
 .gicht-section { padding:10px 12px; border-radius:10px; margin-bottom:0; }
 .gicht-section-title { font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:#455a64; margin-bottom:8px; }
 .gicht-akut { background:#fff3e0; border:1.5px solid #ffb74d; }
@@ -1548,15 +1550,15 @@ window.goHome = function(e){
 
   var NUMERIC_GROUPS = {
     weight:     ['weight','hi-weight','vhf-weight','tah-weight','diab-weight','ak-p-weight','ak-t-weight','ak-u-weight','ak-h-weight','aki-weight','mbd2-weight','hwi-pat-weight','mc-weight'],
-    age:        ['age','vhf-age','tah-age','diab-age','lip-age','htn-age','aki-age','mc-age'],
+    age:        ['age','vhf-age','tah-age','diab-age','lip-age','htn-age','aki-age','mc-age','gib-age'],
     height:     ['height','diab-height'],
     creatinine: ['creatinine','vhf-creat','tah-creat','tma-krea'],
     egfr:       ['htn-egfr','diab-egfr','hi-egfr','gicht-egfr','ak-p-egfr','ak-t-egfr','ak-u-egfr','ak-h-egfr','hwi-pat-egfr','mc-egfr'],
     kalium:     ['kalium','htn-kalium','diab-kalium','hi-kalium'],
     uacr:       ['uacr','htn-uacr','diab-uacr'],
-    hb:         ['mbd2-hb','hi-hb'],
-    ferritin:   ['mbd2-ferritin','hi-fe'],
-    tsat:       ['mbd2-tsat','hi-tsat'],
+    hb:         ['mbd2-hb','hi-hb','gib-hb'],
+    ferritin:   ['mbd2-ferritin','hi-fe','gib-fer'],
+    tsat:       ['mbd2-tsat','hi-tsat','gib-tsat'],
     lvef:       ['hi-lvef','vhf-lvef'],
     bp_sys:     ['htn-sys','diab-bp','hi-sys'],
     bp_dia:     ['htn-dia','diab-bp-dia']
@@ -1570,7 +1572,8 @@ window.goHome = function(e){
     { male:'lip-g-male',    female:'lip-g-female'    },
     { male:'htn-sex-male',  female:'htn-sex-female'  },
     { male:'aki-sex-male',  female:'aki-sex-female'  },
-    { male:'mc-sex-male',   female:'mc-sex-female'   }
+    { male:'mc-sex-male',   female:'mc-sex-female'   },
+    { male:'gib-sex-m',     female:'gib-sex-f'       }
   ];
 
   var syncing = false;
@@ -1652,6 +1655,8 @@ window.goHome = function(e){
   <button class="nav-tab-btn" data-tab="elektrolyte" onclick="switchToolTab('elektrolyte')">⚗️ Elektrolyte &amp; BGA</button>
   <button class="nav-tab-btn" data-tab="abx" onclick="switchToolTab('abx')">🦠 ABx-Dosierung</button>
   <button class="nav-tab-btn" data-tab="hwi" onclick="switchToolTab('hwi')">🔬 HWI</button>
+  <button class="nav-tab-btn" data-tab="gib" onclick="switchToolTab('gib')">🩸 GI-Blutung / iFOBT</button>
+  <button class="nav-tab-btn" data-tab="pleura" onclick="switchToolTab('pleura')">🫁 Pleurapunktion</button>
   <button class="nav-tab-btn" data-tab="medcheck" onclick="switchToolTab('medcheck')">💊 Medikationscheck</button>
 </div>
 
@@ -2191,6 +2196,11 @@ window.goHome = function(e){
         <div class="form-group">
           <a id="ckd-pd-link" href="pd.html#peritonitis" onclick="window.pdHandover&&window.pdHandover()" style="display:none; margin-top:20px; padding:8px 14px; background:#00796b; color:#fff; border-radius:8px; font-size:.86rem; font-weight:700; text-decoration:none;">💧 PD-Tool öffnen (Peritonitis, i.p. Dosen)</a>
         </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px;">
+        <button type="button" onclick="switchToolTab('gib')" style="background:#8d3b12; padding:8px 14px; border:0; border-radius:8px; font-size:.86rem; font-weight:700; color:#fff; cursor:pointer;">🩸 GI-Blutung / iFOBT</button>
+        <button type="button" onclick="switchToolTab('pleura')" style="background:#01579b; padding:8px 14px; border:0; border-radius:8px; font-size:.86rem; font-weight:700; color:#fff; cursor:pointer;">🫁 Pleurapunktion</button>
       </div>
 
       <!-- Hidden fields kept for backward-compat with generateCKDMBDPanel -->
@@ -17891,6 +17901,746 @@ document.querySelectorAll('#tab-medcheck input[type="checkbox"]').forEach(functi
 </script>
 </div><!-- end tab-cvrisk -->
 
+<!-- ══════════════════════════════════════════════════════════
+     GI-BLUTUNG / iFOBT  (Präfix gib-, gemeinsame Bausteine gp-)
+     Werte und Seiten: GI-Eisen-Pleura/Werte.md (lokal, gitignored)
+     ══════════════════════════════════════════════════════════ -->
+<div id="tab-gib">
+<style>
+/* gp- = gemeinsame Bausteine für #tab-gib und #tab-pleura */
+#tab-gib { --gp:#8d3b12; --gp-l:#fbe9e0; }
+#tab-pleura { --gp:#01579b; --gp-l:#e1f0fa; }
+.gp-wrap h2 { color:var(--gp) !important; border-bottom-color:var(--gp-l) !important; }
+.gp-wrap input[type="number"] { width:100%; padding:8px 10px; border:1.5px solid #cfd8dc; border-radius:6px; font-size:1rem; font-family:inherit; background:#fafafa; color:#263238; box-sizing:border-box; }
+.gp-wrap input[type="number"]:focus { outline:none; border-color:var(--gp); background:#fff; }
+.gp-wrap .diab-toggle-group { flex-wrap:wrap; }
+.gp-wrap .diab-toggle-group input[type="radio"] { display:block; position:absolute; opacity:0; width:1px; height:1px; }
+.gp-wrap .diab-toggle-group input[type="radio"]:checked + label { background:var(--gp); border-color:var(--gp); color:#fff; }
+.gp-wrap .diab-toggle-group input[type="radio"]:focus-visible + label { outline:3px solid #90caf9; }
+.gp-wrap .diab-toggle-group label:hover { border-color:var(--gp); }
+.gp-wrap fieldset { border:0; padding:0; margin:0 0 12px; min-width:0; }
+.gp-wrap legend { font-size:.77rem; font-weight:600; color:#37474f; text-transform:uppercase; letter-spacing:.5px; padding:0; }
+.gp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:12px; }
+.gp-subnav { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:16px; border-bottom:2px solid var(--gp-l); }
+.gp-subbtn { padding:9px 12px; border:none; background:none; font-size:.82rem; font-weight:600; color:#607d8b; cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; }
+.gp-subbtn.active { color:var(--gp); border-bottom-color:var(--gp); }
+.gp-sub { display:none; } .gp-sub.active { display:block; }
+.gp-check { display:flex; align-items:flex-start; gap:8px; font-size:.87rem; color:#37474f; padding:5px 0; cursor:pointer; line-height:1.4; }
+.gp-check input { margin-top:3px; accent-color:var(--gp); flex-shrink:0; }
+.gp-box { border-left:4px solid #90a4ae; background:#f5f7f8; padding:10px 14px; margin-bottom:8px; border-radius:0 6px 6px 0; font-size:.87rem; line-height:1.55; color:#37474f; overflow-wrap:anywhere; }
+.gp-box > strong:first-child { display:block; margin-bottom:2px; }
+.gp-stop { border-left-color:#c62828; background:#ffebee; } .gp-warn { border-left-color:#ef6c00; background:#fff3e0; }
+.gp-ok { border-left-color:#2e7d32; background:#e8f5e9; } .gp-conf { border-left-color:#6a1b9a; background:#f3e5f5; }
+.gp-miss { border-left-color:#607d8b; background:#eceff1; }
+.gp-box ul { margin:4px 0 0 18px; padding:0; } .gp-box li { margin-bottom:4px; }
+.gp-src { display:inline; font-size:.7rem; font-weight:600; border-radius:5px; padding:1px 6px; line-height:1.7; border:1px solid; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.gp-s-D { background:#fbe9e0; color:#7a3210; border-color:#e0b39c; } .gp-s-K { background:#fff3e0; color:#8a4b00; border-color:#ffcc80; }
+.gp-s-G { background:#e8eaf6; color:#283593; border-color:#9fa8da; } .gp-s-O { background:#fce4ec; color:#880e4f; border-color:#f48fb1; }
+.gp-s-B { background:#e1f0fa; color:#01579b; border-color:#90caf9; } .gp-s-N { background:#e0f2f1; color:#00594d; border-color:#80cbc4; }
+.gp-s-S { background:#f3e5f5; color:#6a1b9a; border-color:#ce93d8; }
+.gp-big { font-size:1.35rem; font-weight:800; line-height:1.25; }
+.gp-tw { overflow-x:auto; } .gp-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+.gp-table th { background:var(--gp-l); color:var(--gp); text-align:left; padding:7px 9px; }
+.gp-table td { padding:7px 9px; border-bottom:1px solid #eceff1; vertical-align:top; line-height:1.45; }
+.gp-hint { font-size:.8rem; color:#546e7a; line-height:1.5; margin:0 0 12px; }
+.gp-link { color:var(--gp); font-weight:700; text-decoration:underline; cursor:pointer; background:none; border:0; padding:0; font:inherit; font-weight:700; }
+@media(max-width:600px){ .gp-wrap.diab-container { padding:0 .7rem 2rem; margin-top:1rem; } .gp-wrap .diab-card { padding:16px 14px; } }
+</style>
+<div class="diab-container gp-wrap">
+
+  <div class="diab-card">
+    <h2>🩸 GI-Blutung und iFOBT</h2>
+    <p class="gp-hint">Gastrointestinale Blutung (GI-Blutung) und immunologischer Stuhltest auf Blut (iFOBT). Nur für Erwachsene. Unterstützt die ärztliche Entscheidung, ersetzt sie nicht. Es wird nichts gespeichert.</p>
+    <div class="gp-grid">
+      <div class="diab-field"><label for="gib-age">Alter</label><input type="number" id="gib-age" min="18" max="120" autocomplete="off" oninput="gibCalc()"><span class="diab-unit">Jahre</span></div>
+      <div class="diab-field"><label for="gib-hb">Hämoglobin (Hb)</label><input type="number" id="gib-hb" step="0.1" min="2" max="25" autocomplete="off" oninput="gibCalc()"><span class="diab-unit">g/dl</span></div>
+      <div class="diab-field"><label for="gib-sys">RR systolisch</label><input type="number" id="gib-sys" min="30" max="260" autocomplete="off" oninput="gibCalc()"><span class="diab-unit">mmHg</span></div>
+      <div class="diab-field"><label for="gib-puls">Puls</label><input type="number" id="gib-puls" min="20" max="250" autocomplete="off" oninput="gibCalc()"><span class="diab-unit">/min</span></div>
+    </div>
+    <fieldset><legend>Geschlecht</legend><div class="diab-toggle-group">
+      <input type="radio" name="gib-sex" id="gib-sex-m" value="m" onchange="gibCalc()"><label for="gib-sex-m">Mann</label>
+      <input type="radio" name="gib-sex" id="gib-sex-f" value="f" onchange="gibCalc()"><label for="gib-sex-f">Frau</label>
+    </div></fieldset>
+    <div id="gib-si"></div>
+  </div>
+
+  <div class="gp-subnav">
+    <button type="button" class="gp-subbtn active" onclick="gpShow('gib','akut',this)">🚨 Akute Blutung</button>
+    <button type="button" class="gp-subbtn" onclick="gpShow('gib','score',this)">🧮 Risiko-Scores</button>
+    <button type="button" class="gp-subbtn" onclick="gpShow('gib','ak',this)">💊 Blutverdünner</button>
+    <button type="button" class="gp-subbtn" onclick="gpShow('gib','fobt',this)">🧫 iFOBT und Eisen</button>
+    <button type="button" class="gp-subbtn" onclick="gpShow('gib','info',this)">ℹ️ Quellen</button>
+  </div>
+
+  <!-- AKUT -->
+  <div id="gib-sub-akut" class="gp-sub active">
+    <div class="diab-card">
+      <h2>Vorgehen bis zur Endoskopie</h2>
+      <fieldset><legend>Vermutete Quelle</legend><div class="diab-toggle-group">
+        <input type="radio" name="gib-q" id="gib-q-o" value="o" onchange="gibCalc()"><label for="gib-q-o">Obere, nicht varikös</label>
+        <input type="radio" name="gib-q" id="gib-q-v" value="v" onchange="gibCalc()"><label for="gib-q-v">Varizen vermutet</label>
+        <input type="radio" name="gib-q" id="gib-q-u" value="u" onchange="gibCalc()"><label for="gib-q-u">Untere</label>
+      </div></fieldset>
+      <fieldset><legend>Kreislauf</legend><div class="diab-toggle-group">
+        <input type="radio" name="gib-k" id="gib-k-s" value="s" onchange="gibCalc()"><label for="gib-k-s">Stabil</label>
+        <input type="radio" name="gib-k" id="gib-k-t" value="t" onchange="gibCalc()"><label for="gib-k-t">Nach Volumen stabilisiert</label>
+        <input type="radio" name="gib-k" id="gib-k-i" value="i" onchange="gibCalc()"><label for="gib-k-i">Anhaltend instabil / Schock</label>
+      </div></fieldset>
+      <div id="gib-risk-row" style="display:none;"><fieldset><legend>Risiko (obere Blutung)</legend><div class="diab-toggle-group">
+        <input type="radio" name="gib-r" id="gib-r-0" value="0" onchange="gibCalc()"><label for="gib-r-0">GBS 0–1</label>
+        <input type="radio" name="gib-r" id="gib-r-1" value="1" onchange="gibCalc()"><label for="gib-r-1">Keine Risikofaktoren</label>
+        <input type="radio" name="gib-r" id="gib-r-2" value="2" onchange="gibCalc()"><label for="gib-r-2">Risikofaktoren, z. B. GBS ≥ 12</label>
+      </div><span class="diab-unit">GBS = Glasgow-Blatchford-Score</span></fieldset></div>
+      <label class="gp-check"><input type="checkbox" id="gib-hyp" onchange="gibCalc()"><span>Zeichen der anämischen Hypoxie, z. B. Tachykardie, Hypotension, Ischämie im EKG, Laktatazidose <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 32</span></span></label>
+      <label class="gp-check" id="gib-pp-row" style="display:none;"><input type="checkbox" id="gib-pp" onchange="gibCalc()"><span>Verdacht auf Blutung nach Polypektomie</span></label>
+      <div id="gib-akut-out" aria-live="polite" style="margin-top:12px;"></div>
+    </div>
+    <div class="diab-card">
+      <h2>Keine Blutungsquelle gefunden</h2>
+      <div class="gp-box"><strong>Weiter aktive Blutung</strong><ul>
+        <li>Kontrastverstärkte CT-Angiografie. <span class="gp-src gp-s-D">DGVS 2025, 3.3, S. 59, Empfehlung, starker Konsens</span> So früh wie möglich, bei Bedarf wiederholen. <span class="gp-src gp-s-D">DGVS 2025, 3.4, S. 60, Empfehlung/offen, starker Konsens</span></li>
+        <li>CT-Angiografie ohne Quelle: keine selektive Angiografie. <span class="gp-src gp-s-D">DGVS 2025, S. 61, starke Empfehlung, Konsens</span></li>
+        <li>ÖGD oder Koloskopie kann wiederholt werden. <span class="gp-src gp-s-D">DGVS 2025, 3.7, S. 62, offene Empfehlung, starker Konsens</span></li></ul></div>
+      <div class="gp-box"><strong>Ösophagogastroduodenoskopie (ÖGD) und Ileokoloskopie unauffällig</strong><ul>
+        <li>Kapselendoskopie des Dünndarms binnen 48 Stunden. <span class="gp-src gp-s-D">DGVS 2025, 3.8, S. 62, Empfehlung, Konsens</span> Nicht bei bekannter hochgradiger Stenose. <span class="gp-src gp-s-D">DGVS 2025, 3.9, S. 63, starke Empfehlung, starker Konsens</span></li>
+        <li>Anämie bleibt unter Antikoagulation bestehen: endoskopische Dünndarmdiagnostik wiederholen. <span class="gp-src gp-s-D">DGVS 2025, 3.10, S. 64, Empfehlung, starker Konsens</span></li></ul></div>
+    </div>
+    <div class="diab-card">
+      <h2>🫘 Bei Nierenkranken</h2>
+      <div class="gp-box gp-warn"><strong>Was die Leitlinie sagt</strong>Eingeschränkte Nierenfunktion gezielt erfragen: direkte orale Antikoagulanzien (DOAK) können sich anreichern, eine urämische Blutungsneigung ist möglich. <span class="gp-src gp-s-D">DGVS 2025, Tab. 5, S. 21</span></div>
+      <div class="gp-box gp-miss"><strong>In der Leitlinie nicht angegeben</strong>Desmopressin bei urämischer Blutung, heparinfreie Dialyse, Dosisanpassung der vasoaktiven Mittel an die Nierenfunktion, eigene Transfusionsgrenzen bei Dialyse oder vor Transplantation.</div>
+    </div>
+  </div>
+
+  <!-- SCORES -->
+  <div id="gib-sub-score" class="gp-sub">
+    <div class="diab-card">
+      <h2>Oakland-Score (untere Blutung)</h2>
+      <p class="gp-hint">Alter, Geschlecht, Hb, Blutdruck und Puls kommen aus den Feldern oben.</p>
+      <fieldset><legend>Früher stationär wegen unterer GI-Blutung</legend><div class="diab-toggle-group">
+        <input type="radio" name="gib-prev" id="gib-prev-n" value="0" onchange="gibCalc()"><label for="gib-prev-n">Nein</label>
+        <input type="radio" name="gib-prev" id="gib-prev-j" value="1" onchange="gibCalc()"><label for="gib-prev-j">Ja</label>
+      </div></fieldset>
+      <fieldset><legend>Blut bei der rektalen Untersuchung</legend><div class="diab-toggle-group">
+        <input type="radio" name="gib-dre" id="gib-dre-n" value="0" onchange="gibCalc()"><label for="gib-dre-n">Nein</label>
+        <input type="radio" name="gib-dre" id="gib-dre-j" value="1" onchange="gibCalc()"><label for="gib-dre-j">Ja</label>
+      </div></fieldset>
+      <div id="gib-oak-out" aria-live="polite"></div>
+    </div>
+    <div class="diab-card">
+      <h2>Niedriges Risiko bei oberer Blutung</h2>
+      <p class="gp-hint">Die Punktetabelle des Glasgow-Blatchford-Scores steht nur im Supplement der Leitlinie und wurde nicht eingesehen. Geprüft werden deshalb die im Text genannten Kriterien für 0–1 Punkt. <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 24</span></p>
+      <fieldset><legend>Meläna, Synkope, Herz- oder Lebererkrankung</legend><div class="diab-toggle-group">
+        <input type="radio" name="gib-gbs" id="gib-gbs-n" value="0" onchange="gibCalc()"><label for="gib-gbs-n">Nichts davon</label>
+        <input type="radio" name="gib-gbs" id="gib-gbs-j" value="1" onchange="gibCalc()"><label for="gib-gbs-j">Mindestens eines</label>
+      </div></fieldset>
+      <div id="gib-gbs-out" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- BLUTVERDÜNNER -->
+  <div id="gib-sub-ak" class="gp-sub">
+    <div class="diab-card">
+      <h2>Blutverdünner bei GI-Blutung</h2>
+      <fieldset><legend>Situation</legend><div class="diab-toggle-group">
+        <input type="radio" name="gib-s" id="gib-s-c" value="c" onchange="gibCalc()"><label for="gib-s-c">Chronisch, stabil</label>
+        <input type="radio" name="gib-s" id="gib-s-a" value="a" onchange="gibCalc()"><label for="gib-s-a">Akut oder instabil</label>
+        <input type="radio" name="gib-s" id="gib-s-v" value="v" onchange="gibCalc()"><label for="gib-s-v">Vital bedrohlich</label>
+      </div></fieldset>
+      <fieldset><legend>Medikamente</legend>
+        <label class="gp-check"><input type="checkbox" class="gib-med" id="gib-m-assp" onchange="gibCalc()"><span>Acetylsalicylsäure (ASS), nur Primärprophylaxe</span></label>
+        <label class="gp-check"><input type="checkbox" class="gib-med" id="gib-m-asss" onchange="gibCalc()"><span>ASS mit kardiovaskulärer Indikation</span></label>
+        <label class="gp-check"><input type="checkbox" class="gib-med" id="gib-m-dapt" onchange="gibCalc()"><span>ASS plus P2Y12-Hemmer (doppelte Plättchenhemmung)</span></label>
+        <label class="gp-check"><input type="checkbox" class="gib-med" id="gib-m-vka" onchange="gibCalc()"><span>Vitamin-K-Antagonist</span></label>
+        <label class="gp-check"><input type="checkbox" class="gib-med" id="gib-m-xa" onchange="gibCalc()"><span>Apixaban, Rivaroxaban, Edoxaban</span></label>
+        <label class="gp-check"><input type="checkbox" class="gib-med" id="gib-m-dabi" onchange="gibCalc()"><span>Dabigatran</span></label>
+        <label class="gp-check"><input type="checkbox" class="gib-med" id="gib-m-ufh" onchange="gibCalc()"><span>Unfraktioniertes Heparin (UFH)</span></label>
+        <label class="gp-check"><input type="checkbox" class="gib-med" id="gib-m-nmh" onchange="gibCalc()"><span>Niedermolekulares Heparin (NMH)</span></label>
+        <label class="gp-check"><input type="checkbox" class="gib-med" id="gib-m-fonda" onchange="gibCalc()"><span>Fondaparinux</span></label>
+      </fieldset>
+      <div id="gib-ak-out" aria-live="polite"></div>
+    </div>
+    <div class="diab-card">
+      <h2>Früher oder später wieder beginnen</h2>
+      <div class="gp-tw"><table class="gp-table"><thead><tr><th>Eher früh</th><th>Eher später</th></tr></thead><tbody>
+        <tr><td>Mechanischer Herzklappenersatz, besonders Mitralposition</td><td>Tiefe Beinvenenthrombose oder Lungenembolie (Schweregrad I–II), mindestens 6 Wochen alt</td></tr>
+        <tr><td>Perkutane Koronarintervention (PCI) vor ≤ 4 Wochen, komplexe PCI, PCI bei akutem Koronarsyndrom</td><td>PCI vor &gt; 4 Wochen, elektive PCI bei stabiler Angina pectoris</td></tr>
+        <tr><td>CHA₂DS₂-VASc &gt; 2 oder CHA₂DS₂-VA &gt; 1</td><td>CHA₂DS₂-VASc ≤ 2 oder CHA₂DS₂-VA ≤ 1</td></tr>
+        <tr><td>Bioresorbierbarer Stent, Stentthrombose in der Vorgeschichte</td><td>–</td></tr>
+        <tr><td>Blutung ausreichend versorgt, Forrest IIc oder III</td><td>Ösophagusvarizenblutung, Forrest Ia, Ib, IIa, IIb</td></tr>
+        <tr><td>Junges Alter, männlich, hoher BMI</td><td>Hohes Alter, weiblich, niedriger BMI</td></tr>
+      </tbody></table></div>
+      <p style="margin:8px 0 0;"><span class="gp-src gp-s-D">DGVS 2025, Tab. 10, S. 113</span></p>
+    </div>
+  </div>
+
+  <!-- iFOBT -->
+  <div id="gib-sub-fobt" class="gp-sub">
+    <div class="diab-card">
+      <h2>Stuhltest auf Blut: was folgt daraus?</h2>
+      <fieldset><legend>Anlass</legend><div class="diab-toggle-group">
+        <input type="radio" name="gib-f" id="gib-f-v" value="v" onchange="gibCalc()"><label for="gib-f-v">Vorsorge, keine Beschwerden</label>
+        <input type="radio" name="gib-f" id="gib-f-e" value="e" onchange="gibCalc()"><label for="gib-f-e">Eisenmangel oder unklare Anämie</label>
+      </div></fieldset>
+      <fieldset><legend>iFOBT</legend><div class="diab-toggle-group">
+        <input type="radio" name="gib-t" id="gib-t-0" value="0" onchange="gibCalc()"><label for="gib-t-0">Nicht gemacht</label>
+        <input type="radio" name="gib-t" id="gib-t-n" value="n" onchange="gibCalc()"><label for="gib-t-n">Negativ</label>
+        <input type="radio" name="gib-t" id="gib-t-p" value="p" onchange="gibCalc()"><label for="gib-t-p">Positiv</label>
+      </div></fieldset>
+      <label class="gp-check" id="gib-kolo-row" style="display:none;"><input type="checkbox" id="gib-kolo" onchange="gibCalc()"><span>Unauffällige Vorsorge-Koloskopie in den letzten 10 Jahren, durchschnittliches Risiko</span></label>
+      <div class="gp-grid" id="gib-fe-row" style="display:none;">
+        <div class="diab-field"><label for="gib-fer">Ferritin</label><input type="number" id="gib-fer" min="0" max="10000" autocomplete="off" oninput="gibCalc()"><span class="diab-unit">µg/l (= ng/ml)</span></div>
+        <div class="diab-field"><label for="gib-tsat">Transferrinsättigung (TSAT)</label><input type="number" id="gib-tsat" step="0.1" min="0" max="100" autocomplete="off" oninput="gibCalc()"><span class="diab-unit">%</span></div>
+        <div class="diab-field"><label for="gib-mcv">MCV</label><input type="number" id="gib-mcv" min="40" max="150" autocomplete="off" oninput="gibCalc()"><span class="diab-unit">fl (mittleres Erythrozytenvolumen)</span></div>
+      </div>
+      <div id="gib-f-out" aria-live="polite"></div>
+    </div>
+    <div class="diab-card">
+      <h2>🫘 iFOBT bei chronischer Nierenkrankheit (CKD)</h2>
+      <p class="gp-hint">Eine Leitlinienempfehlung speziell für CKD wurde nicht gefunden. Die Studien widersprechen sich, gelesen wurden nur die Zusammenfassungen (laut PubMed).</p>
+      <div class="gp-tw"><table class="gp-table"><thead><tr><th>Studie</th><th>Patienten</th><th>Ergebnis</th></tr></thead><tbody>
+        <tr><td><a href="https://doi.org/10.1681/ASN.2018121232" target="_blank" rel="noopener">DETECT 2019</a></td><td>CKD 3–5, Dialyse, transplantiert</td><td>Sensitivität 90 %, Spezifität 83 %, positiver Vorhersagewert 30 %, negativer 99 %. 21,6 % der Tests positiv. Schwere Komplikationen der Koloskopie 1,5 %.</td></tr>
+        <tr><td><a href="https://doi.org/10.1136/bmj.e4657" target="_blank" rel="noopener">Collins 2012</a></td><td>Nierentransplantierte</td><td>Sensitivität 31 %, Spezifität 90,5 %</td></tr>
+        <tr><td><a href="https://doi.org/10.1007/s00384-015-2200-3" target="_blank" rel="noopener">Choi 2015</a></td><td>nach CKD-Stadium</td><td>Spezifität sinkt mit dem CKD-Stadium: 94,6 → 78,4 → 76,8 %</td></tr>
+      </tbody></table></div>
+      <p style="margin:8px 0 0;"><span class="gp-src gp-s-S">nur Zusammenfassungen gelesen</span></p>
+    </div>
+    <div class="diab-card">
+      <h2>Eisen bei CKD: zwei Quellen, zwei Grenzen</h2>
+      <div class="gp-tw"><table class="gp-table"><thead><tr><th></th><th>KDIGO 2026</th><th>Onkopedia 2025</th></tr></thead><tbody>
+        <tr><td><strong>Beginn, ohne Dialyse oder Peritonealdialyse</strong></td><td>Ferritin &lt; 100 und TSAT &lt; 40 %, oder Ferritin ≥ 100 bis &lt; 300 und TSAT &lt; 25 % <span class="gp-src gp-s-N">KDIGO 2026, 2.3, S20, 2D</span></td><td rowspan="2">Ferritin &lt; 200 und TSAT &lt; 20 %, ohne Trennung nach Dialyse <span class="gp-src gp-s-O">Onkopedia 2025, renale Anämie, ohne Seite und Grad</span></td></tr>
+        <tr><td><strong>Beginn, Hämodialyse</strong></td><td>Ferritin ≤ 500 und TSAT ≤ 30 % <span class="gp-src gp-s-N">KDIGO 2026, 2.1, S20, 2D</span></td></tr>
+        <tr><td><strong>Pause</strong></td><td>Ferritin &gt; 700 oder TSAT ≥ 40 % <span class="gp-src gp-s-N">KDIGO 2026, Practice Point 2.2, S20</span></td><td>Ferritin &gt; 600: Erhaltungstherapie 3 Monate aussetzen (Hämodialyse) <span class="gp-src gp-s-O">Onkopedia 2025, renale Anämie, ohne Seite und Grad</span></td></tr>
+        <tr><td><strong>Anämie suchen</strong></td><td>G3 jährlich, G4 zweimal im Jahr, G5 und Dialyse alle 3 Monate <span class="gp-src gp-s-N">KDIGO 2026, Abb. 5, S18</span></td><td>nicht angegeben</td></tr>
+      </tbody></table></div>
+      <p style="margin:10px 0 0;font-size:.87rem;">Ferritin in µg/l. Berechnung für den einzelnen Patienten: <button type="button" class="gp-link" onclick="switchToolTab('mbd')">Tab Anämie / Ca-Phosphat</button></p>
+    </div>
+  </div>
+
+  <!-- QUELLEN -->
+  <div id="gib-sub-info" class="gp-sub">
+    <div class="diab-card">
+      <h2>Quellen</h2>
+      <div class="gp-box"><ul>
+        <li><span class="gp-src gp-s-D">DGVS</span> S2k-Leitlinie Gastrointestinale Blutung, Version 2.0, Dezember 2025 (konsensbasiert). Nummern und Seiten nach dem PDF, die Onlinefassung zählt anders.</li>
+        <li><span class="gp-src gp-s-K">S3 KRK</span> S3-Leitlinie Kolorektales Karzinom, Version 3.2, März 2026, gültig bis 31.05.2028.</li>
+        <li><span class="gp-src gp-s-G">G-BA</span> Beschluss zur Richtlinie für organisierte Krebsfrüherkennungsprogramme, 16.01.2025, BAnz AT 21.03.2025 B3.</li>
+        <li><span class="gp-src gp-s-O">Onkopedia</span> Eisenmangel und Eisenmangelanämie, DGHO, April 2025. Ohne Seitenzahlen und Grade.</li>
+        <li><span class="gp-src gp-s-N">KDIGO</span> KDIGO 2026 Anemia in CKD, Kidney Int 2026;109(1S):S1–S99.</li>
+        <li><span class="gp-src gp-s-B">BSG</span> Goddard AF et al., Frontline Gastroenterol 2025, <a href="https://doi.org/10.1136/flgastro-2025-103329" target="_blank" rel="noopener">doi:10.1136/flgastro-2025-103329</a>.</li>
+        <li><span class="gp-src gp-s-S">Studie</span> Oakland K et al., JAMA Netw Open 2020, <a href="https://doi.org/10.1001/jamanetworkopen.2020.9630" target="_blank" rel="noopener">doi:10.1001/jamanetworkopen.2020.9630</a> (Punktetabelle).</li>
+        <li><span class="gp-src gp-s-S">Studie</span> Ratra A et al., South Med J 2016, <a href="https://doi.org/10.14423/SMJ.0000000000000427" target="_blank" rel="noopener">doi:10.14423/SMJ.0000000000000427</a> (Definition Schockindex, laut PubMed-Zusammenfassung).</li>
+      </ul></div>
+      <div class="gp-box gp-miss"><strong>Nicht abgebildet</strong>Endoskopische Blutstillung, transjugulärer intrahepatischer portosystemischer Shunt (TIPS), Nachsorge des Ulkus. Dosen der Gegenmittel stehen in Tab. 7 der Leitlinie (S. 48–51), hier bewusst nur die Substanzen.</div>
+      <div class="gp-box"><strong>Grade</strong>DGVS: starke Empfehlung (soll), Empfehlung (sollte), offene Empfehlung (kann). KDIGO: 1 = starke, 2 = schwache Empfehlung, A–D = Sicherheit der Evidenz; Practice Points sind ohne Grad.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  function el(id){ return document.getElementById(id); }
+  function num(id){ var e = el(id); if (!e || e.value === '') return null; var v = parseFloat(String(e.value).replace(',', '.')); return isFinite(v) ? v : null; }
+  function rad(n){ var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : null; }
+  function chk(id){ var e = el(id); return !!(e && e.checked); }
+  function de(v, d){ return v.toFixed(d).replace('.', ','); }
+  function box(cls, title, body){ return '<div class="gp-box ' + cls + '"><strong>' + title + '</strong>' + body + '</div>'; }
+  function miss(list){ return box('gp-miss', 'Es fehlt noch', list.join(', ') + '.'); }
+  /* gemeinsam genutzt von #tab-pleura */
+  window.gpUtil = { el:el, num:num, rad:rad, chk:chk, de:de, box:box, miss:miss };
+
+  window.gpShow = function(tab, id, btn){
+    var root = el('tab-' + tab);
+    root.querySelectorAll('.gp-sub').forEach(function(s){ s.classList.remove('active'); });
+    root.querySelectorAll('.gp-subbtn').forEach(function(b){ b.classList.remove('active'); });
+    el(tab + '-sub-' + id).classList.add('active');
+    btn.classList.add('active');
+  };
+
+  /* Oakland 2020, Tab. 1: [untere Grenze, Punkte], absteigend */
+  var OAK = {
+    age:  [[70,2],[40,1],[0,0]],
+    puls: [[110,3],[90,2],[70,1],[0,0]],
+    sys:  [[160,0],[130,2],[120,3],[90,4],[50,5]],
+    hb:   [[16,0],[13,4],[11,8],[9,13],[7,17],[3.6,22]]
+  };
+  function pts(t, v){ for (var i = 0; i < t.length; i++) { if (v >= t[i][0]) return t[i][1]; } return null; }
+
+  function oakland(){
+    var a = num('gib-age'), h = num('gib-hb'), s = num('gib-sys'), p = num('gib-puls'), x = rad('gib-sex'), pr = rad('gib-prev'), d = rad('gib-dre'), m = [];
+    if (a === null) m.push('Alter'); if (!x) m.push('Geschlecht'); if (h === null) m.push('Hb');
+    if (s === null) m.push('RR systolisch'); if (p === null) m.push('Puls');
+    if (pr === null) m.push('frühere Aufnahme wegen unterer GI-Blutung'); if (d === null) m.push('rektale Untersuchung');
+    if (m.length) return { miss:m };
+    var ph = pts(OAK.hb, Math.round(h * 10) / 10), ps = pts(OAK.sys, Math.round(s));
+    if (ph === null) return { err:'Hb unter 3,6 g/dl ist in der Punktetabelle nicht angegeben. Bitte auch die Einheit prüfen (g/dl).' };
+    if (ps === null) return { err:'Ein systolischer Blutdruck unter 50 mmHg ist in der Punktetabelle nicht angegeben.' };
+    return { score: pts(OAK.age, Math.floor(a)) + (x === 'm' ? 1 : 0) + Number(pr) + Number(d) + pts(OAK.puls, Math.round(p)) + ps + ph };
+  }
+
+  function oakOut(o){
+    if (o.miss) return miss(o.miss);
+    if (o.err) return box('gp-warn', 'Kein Score möglich', o.err);
+    var low = o.score <= 8;
+    return '<div class="gp-box ' + (low ? 'gp-ok' : 'gp-warn') + '"><div class="gp-big">Oakland-Score: ' + o.score + '</div>' +
+      (low ? 'Niedriges Risiko (≤ 8). Bei stabilem Kreislauf (Schockindex &lt; 1) ambulante und elektive Abklärung möglich.'
+           : 'Kein niedriges Risiko (&gt; 8). Bei stabilem Kreislauf Koloskopie 24–72 Stunden nach Aufnahme.') +
+      ' <span class="gp-src gp-s-D">DGVS 2025, 1.5a, S. 23, offene Empfehlung, Konsens; Tab. 6, S. 26</span> Punkte: <span class="gp-src gp-s-S">Oakland 2020, Tab. 1</span></div>' +
+      box('', 'Güte der Grenze', 'Sensitivität für eine sichere Entlassung: 98,4 % bei ≤ 8, 96,0 % bei ≤ 10 Punkten. <span class="gp-src gp-s-S">Oakland 2020</span> Ein Score ersetzt die klinische Entscheidung nicht. <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 24</span>');
+  }
+
+  function gbsOut(){
+    var h = num('gib-hb'), s = num('gib-sys'), p = num('gib-puls'), x = rad('gib-sex'), g = rad('gib-gbs'), no = [], m = [];
+    if (h === null || !x) { m.push(h === null ? 'Hb' : 'Geschlecht'); if (h === null && !x) m.push('Geschlecht'); }
+    else if (h < (x === 'm' ? 13 : 12)) no.push('Hb unter ' + (x === 'm' ? '13' : '12') + ' g/dl');
+    if (s === null) m.push('RR systolisch'); else if (s < 110) no.push('RR systolisch unter 110 mmHg');
+    if (p === null) m.push('Puls'); else if (p >= 100) no.push('Puls 100/min oder höher');
+    if (g === null) m.push('Angabe zu Meläna, Synkope, Herz- und Lebererkrankung'); else if (g === '1') no.push('Meläna, Synkope, Herz- oder Lebererkrankung');
+    if (no.length) return box('gp-warn', 'Kriterien für niedriges Risiko nicht erfüllt', no.join('; ') + '. <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 24</span>');
+    if (m.length) return miss(m);
+    return box('gp-ok', 'Alle Kriterien für niedriges Risiko erfüllt', 'Entspricht einem Score von 0–1. Elektive, ambulante ÖGD möglich. <span class="gp-src gp-s-D">DGVS 2025, 1.5a, S. 23, offene Empfehlung, Konsens; Tab. 6, S. 26</span>') +
+      box('', 'Nicht bei Verdacht auf Varizenblutung', 'Dann stationär abklären. <span class="gp-src gp-s-D">DGVS 2025, 1.6, S. 24, starke Empfehlung, starker Konsens</span>');
+  }
+
+  function transfusion(h, k, hyp){
+    if (k === 'i') return box('gp-stop', 'Transfusion', 'Bei massiver Blutung und hämorrhagischem Schock nach klinischer Einschätzung, unabhängig vom Hb. <span class="gp-src gp-s-D">DGVS 2025, 1.13c, S. 31, starke Empfehlung, starker Konsens</span>');
+    if (h === null) return miss(['Hb für die Transfusionsentscheidung']);
+    if (h < 7) return box('gp-stop', 'Transfusion: ja', 'Erythrozytenkonzentrate, da Hb ' + de(h,1) + ' g/dl unter 7 liegt. <span class="gp-src gp-s-D">DGVS 2025, 1.13a, S. 31, starke Empfehlung, starker Konsens</span> Ziel-Hb in der tragenden Studie: 7–9 g/dl. <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 32</span>');
+    if (h > 10) return hyp ? box('gp-warn', 'Transfusion: Einzelfall', 'Hb über 10 g/dl, aber Zeichen der anämischen Hypoxie. Dafür nennt die Leitlinie keine eigene Empfehlung. <span class="gp-src gp-s-D">DGVS 2025, 1.13b, S. 31</span>')
+      : box('gp-ok', 'Transfusion: nein', 'Hb über 10 g/dl ohne Zeichen der anämischen Hypoxie. <span class="gp-src gp-s-D">DGVS 2025, 1.13b, S. 31, starke Empfehlung, starker Konsens</span>');
+    return box('gp-warn', 'Transfusion: Einzelfall', 'Für Hb 7–10 g/dl gibt es keine eigene Empfehlung. Im Hintergrundtext: ' +
+      (hyp ? 'bei Hinweisen auf anämische Hypoxie ist eine Transfusion bei Hb 8–10 g/dl möglich (Querschnitts-Leitlinie der Bundesärztekammer, 2C)' : 'ohne Hinweise auf anämische Hypoxie spricht die Datenlage für Zurückhaltung') +
+      '; bei koronarer Herzkrankheit ist eine Grenze von Hb &lt; 10 g/dl möglicherweise sinnvoll. <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 32</span>');
+  }
+
+  function akut(o){
+    var q = rad('gib-q'), k = rad('gib-k'), r = rad('gib-r'), h = num('gib-hb'), hyp = chk('gib-hyp'), s = num('gib-sys'), p = num('gib-puls');
+    el('gib-risk-row').style.display = q === 'o' && k !== 'i' ? 'block' : 'none';
+    el('gib-pp-row').style.display = q === 'u' ? 'flex' : 'none';
+    var m = []; if (!q) m.push('vermutete Quelle'); if (!k) m.push('Kreislauf');
+    if (m.length) return miss(m);
+    var out = '';
+    if (k === 's' && s && p && p / s >= 1) out += box('gp-stop', 'Angaben passen nicht zusammen', '„Stabil“ gewählt, aber der Schockindex liegt bei ' + de(p / s, 2) + '. Bitte prüfen.');
+
+    /* 1 Endoskopie */
+    var t = '', c = 'gp-warn';
+    if (q === 'v') {
+      if (k === 'i') { c = 'gp-stop'; t = 'Notfall-ÖGD unter intensivmedizinischer Versorgung bei therapierefraktärem Schock. <span class="gp-src gp-s-D">DGVS 2025, 1.7a, S. 25, starke Empfehlung, Konsens</span> Sonst innerhalb von 12 Stunden, nach Stabilisierung oder unter intensivmedizinischer Betreuung. <span class="gp-src gp-s-D">DGVS 2025, Tab. 6, S. 26</span>'; }
+      else t = 'ÖGD innerhalb von 12 Stunden nach Aufnahme. <span class="gp-src gp-s-D">DGVS 2025, 1.7c, S. 25, Empfehlung, Konsens</span> <span class="gp-src gp-s-D">DGVS 2025, 5.10a, S. 92, starke Empfehlung, starker Konsens</span>';
+      t += '<br>Stationär abklären. <span class="gp-src gp-s-D">DGVS 2025, 1.6, S. 24, starke Empfehlung, starker Konsens</span>';
+    } else if (q === 'o') {
+      if (k === 'i') { c = 'gp-stop'; t = 'ÖGD zeitnah, nach Stabilisierung oder unter intensivmedizinischer Betreuung. <span class="gp-src gp-s-D">DGVS 2025, Tab. 6, S. 26</span> Bei therapierefraktärem Schock Notfall-ÖGD. <span class="gp-src gp-s-D">DGVS 2025, 1.7a, S. 25, starke Empfehlung, Konsens</span>'; }
+      else if (r === null) t = 'ÖGD: 6–24 Stunden mit Risikofaktoren, 24–72 Stunden ohne. Bitte oben das Risiko wählen. <span class="gp-src gp-s-D">DGVS 2025, 1.7b, S. 25, starke Empfehlung bzw. Empfehlung, Konsens</span>';
+      else if (r === '2') t = 'ÖGD 6–24 Stunden nach Aufnahme. <span class="gp-src gp-s-D">DGVS 2025, 1.7b, S. 25, starke Empfehlung, Konsens</span>';
+      else if (k === 't') t = 'Für stabilisierte Patienten ohne Risikofaktoren ist kein eigener Zeitpunkt angegeben. Mit Risikofaktoren gelten 6–24 Stunden, für primär stabile ohne Risikofaktoren 24–72 Stunden. <span class="gp-src gp-s-D">DGVS 2025, Tab. 6, S. 26</span>';
+      else if (r === '1') t = 'ÖGD 24–72 Stunden nach Aufnahme (frühelektiv). <span class="gp-src gp-s-D">DGVS 2025, 1.7b, S. 25, Empfehlung, Konsens</span>';
+      else { c = 'gp-ok'; t = 'ÖGD elektiv und ambulant möglich. <span class="gp-src gp-s-D">DGVS 2025, Tab. 6, S. 26</span> Kriterien im Reiter „Risiko-Scores“ prüfen.'; }
+    } else {
+      if (k === 'i' || k === 't') {
+        c = k === 'i' ? 'gp-stop' : 'gp-warn';
+        t = (k === 't' ? 'Für stabilisierte Patienten ist kein eigener Zeitpunkt angegeben. Für instabile mit ausgeprägter Hämatochezie (Blutabgang aus dem After) gilt: ' : 'Bei ausgeprägter Hämatochezie (Blutabgang aus dem After): ') +
+          'zuerst ÖGD. <span class="gp-src gp-s-D">DGVS 2025, 1.8b, S. 28, Empfehlung, Konsens</span> Danach, wenn eine obere Blutung ausgeschlossen ist, CT-Angiografie und/oder Koloskopie innerhalb von 24 Stunden. <span class="gp-src gp-s-D">DGVS 2025, 1.8c, S. 28, Empfehlung, Konsens</span>';
+      } else if (o.score === undefined) {
+        t = 'Koloskopie 24–72 Stunden nach Aufnahme, nach Vorbereitung. <span class="gp-src gp-s-D">DGVS 2025, 1.8a, S. 28, starke Empfehlung, Konsens</span> Ob eine ambulante Abklärung reicht, zeigt der Oakland-Score im Reiter „Risiko-Scores“' + (o.miss ? ' (es fehlt: ' + o.miss.join(', ') + ')' : '') + '.';
+      } else if (o.score <= 8) {
+        c = 'gp-ok'; t = 'Oakland-Score ' + o.score + ': ' + (chk('gib-pp') ? 'wegen Verdacht auf Blutung nach Polypektomie Koloskopie zeitnah.' : 'ambulante und elektive Abklärung.') + ' <span class="gp-src gp-s-D">DGVS 2025, Tab. 6, S. 26</span>';
+      } else t = 'Oakland-Score ' + o.score + ': Koloskopie 24–72 Stunden nach Aufnahme, nach Vorbereitung. <span class="gp-src gp-s-D">DGVS 2025, 1.8a, S. 28, starke Empfehlung, Konsens; Tab. 6, S. 26</span>';
+    }
+    out += box(c, 'Zeitpunkt der Endoskopie', t);
+
+    /* 2 Kreislauf */
+    if (k !== 's') out += box('gp-stop', 'Kreislauf', 'Sofort Volumen mit kristalloiden Lösungen. <span class="gp-src gp-s-D">DGVS 2025, 1.11, S. 30, starke Empfehlung, starker Konsens</span> Reicht das nicht: vorübergehend Katecholamine möglich. <span class="gp-src gp-s-D">DGVS 2025, 1.12, S. 31, offene Empfehlung, starker Konsens</span>');
+    /* 3 Transfusion */
+    out += transfusion(h, k, hyp);
+    /* 4 Medikamente */
+    var l = [];
+    if (q !== 'u') {
+      if (q === 'v') {
+        l.push('<strong>Vasokonstriktor i.v. noch vor der Endoskopie</strong> <span class="gp-src gp-s-D">DGVS 2025, 1.16, S. 33, starke Empfehlung, starker Konsens</span>, eine der Möglichkeiten: <span class="gp-src gp-s-D">DGVS 2025, Tab. 9, S. 93</span><ul>' +
+          '<li>Terlipressin 1–2 mg i.v. alle 4–6 Stunden für 24–48 Stunden, dann 1 mg alle 4–6 Stunden; oder Bolus 2 mg, dann 4 mg kontinuierlich über 24 Stunden. Die kontinuierliche Gabe sollte bevorzugt werden. <span class="gp-src gp-s-D">DGVS 2025, 6.4, S. 102, Empfehlung, Konsens</span></li>' +
+          '<li>Somatostatin Bolus 250 µg i.v., dann 250–500 µg/Stunde</li><li>Octreotid Bolus 50 µg, dann 25–50 µg/Stunde</li></ul>' +
+          'Dauer bis zu 5 Tage. <span class="gp-src gp-s-D">DGVS 2025, 6.5, S. 102, Empfehlung, starker Konsens</span> Unter Terlipressin häufiger Hyponatriämie. <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 34</span>');
+        l.push('<strong>Antibiotikum i.v. noch vor der Endoskopie</strong> <span class="gp-src gp-s-D">DGVS 2025, 1.17, S. 34, starke Empfehlung, starker Konsens</span>, bei Leberzirrhose insgesamt 3–7 Tage. <span class="gp-src gp-s-D">DGVS 2025, 6.23, S. 116, starke Empfehlung, starker Konsens</span>');
+      }
+      l.push('<strong>Protonenpumpenhemmer (PPI)</strong> 80 mg i.v. als Bolus <span class="gp-src gp-s-D">DGVS 2025, 1.14, S. 32, starke Empfehlung, starker Konsens</span>, bis zur Endoskopie i.v. fortsetzen. <span class="gp-src gp-s-D">DGVS 2025, 1.15, S. 33, starke Empfehlung, starker Konsens</span>' +
+        (q === 'v' ? ' Bei bestätigter Varizenblutung zeitnah absetzen, wenn kein anderer Grund besteht. <span class="gp-src gp-s-D">DGVS 2025, 5.10b, S. 92, starke Empfehlung, starker Konsens</span>' : ''));
+      l.push('<strong>Schwere obere Blutung:</strong> einmal Erythromycin oder Metoclopramid als Kurzinfusion 30–120 Minuten vor der Endoskopie. <span class="gp-src gp-s-D">DGVS 2025, 1.18, S. 35, Empfehlung, starker Konsens</span> Erythromycin ist dafür nicht zugelassen und bei verlängerter QT-Zeit kontraindiziert. <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 36</span>');
+      l.push('<strong>Hohes Aspirationsrisiko</strong> (schweres anhaltendes Bluterbrechen, hepatische Enzephalopathie Grad III–IV): vorher intubieren. <span class="gp-src gp-s-D">DGVS 2025, 1.19, S. 36, Empfehlung, starker Konsens</span>');
+    }
+    l.push('Tranexamsäure und Faktor VIIa vor der Endoskopie nicht generell geben. <span class="gp-src gp-s-D">DGVS 2025, 2.3, S. 45, Empfehlung, starker Konsens</span>');
+    if (q === 'v') l.push('Kein gefrorenes Frischplasma bei Varizenblutung. <span class="gp-src gp-s-D">DGVS 2025, 5.10c, S. 92, Empfehlung, starker Konsens</span>');
+    out += box('', 'Medikamente', '<ul><li>' + l.join('</li><li>') + '</li></ul>');
+    out += box('', 'Basisdiagnostik', 'Anamnese, Untersuchung, Vitalwerte <span class="gp-src gp-s-D">DGVS 2025, 1.1, S. 20, Empfehlung, starker Konsens</span>, Hb <span class="gp-src gp-s-D">DGVS 2025, 1.2, S. 21, starke Empfehlung, starker Konsens</span>, Laktat <span class="gp-src gp-s-D">DGVS 2025, 1.3, S. 22, Empfehlung, starker Konsens</span>. Blutverdünner: siehe Reiter „Blutverdünner“.');
+    if (q === 'v') out += box('gp-conf', 'Die Leitlinie widerspricht sich hier', '<ul><li>Ceftriaxon: 2 g täglich (S. 35) oder 1 g täglich für 2–5 Tage (S. 93).</li><li>Endoskopie innerhalb von 12 Stunden: „sollte“ (1.7c, S. 25) oder „soll“ (5.10a, S. 92).</li></ul><span class="gp-src gp-s-D">DGVS 2025, S. 25, 35, 92, 93</span>');
+    return out;
+  }
+
+  function blutverd(){
+    var s = rad('gib-s'), any = document.querySelectorAll('#tab-gib .gib-med:checked').length, m = [];
+    if (!s) m.push('Situation'); if (!any) m.push('mindestens ein Medikament');
+    if (m.length) return miss(m);
+    var out = '', ac = ['vka','xa','dabi','ufh','nmh','fonda'].some(function(i){ return chk('gib-m-' + i); });
+    if (chk('gib-m-assp')) out += box('gp-warn', 'ASS zur Primärprophylaxe', (s === 'c' ? 'Bei chronischem Blutverlust und stabilem Kreislauf kann die Therapie bis zur Endoskopie weiterlaufen. <span class="gp-src gp-s-D">DGVS 2025, 2.8a, S. 54, offene Empfehlung, starker Konsens</span>' : 'Pausieren. <span class="gp-src gp-s-D">DGVS 2025, 2.6, S. 51, Empfehlung, starker Konsens</span>') + ' Nach der Blutung beenden. <span class="gp-src gp-s-D">DGVS 2025, 6.19, S. 112, Empfehlung, Konsens</span>');
+    if (chk('gib-m-asss')) out += box('gp-ok', 'ASS mit kardiovaskulärer Indikation', 'Während der Blutung fortsetzen. Wurde pausiert: direkt nach der Blutstillung wieder beginnen. <span class="gp-src gp-s-D">DGVS 2025, 6.18, S. 112, starke Empfehlung, Konsens</span> An anderer Stelle: bei mittlerem bis hohem Risiko je nach Schwere der Blutung fortsetzen <span class="gp-src gp-s-D">DGVS 2025, 2.7, S. 51, Empfehlung, starker Konsens</span>, allenfalls 72 Stunden pausieren. <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 55</span>');
+    if (chk('gib-m-dapt')) out += box('gp-warn', 'Doppelte Plättchenhemmung', 'ASS weitergeben, P2Y12-Hemmer innerhalb von 7 Tagen wieder beginnen. Bei hohem Risiko für eine erneute Blutung mit der interventionellen Kardiologie abstimmen. <span class="gp-src gp-s-D">DGVS 2025, 6.20, S. 112, Empfehlung, starker Konsens</span>');
+    if (ac) {
+      if (s === 'c') out += box('gp-ok', 'Antikoagulation', 'Kann bis zur Endoskopie fortgeführt werden. <span class="gp-src gp-s-D">DGVS 2025, 2.8a, S. 54, offene Empfehlung, starker Konsens</span>');
+      else out += box('gp-stop', 'Antikoagulation aussetzen', 'Bis zur Notfall-Endoskopie. <span class="gp-src gp-s-D">DGVS 2025, 2.8b, S. 54, starke Empfehlung, starker Konsens</span> Die Endoskopie ist auch unter Blutverdünnern möglich und sinnvoll. <span class="gp-src gp-s-D">DGVS 2025, 2.5, S. 51, starker Konsens</span>');
+      if (s === 'v') {
+        var a = [];
+        if (chk('gib-m-vka')) a.push('<strong>Vitamin-K-Antagonist:</strong> Prothrombinkomplex (PPSB) und Vitamin K. <span class="gp-src gp-s-D">DGVS 2025, Tab. 7, S. 49</span>');
+        if (chk('gib-m-xa')) a.push('<strong>Apixaban, Rivaroxaban, Edoxaban:</strong> Andexanet alfa (bei Edoxaban außerhalb der Zulassung), PPSB oder aktiviertes PPSB. <span class="gp-src gp-s-D">DGVS 2025, 2.9a, S. 54–55, starke Empfehlung, Konsens; Tab. 7, S. 50</span> Verfügbarkeit vor Ort prüfen.');
+        if (chk('gib-m-dabi')) a.push('<strong>Dabigatran:</strong> Idarucizumab. <span class="gp-src gp-s-D">DGVS 2025, 2.9a, S. 54–55, starke Empfehlung, Konsens</span> Nicht verfügbar: PPSB (außerhalb der Zulassung) oder Hämodialyse. <span class="gp-src gp-s-D">DGVS 2025, Tab. 7, S. 51</span>');
+        if (chk('gib-m-ufh')) a.push('<strong>Unfraktioniertes Heparin:</strong> Protamin. <span class="gp-src gp-s-D">DGVS 2025, Tab. 7, S. 48</span>');
+        if (chk('gib-m-nmh')) a.push('<strong>Niedermolekulares Heparin:</strong> Protamin, die Wirkung ist oft nicht vollständig. <span class="gp-src gp-s-D">DGVS 2025, Tab. 7, S. 49</span>');
+        if (chk('gib-m-fonda')) a.push('<strong>Fondaparinux:</strong> kein spezifisches Gegenmittel. <span class="gp-src gp-s-D">DGVS 2025, Tab. 7, S. 49</span>');
+        out += box('gp-stop', 'Gegenmittel', '<ul><li>' + a.join('</li><li>') + '</li></ul>Thrombembolierisiko berücksichtigen. <span class="gp-src gp-s-D">DGVS 2025, 2.8d, S. 54, Empfehlung, starker Konsens</span><br><strong>Dosis:</strong> Tab. 7 der Leitlinie (S. 48–51) und Fachinformation. Hier bewusst nicht angegeben, weil die Angabe zu Edoxaban in der Tabelle unplausibel wirkt.');
+        if (chk('gib-m-xa') || chk('gib-m-dabi')) out += box('gp-conf', 'Die Leitlinie widerspricht sich hier', 'DOAK bei vital bedrohlicher Blutung: Antagonisierung „kann“ erfolgen (2.8c, offene Empfehlung) oder „soll“ erfolgen (2.9a, starke Empfehlung). <span class="gp-src gp-s-D">DGVS 2025, S. 54–55</span>');
+      }
+      out += box('', 'Antikoagulation wieder beginnen', 'Besteht der Grund weiter: innerhalb von 7 Tagen nach erfolgreicher Blutstillung, das Thrombembolierisiko berücksichtigen. <span class="gp-src gp-s-D">DGVS 2025, 6.21, S. 112, Empfehlung, starker Konsens</span> Kein generelles Bridging mit Heparin <span class="gp-src gp-s-D">DGVS 2025, 6.21, S. 112, Empfehlung, starker Konsens</span>, nur bei sehr hohem Risiko, z. B. mechanischer Mitralklappe. <span class="gp-src gp-s-D">DGVS 2025, 6.22, S. 113, Empfehlung, starker Konsens</span>');
+      out += box('gp-conf', 'Andere Zeitpunkte im Hintergrundtext', '7. bis 15. Tag (systematische Übersicht) oder 3–6 Wochen (ältere retrospektive Studie, nur Vitamin-K-Antagonisten). Prospektive Studien fehlen. <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 115</span>');
+    }
+    return out;
+  }
+
+  function fobt(){
+    var f = rad('gib-f'), t = rad('gib-t'), a = num('gib-age'), h = num('gib-hb'), x = rad('gib-sex'), fe = num('gib-fer'), ts = num('gib-tsat'), mcv = num('gib-mcv');
+    el('gib-kolo-row').style.display = f === 'v' ? 'flex' : 'none';
+    el('gib-fe-row').style.display = f === 'e' ? 'grid' : 'none';
+    var m = []; if (!f) m.push('Anlass'); if (t === null) m.push('iFOBT-Ergebnis');
+    if (m.length) return miss(m);
+    var out = '';
+    if (f === 'v') {
+      if (t === 'p') return box('gp-stop', 'Koloskopie', 'Bei positivem iFOBT den gesamten Dickdarm endoskopisch untersuchen. <span class="gp-src gp-s-K">S3 KRK 2026, 4.4, S. 53, Grad A, starker Konsens</span> Den Test nicht wiederholen: Schon ein einziges positives Ergebnis genügt, weil Karzinome nur zeitweise bluten. <span class="gp-src gp-s-K">S3 KRK 2026, Hintergrund, S. 55</span>');
+      if (chk('gib-kolo')) return box('gp-ok', 'Kein iFOBT', 'Nach unauffälliger Vorsorge-Koloskopie 10 Jahre lang kein iFOBT und kein anderes Vorsorgeverfahren, sofern keine Beschwerden und durchschnittliches Risiko. <span class="gp-src gp-s-K">S3 KRK 2026, 4.5, S. 53–54, Grad A, starker Konsens</span>');
+      if (a === null) out += miss(['Alter']);
+      else if (a < 50) out += box('gp-warn', 'Unter 50 Jahren', 'Das gesetzliche Programm beginnt mit 50 Jahren. <span class="gp-src gp-s-G">G-BA 2025, S. 1–2</span> Familiäre Belastung und andere Risiken sind hier nicht abgebildet.');
+      out += t === 'n' ? box('gp-ok', 'Test wiederholen', 'In 2 Jahren. <span class="gp-src gp-s-G">G-BA 2025, S. 2</span> Bei Beschwerden oder Eisenmangel nicht auf den Test verlassen.')
+        : box('', 'Vorsorge anbieten', 'Koloskopie alle 10 Jahre, Sigmoidoskopie alle 5 Jahre oder iFOBT. <span class="gp-src gp-s-K">S3 KRK 2026, 4.2, S. 47, Evidenzgrad 3b, starker Konsens</span> Eine Stuhlprobe reicht, keine Diät nötig. <span class="gp-src gp-s-K">S3 KRK 2026, Hintergrund, S. 54</span>');
+      out += box('gp-conf', 'Abstand: zwei Angaben', 'Alle 1–2 Jahre <span class="gp-src gp-s-K">S3 KRK 2026, 4.2, S. 47, starker Konsens</span> oder alle 2 Jahre <span class="gp-src gp-s-G">G-BA 2025, S. 2</span>.');
+      return out;
+    }
+    /* Eisenmangel / unklare Anämie */
+    out += box(t === 'p' ? 'gp-stop' : 'gp-warn', 'Gastroskopie und Koloskopie' + (t === 'n' ? ' trotz negativem Test' : ''),
+      'Immer, wenn keine andere eindeutige Ursache des Eisenmangels vorliegt. Bei etwa der Hälfte der Patienten mit Kolonkarzinom ist der Test negativ. <span class="gp-src gp-s-O">Onkopedia 2025, Ursachenklärung, ohne Seite und Grad</span> ' +
+      'Ein Stuhltest sollte zur Abklärung einer unklaren Anämie nicht erfolgen. <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 62</span>' +
+      (t === 'p' ? ' Ein positiver iFOBT ist unabhängig davon ein Grund für die Koloskopie. <span class="gp-src gp-s-K">S3 KRK 2026, 4.4, S. 53, Grad A, starker Konsens</span>' : ''));
+    var an = h !== null && x ? h < (x === 'm' ? 13 : 12) : null, l = [];
+    if (an !== null) l.push('Hb ' + de(h,1) + ' g/dl: ' + (an ? 'Anämie' : 'keine Anämie') + ' (Grenze ' + (x === 'm' ? '13' : '12') + ' g/dl). <span class="gp-src gp-s-O">Onkopedia 2025, Definition, ohne Seite</span>');
+    if (fe !== null) {
+      if (fe < 15) l.push('Ferritin ' + de(fe,0) + ' µg/l: Eisenmangel bewiesen (&lt; 15). <span class="gp-src gp-s-O">Onkopedia 2025, Labor, ohne Seite</span>');
+      if (fe < 45) l.push('Ferritin unter 45 µg/l' + (an === false ? ': die folgende Empfehlung gilt nur bei Anämie. ' : an === null ? ' und Anämie: ' : ': ') + 'Bei CKD und unklarer Ursache nach einem Blutverlust suchen, je nach Lage gastroenterologisch, gynäkologisch oder urologisch. <span class="gp-src gp-s-N">KDIGO 2026, Practice Point 1.2.3, S20</span>');
+      else l.push('Ferritin ' + de(fe,0) + ' µg/l: nicht unter der KDIGO-Grenze von 45 µg/l für die Suche nach einem Blutverlust. <span class="gp-src gp-s-N">KDIGO 2026, Practice Point 1.2.3, S20</span> Ferritin kann bei Entzündung erhöht sein. <span class="gp-src gp-s-O">Onkopedia 2025, Labor, ohne Seite</span>');
+      if (fe < 30 && ts !== null && ts < 20 && an === false) l.push('Ferritin &lt; 30 und TSAT &lt; 20 % ohne Anämie: Eisen oral oder i.v. erwägen. <span class="gp-src gp-s-N">KDIGO 2026, Practice Point 2.11, S22</span>');
+    } else if (mcv !== null) l.push(mcv < 80 ? 'MCV unter 80 fl ohne gemessenes Ferritin und ohne bekannte genetische Ursache: bei Anämie und CKD nach einem Blutverlust suchen. <span class="gp-src gp-s-N">KDIGO 2026, Practice Point 1.2.3, S20</span>' : 'MCV ' + de(mcv,0) + ' fl: nicht unter der KDIGO-Grenze von 80 fl. <span class="gp-src gp-s-N">KDIGO 2026, Practice Point 1.2.3, S20</span>');
+    if (ts !== null && ts <= 15) l.push('TSAT ' + de(ts,1) + ' %: spricht für eine Blutbildung mit zu wenig Eisen (≤ 15 %). <span class="gp-src gp-s-O">Onkopedia 2025, Labor, ohne Seite</span>');
+    if (l.length) out += box('', 'Eisenstatus', '<ul><li>' + l.join('</li><li>') + '</li></ul>');
+    var mm = []; if (h === null) mm.push('Hb'); if (!x) mm.push('Geschlecht'); if (fe === null) mm.push('Ferritin'); if (ts === null) mm.push('TSAT');
+    if (mm.length) out += miss(mm);
+    out += box('gp-conf', 'Die Quellen widersprechen sich', '<ul>' +
+      '<li><strong>Gegen den Stuhltest:</strong> Onkopedia und DGVS, siehe oben.</li>' +
+      '<li><strong>Für den Stuhltest zur Steuerung der Dringlichkeit:</strong> Britische Leitlinie, bei neuer Eisenmangelanämie iFOBT und Zöliakie-Serologie vor der Überweisung. <span class="gp-src gp-s-B">BSG 2025, Empf. 1, S. 2, stark, 95 % Zustimmung</span> Über der Schwelle obere und untere Endoskopie auf dem Weg für Krebsverdacht. <span class="gp-src gp-s-B">BSG 2025, Empf. 2, S. 2, stark, 97 %</span> Unter der Schwelle ohne verdächtige Symptome nicht dringlich, aber weiter abklären. <span class="gp-src gp-s-B">BSG 2025, Empf. 4, S. 2, stark, 82 %</span> Sensitivität 96,7 % bei 10 µg/g. <span class="gp-src gp-s-B">BSG 2025, S. 1</span></li>' +
+      '<li><strong>Stuhltest als Teil der erweiterten Anämiediagnostik bei CKD:</strong> KDIGO, wenn die ersten Tests keine Ursache zeigen. <span class="gp-src gp-s-N">KDIGO 2026, Practice Point 1.2.2, S20</span></li></ul>');
+    out += box('', 'Magen und Darm unauffällig', 'Dünndarm untersuchen: siehe „Keine Blutungsquelle gefunden“ im Reiter „Akute Blutung“. Bei Blut im Urin urologisch abklären. <span class="gp-src gp-s-O">Onkopedia 2025, Ursachenklärung, ohne Seite</span>');
+    return out;
+  }
+
+  window.gibCalc = function(){
+    var s = num('gib-sys'), p = num('gib-puls'), si = '';
+    if (s && p) { var q = p / s; si = box(q >= 1 ? 'gp-stop' : 'gp-ok', 'Schockindex ' + de(q, 2), 'Puls ÷ RR systolisch. <span class="gp-src gp-s-S">Ratra 2016, laut PubMed</span> ' + (q >= 1 ? 'Ab 1 gilt der Kreislauf hier nicht als stabil.' : 'Unter 1: vereinbar mit stabilem Kreislauf.') + ' <span class="gp-src gp-s-D">DGVS 2025, Hintergrund, S. 24</span>'); }
+    el('gib-si').innerHTML = si;
+    var o = oakland();
+    el('gib-oak-out').innerHTML = oakOut(o);
+    el('gib-gbs-out').innerHTML = gbsOut();
+    el('gib-akut-out').innerHTML = akut(o);
+    el('gib-ak-out').innerHTML = blutverd();
+    el('gib-f-out').innerHTML = fobt();
+  };
+
+  /* leere Felder aus CKD- und Anämie-Tab füllen; danach hält NUMERIC_GROUPS sie gleich */
+  window.gibAutoImport = function(){
+    [['age','gib-age'],['mbd2-hb','gib-hb'],['mbd2-ferritin','gib-fer'],['mbd2-tsat','gib-tsat']].forEach(function(x){
+      var a = el(x[0]), b = el(x[1]); if (a && b && b.value === '' && a.value !== '') b.value = a.value;
+    });
+    var r = rad('sex'); if (r && !rad('gib-sex')) el(r === 'male' ? 'gib-sex-m' : 'gib-sex-f').checked = true;
+    window.gibCalc();
+  };
+  /* für clearAllTabs() */
+  window.gpReset = function(){
+    document.querySelectorAll('#tab-gib input, #tab-pleura input').forEach(function(i){
+      if (i.type === 'number') i.value = ''; else i.checked = i.defaultChecked;
+    });
+    window.gibCalc(); if (window.pleuraCalc) window.pleuraCalc();
+  };
+  window.gibCalc();
+})();
+</script>
+</div><!-- end tab-gib -->
+
+<!-- ══════════════════════════════════════════════════════════
+     PLEURAPUNKTION  (Präfix pleura-, Bausteine gp- und window.gpUtil aus #tab-gib)
+     ══════════════════════════════════════════════════════════ -->
+<div id="tab-pleura">
+<div class="diab-container gp-wrap">
+  <div class="diab-card">
+    <h2>🫁 Pleurapunktion</h2>
+    <p class="gp-hint">Transsudat oder Exsudat, Empyem oder Erguss. Nur für Erwachsene. Eine deutsche Leitlinie für Erwachsene wurde nicht gefunden, Grundlage ist die British Thoracic Society (BTS) 2023. Es wird nichts gespeichert.</p>
+    <div class="gp-subnav" style="margin-bottom:0;">
+      <button type="button" class="gp-subbtn active" onclick="gpShow('pleura','calc',this)">🧪 Befund auswerten</button>
+      <button type="button" class="gp-subbtn" onclick="gpShow('pleura','vor',this)">🩺 Vor der Punktion</button>
+      <button type="button" class="gp-subbtn" onclick="gpShow('pleura','urs',this)">🔎 Ursachen</button>
+      <button type="button" class="gp-subbtn" onclick="gpShow('pleura','info',this)">ℹ️ Quellen</button>
+    </div>
+  </div>
+
+  <div id="pleura-sub-calc" class="gp-sub active">
+    <div class="diab-card">
+      <h2>1. Empyem oder komplizierter Erguss?</h2>
+      <fieldset><legend>Aussehen</legend><div class="diab-toggle-group">
+        <input type="radio" name="pleura-a" id="pleura-a-e" value="e" onchange="pleuraCalc()"><label for="pleura-a-e">Eitrig</label>
+        <input type="radio" name="pleura-a" id="pleura-a-m" value="m" onchange="pleuraCalc()"><label for="pleura-a-m">Milchig</label>
+        <input type="radio" name="pleura-a" id="pleura-a-b" value="b" onchange="pleuraCalc()"><label for="pleura-a-b">Blutig</label>
+        <input type="radio" name="pleura-a" id="pleura-a-k" value="k" onchange="pleuraCalc()"><label for="pleura-a-k">Klar oder trüb</label>
+      </div></fieldset>
+      <fieldset><legend>Verdacht auf Infektion (z. B. Pneumonie, Fieber)</legend><div class="diab-toggle-group">
+        <input type="radio" name="pleura-i" id="pleura-i-j" value="j" onchange="pleuraCalc()"><label for="pleura-i-j">Ja</label>
+        <input type="radio" name="pleura-i" id="pleura-i-n" value="n" onchange="pleuraCalc()"><label for="pleura-i-n">Nein</label>
+      </div></fieldset>
+      <div class="gp-grid">
+        <div class="diab-field"><label for="pleura-ph">pH im Erguss</label><input type="number" id="pleura-ph" step="0.01" min="5.5" max="8.5" autocomplete="off" oninput="pleuraCalc()"><span class="diab-unit">sofort im Blutgasgerät</span></div>
+        <div class="diab-field"><label for="pleura-ldh">LDH im Erguss</label><input type="number" id="pleura-ldh" min="0" max="100000" autocomplete="off" oninput="pleuraCalc()"><span class="diab-unit">U/l (Laktatdehydrogenase)</span></div>
+        <div class="diab-field"><label for="pleura-glu">Glukose im Erguss</label><input type="number" id="pleura-glu" step="0.1" min="0" max="1500" autocomplete="off" oninput="pleuraCalc()">
+          <div class="diab-toggle-group"><input type="radio" name="pleura-gu" id="pleura-gu-m" value="m" checked onchange="pleuraCalc()"><label for="pleura-gu-m" style="padding:3px 8px;font-size:.74rem;">mmol/l</label><input type="radio" name="pleura-gu" id="pleura-gu-d" value="d" onchange="pleuraCalc()"><label for="pleura-gu-d" style="padding:3px 8px;font-size:.74rem;">mg/dl</label></div></div>
+      </div>
+      <fieldset><legend>Zusätzliche Zeichen</legend>
+        <label class="gp-check"><input type="checkbox" id="pleura-z-f" onchange="pleuraCalc()"><span>Anhaltendes Fieber</span></label>
+        <label class="gp-check"><input type="checkbox" id="pleura-z-v" onchange="pleuraCalc()"><span>Großes Ergussvolumen</span></label>
+        <label class="gp-check"><input type="checkbox" id="pleura-z-k" onchange="pleuraCalc()"><span>Pleura reichert Kontrastmittel an (CT)</span></label>
+        <label class="gp-check"><input type="checkbox" id="pleura-z-s" onchange="pleuraCalc()"><span>Septen im Ultraschall</span></label>
+      </fieldset>
+      <div id="pleura-inf-out" aria-live="polite"></div>
+    </div>
+
+    <div class="diab-card">
+      <h2>2. Transsudat oder Exsudat?</h2>
+      <p class="gp-hint">Light-Kriterien. Blut gleichzeitig mit dem Punktat abnehmen. Erguss und Serum in derselben Einheit eingeben. Die Erguss-LDH kommt aus Schritt 1.</p>
+      <div class="gp-grid">
+        <div class="diab-field"><label for="pleura-pe">Eiweiß im Erguss</label><input type="number" id="pleura-pe" step="0.1" min="0" max="150" autocomplete="off" oninput="pleuraCalc()"><span class="diab-unit">g/l oder g/dl</span></div>
+        <div class="diab-field"><label for="pleura-ps">Eiweiß im Serum</label><input type="number" id="pleura-ps" step="0.1" min="0" max="150" autocomplete="off" oninput="pleuraCalc()"><span class="diab-unit">gleiche Einheit</span></div>
+        <div class="diab-field"><label for="pleura-ls">LDH im Serum</label><input type="number" id="pleura-ls" min="0" max="100000" autocomplete="off" oninput="pleuraCalc()"><span class="diab-unit">U/l</span></div>
+        <div class="diab-field"><label for="pleura-ln">LDH, obere Normgrenze im Serum</label><input type="number" id="pleura-ln" min="0" max="2000" autocomplete="off" oninput="pleuraCalc()"><span class="diab-unit">U/l, aus dem Laborbefund</span></div>
+      </div>
+      <label class="gp-check"><input type="checkbox" id="pleura-hd" onchange="pleuraCalc()"><span>Hämodialyse</span></label>
+      <label class="gp-check"><input type="checkbox" id="pleura-pd" onchange="pleuraCalc()"><span>Peritonealdialyse</span></label>
+      <div id="pleura-light-out" aria-live="polite"></div>
+      <h3 style="font-size:.9rem;color:var(--gp);margin:16px 0 8px;">Zusatz: Albumingradient</h3>
+      <div class="gp-grid">
+        <div class="diab-field"><label for="pleura-as">Albumin im Serum</label><input type="number" id="pleura-as" step="0.1" min="0" max="80" autocomplete="off" oninput="pleuraCalc()"></div>
+        <div class="diab-field"><label for="pleura-ae">Albumin im Erguss</label><input type="number" id="pleura-ae" step="0.1" min="0" max="80" autocomplete="off" oninput="pleuraCalc()"></div>
+      </div>
+      <fieldset><legend>Einheit Albumin</legend><div class="diab-toggle-group">
+        <input type="radio" name="pleura-au" id="pleura-au-l" value="l" checked onchange="pleuraCalc()"><label for="pleura-au-l">g/l</label>
+        <input type="radio" name="pleura-au" id="pleura-au-d" value="d" onchange="pleuraCalc()"><label for="pleura-au-d">g/dl</label>
+      </div></fieldset>
+      <div id="pleura-alb-out" aria-live="polite"></div>
+    </div>
+
+    <div class="diab-card">
+      <h2>3. Milchiger Erguss: Chylothorax?</h2>
+      <div class="gp-grid">
+        <div class="diab-field"><label for="pleura-tg">Triglyzeride im Erguss</label><input type="number" id="pleura-tg" step="0.01" min="0" max="10000" autocomplete="off" oninput="pleuraCalc()"></div>
+        <div class="diab-field"><label for="pleura-ch">Cholesterin im Erguss</label><input type="number" id="pleura-ch" step="0.01" min="0" max="5000" autocomplete="off" oninput="pleuraCalc()"></div>
+      </div>
+      <fieldset><legend>Einheit</legend><div class="diab-toggle-group">
+        <input type="radio" name="pleura-lu" id="pleura-lu-d" value="d" checked onchange="pleuraCalc()"><label for="pleura-lu-d">mg/dl</label>
+        <input type="radio" name="pleura-lu" id="pleura-lu-m" value="m" onchange="pleuraCalc()"><label for="pleura-lu-m">mmol/l</label>
+      </div></fieldset>
+      <div id="pleura-lip-out" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div id="pleura-sub-vor" class="gp-sub">
+    <div class="diab-card">
+      <h2>Sicherheit</h2>
+      <div class="gp-box"><ul>
+        <li>Immer unter Ultraschall punktieren. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2, stark, Konsens</span> Ausnahme nur im Notfall. Markieren und sofort punktieren, ohne den Patienten umzulagern. <span class="gp-src gp-s-B">BTS 2023 Eingriffe, S. 47</span></li>
+        <li>Einstich direkt über dem Oberrand der Rippe, bevorzugt im „triangle of safety“ (seitliche Brustwand), nicht von hinten. <span class="gp-src gp-s-B">BTS 2023 Eingriffe, S. 48–49</span></li>
+        <li>Diagnostisch etwa 50 ml, zur Entlastung 500–1500 ml. <span class="gp-src gp-s-B">BTS 2023 Eingriffe, S. 48</span></li>
+        <li>Entlastung per Spritze oder Schwerkraft, keine Vakuumflaschen, kein Wandsog. <span class="gp-src gp-s-B">BTS 2023 Eingriffe, S. 50</span></li>
+        <li>Abbrechen bei Brustschmerz, Husten oder Sättigungsabfall. <span class="gp-src gp-s-B">BTS 2023 Eingriffe, S. 49</span></li></ul></div>
+      <div class="gp-box gp-warn"><strong>Relative Kontraindikationen</strong>Fehlende Mitarbeit, Gerinnungsstörung oder Antikoagulation, Hautinfektion an der Einstichstelle, kein Ultraschall verfügbar, keine sichere Stelle im Ultraschall. <span class="gp-src gp-s-B">BTS 2023 Eingriffe, Box 2, S. 48</span></div>
+    </div>
+    <div class="diab-card">
+      <h2>Gerinnung und Blutverdünner</h2>
+      <p class="gp-hint">Gilt für geplante Eingriffe, wenn eine Pause beschlossen wurde. Nutzen und Thromboserisiko vorher abwägen, bei Stents mit der Fachabteilung. Große prospektive Studien fehlen. <span class="gp-src gp-s-B">BTS 2023 Eingriffe, S. 46</span></p>
+      <div class="gp-tw"><table class="gp-table"><thead><tr><th>Mittel</th><th>Pause vor dem Eingriff</th></tr></thead><tbody>
+        <tr><td>Warfarin</td><td>5 Tage, INR ≤ 1,5 kontrollieren. Phenprocoumon ist in der Quelle nicht angegeben.</td></tr>
+        <tr><td>Direkte orale Antikoagulanzien (DOAK)</td><td>24–48 Stunden. Wieder beginnen: 1 Tag nach Eingriff mit niedrigem, 2–3 Tage nach Eingriff mit hohem Blutungsrisiko.</td></tr>
+        <tr><td><strong>Dabigatran bei Kreatinin-Clearance &lt; 50 ml/min</strong></td><td><strong>2 Tage</strong> auslassen bei niedrigem, <strong>4 Tage</strong> bei hohem Blutungsrisiko, dazu der Eingriffstag. (Abb. 1)</td></tr>
+        <tr><td>Clopidogrel, Prasugrel</td><td>5 Tage</td></tr>
+        <tr><td>Ticagrelor</td><td>7 Tage</td></tr>
+        <tr><td>Acetylsalicylsäure, Heparin in Prophylaxedosis</td><td>Weitergeben</td></tr>
+      </tbody></table></div>
+      <p style="margin:8px 0;"><span class="gp-src gp-s-B">BTS 2023 Eingriffe, S. 46 und Abb. 1</span></p>
+      <div class="gp-box">Gerinnungswerte sind nicht nötig, wenn keine Gerinnungsstörung bekannt ist und keine Antikoagulation besteht. <span class="gp-src gp-s-B">BTS 2023 Eingriffe, S. 47</span></div>
+      <div class="gp-box gp-miss"><strong>In der Quelle nicht angegeben</strong>Apixaban, Rivaroxaban oder Edoxaban bei stark eingeschränkter Nierenfunktion, urämische Blutungsneigung, Abstand zur Dialyse mit Heparin.</div>
+      <div class="gp-box gp-warn"><strong>Notfall</strong>Eine vollständige Korrektur ist oft nicht möglich. Nutzen, Risiko und Zeitpunkt abwägen, das Blutungsrisiko so weit wie möglich senken, bei Bedarf Hämostaseologie hinzuziehen. <span class="gp-src gp-s-B">BTS 2023 Eingriffe, S. 46</span></div>
+    </div>
+    <div class="diab-card">
+      <h2>Welche Röhrchen?</h2>
+      <div class="gp-tw"><table class="gp-table"><thead><tr><th>Untersuchung</th><th>Material</th></tr></thead><tbody>
+        <tr><td><strong>Immer:</strong> Eiweiß, LDH</td><td>2–5 ml, neutrales oder Serumröhrchen; dazu gleichzeitig Serum-Eiweiß und Serum-LDH</td></tr>
+        <tr><td><strong>Immer:</strong> Mikroskopie und Kultur</td><td>5 ml, steriles Gefäß</td></tr>
+        <tr><td><strong>Immer:</strong> Zytologie, Zelldifferenzierung</td><td>mindestens 25 ml, möglichst 50 ml <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2</span>; bei Verzögerung kühlen</td></tr>
+        <tr><td><strong>Immer:</strong> Glukose</td><td>1–2 ml, Fluorid-Röhrchen</td></tr>
+        <tr><td>Bei Verdacht auf Infektion: Blutkulturflaschen</td><td>je 5–10 ml aerob und anaerob; bei wenig Material 2–5 ml, dann Vorrang vor dem sterilen Gefäß <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2</span></td></tr>
+        <tr><td>Bei Verdacht auf Infektion, nicht eitrig: pH</td><td>0,5–1 ml, heparinisierte Blutgasspritze, luftfrei verschließen, sofort messen</td></tr>
+        <tr><td>Bei Verdacht auf Tuberkulose</td><td>5 ml, säurefeste Stäbchen und Kultur</td></tr>
+        <tr><td>Milchig</td><td>Triglyzeride und Cholesterin</td></tr>
+        <tr><td>Verdacht auf Hämatothorax</td><td>Hämatokrit im Erguss, 1–2 ml, EDTA-Röhrchen</td></tr>
+      </tbody></table></div>
+      <p style="margin:8px 0 0;">Ohne eigene Marke: <span class="gp-src gp-s-B">BTS 2023 Eingriffe, Tab. 2, S. 50</span></p>
+      <div class="gp-box gp-warn" style="margin-top:10px;"><strong>Fehler beim pH</strong>Lokalanästhetikum oder Heparin in der Spritze senken den pH. Verzögerung oder Luft erhöhen ihn. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 3, Good Practice Point</span></div>
+    </div>
+  </div>
+
+  <div id="pleura-sub-urs" class="gp-sub">
+    <div class="diab-card">
+      <h2>Häufige und seltenere Ursachen</h2>
+      <div class="gp-tw"><table class="gp-table"><thead><tr><th></th><th>Transsudat</th><th>Exsudat</th></tr></thead><tbody>
+        <tr><td><strong>Häufig</strong></td><td>Herzinsuffizienz, Leberzirrhose, Hypoalbuminämie, nephrotisches Syndrom</td><td>Malignom, Pleurainfektion, Lungenembolie, autoimmune Pleuritis</td></tr>
+        <tr><td><strong>Seltener</strong></td><td>Mitralstenose, <strong>Peritonealdialyse</strong>, Hypothyreose, konstriktive Perikarditis</td><td>Medikamente, Lymphabflussstörung, Meigs-Syndrom, nach Bypass-Operation, gutartiger Asbesterguss</td></tr>
+        <tr><td><strong>Beidseitig</strong></td><td colspan="2">Herzinsuffizienz, Hypoalbuminämie, <strong>Nierenversagen</strong>, Leberversagen, systemischer Lupus und andere Autoimmunkrankheiten, ausgedehntes Malignom, beidseitige Lungenembolie</td></tr>
+        <tr><td><strong>Lymphozytär</strong></td><td colspan="2">Malignom, Tuberkulose, Lymphom, Herzinsuffizienz, nach Bypass-Operation, rheumatoide Arthritis, Chylothorax, Yellow-Nail-Syndrom</td></tr>
+      </tbody></table></div>
+      <p style="margin:8px 0;"><span class="gp-src gp-s-B">BTS 2023 Anhang 1, Tab. 2–4, S. 3–4</span></p>
+      <p class="gp-hint">Das nephrotische Syndrom steht in der Quelle sowohl unter „häufig“ als auch unter „seltener“.</p>
+      <div class="gp-box"><strong>Weiter abklären</strong><ul>
+        <li>Verdacht auf Herzinsuffizienz bei einseitigem Erguss: NT-proBNP im Serum erwägen <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2, bedingt</span>, aber nicht als alleinigen Beleg verwenden. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2, Good Practice Point</span> Grenzwerte bei CKD oder Dialyse: nicht angegeben.</li>
+        <li>Verdacht auf Malignom: Zytologie. Eine negative Zytologie schließt es nicht aus, dann weiter abklären. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2, bedingt</span></li>
+        <li>Außer bei Pleurainfektion: CT des Thorax mit Kontrastmittel. <span class="gp-src gp-s-B">BTS 2023 Anhang 1, S. 2</span></li>
+        <li>Verdacht auf Tuberkulose: Gewebe für Kultur und Resistenzprüfung bevorzugen. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2, stark, Konsens</span></li></ul></div>
+      <div class="gp-box"><strong>💧 Peritonealdialyse</strong>Verdacht auf Leck zwischen Bauch- und Brusthöhle: Glukose in Erguss und Serum vergleichen. <a href="pd.html#troubleshooting" onclick="window.pdHandover&&window.pdHandover()" style="color:var(--gp);font-weight:700;">Rechner im PD-Tool, Troubleshooting, „Luftnot, Pleuraerguss“</a></div>
+    </div>
+  </div>
+
+  <div id="pleura-sub-info" class="gp-sub">
+    <div class="diab-card">
+      <h2>Quellen</h2>
+      <div class="gp-box"><ul>
+        <li><span class="gp-src gp-s-B">BTS 2023 Leitlinie</span> Roberts ME et al., BTS Guideline for Pleural Disease, Thorax 2023, <a href="https://doi.org/10.1136/thorax-2022-219784" target="_blank" rel="noopener">doi:10.1136/thorax-2022-219784</a>. „Anhang 1“ sind die zugehörigen Entscheidungspfade.</li>
+        <li><span class="gp-src gp-s-B">BTS 2023 Eingriffe</span> Asciak R et al., BTS Clinical Statement on Pleural Procedures, Thorax 2023;78(Suppl 3):43–68, <a href="https://doi.org/10.1136/thorax-2022-219371" target="_blank" rel="noopener">doi:10.1136/thorax-2022-219371</a>. Ohne Empfehlungsgrade.</li>
+        <li><span class="gp-src gp-s-S">Roth 1990</span> Chest 1990, <a href="https://doi.org/10.1378/chest.98.3.546" target="_blank" rel="noopener">doi:10.1378/chest.98.3.546</a>, laut PubMed-Zusammenfassung.</li>
+        <li><span class="gp-src gp-s-S">Corbett 2014</span> Hemodial Int 2014, <a href="https://doi.org/10.1111/hdi.12130" target="_blank" rel="noopener">doi:10.1111/hdi.12130</a>, laut PubMed-Zusammenfassung.</li></ul></div>
+      <div class="gp-box gp-miss"><strong>Nicht zugänglich</strong>Europäische Leitlinien zu Pleurainfektion und Pleuraerguss (European Respiratory Society, 2023 und 2024): Volltexte nicht einsehbar, daher nicht verwendet.</div>
+      <div class="gp-box"><strong>Grade der BTS</strong>Stark oder bedingt, „Konsens“ bedeutet: ohne ausreichende Evidenz, durch die Leitliniengruppe beschlossen. Good Practice Points sind Hinweise für die Praxis ohne Grad.</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var U = window.gpUtil, el = U.el, num = U.num, rad = U.rad, chk = U.chk, de = U.de, box = U.box, miss = U.miss;
+  var DRAIN = 'Thoraxdrainage, wenn im Ultraschall genug Flüssigkeit sicher erreichbar ist.';
+  var SIZE = ' Zuerst dünne Drainage, höchstens 14 French. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 3, bedingt, Konsens</span>';
+  var WATCH = ' Klinisch regelmäßig kontrollieren und bei ausbleibender Besserung erneut punktieren. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 3, Good Practice Point; Anhang 1, S. 5</span>';
+
+  function infekt(){
+    var a = rad('pleura-a'), i = rad('pleura-i'), ph = num('pleura-ph'), ldh = num('pleura-ldh'), g = num('pleura-glu'), mg = rad('pleura-gu') === 'd', out = '';
+    if (a === 'e') return box('gp-stop', 'Empyem: drainieren', 'Makroskopisch eitriger Erguss beweist die Pleurainfektion und muss drainiert werden. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 19</span> Der pH wird dafür nicht gebraucht.' + SIZE) +
+      box('', 'Prognose', 'RAPID-Score erwägen (Harnstoff, Alter, Eiter, Infektionsort, Albumin). <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2, bedingt; Tab. 18, S. 19</span>');
+    if (a === 'b') out += box('gp-warn', 'Blutiger Erguss', 'Bei Verdacht auf Hämatothorax Hämatokrit im Erguss bestimmen. <span class="gp-src gp-s-B">BTS 2023 Anhang 1, S. 2</span> Mehr als 50 % des Hämatokrits im Blut sprechen für einen Hämatothorax. <span class="gp-src gp-s-B">BTS 2023 Eingriffe, Tab. 2, S. 50</span>');
+    if (ph !== null && (ph < 6 || ph > 8)) return out + box('gp-warn', 'pH prüfen', 'Der Wert ' + de(ph, 2) + ' ist unplausibel. Bitte Eingabe kontrollieren.');
+    var m = []; if (!a) m.push('Aussehen'); if (!i) m.push('Verdacht auf Infektion ja oder nein');
+    if (m.length) return out + miss(m);
+    if (i === 'n') {
+      if (ph !== null && ph <= 7.2) out += box('gp-warn', 'pH ≤ 7,2 ohne Infektionsverdacht', 'Infektion noch einmal prüfen. Ein niedriger pH kommt auch bei rheumatoidem Erguss und fortgeschrittenem Malignom vor. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 3, Good Practice Point</span>');
+      return out + box('', 'Kein Verdacht auf Infektion', 'Die pH-Regeln gelten nur bei parapneumonischem Erguss oder Verdacht auf Pleurainfektion. Weiter mit Schritt 2.');
+    }
+    if (ph === null) {
+      out += box('gp-warn', 'pH sofort messen', 'Bei Verdacht auf Pleurainfektion und nicht eitrigem Erguss. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2, stark, Konsens</span>');
+      if (g === null) return out + miss(['pH, ersatzweise Glukose im Erguss']);
+      if (mg) return out + box('gp-miss', 'Glukose bitte in mmol/l', 'Die Ersatzgrenze ist nur in mmol/l angegeben (&lt; 3,3). Es wird nicht still umgerechnet.');
+      return out + (g < 3.3 ? box('gp-stop', 'Ersatzkriterium erfüllt: Glukose ' + de(g,1) + ' mmol/l', 'Unter 3,3 mmol/l ist ein komplizierter Erguss oder eine Pleurainfektion sehr wahrscheinlich. Je nach klinischem Bild Drainage. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 3, stark, Konsens</span>' + SIZE)
+        : box('', 'Glukose ' + de(g,1) + ' mmol/l', 'Nicht unter 3,3 mmol/l. Ob das eine Infektion ausschließt, ist in der Leitlinie nicht angegeben. pH nachholen.'));
+    }
+    var sept = chk('pleura-z-s');
+    if (ph <= 7.2) return out + box('gp-stop', 'pH ' + de(ph,2) + ': hohes Risiko', DRAIN + ' <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2, stark, Konsens</span>' + SIZE) +
+      box('', 'Daran denken', 'Rheumatoider Erguss und fortgeschrittenes Malignom können ebenfalls einen niedrigen pH haben. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 3, Good Practice Point</span>');
+    if (ph >= 7.4) return out + box('gp-ok', 'pH ' + de(ph,2) + ': niedriges Risiko', 'Keine sofortige Drainage. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 3, stark, Konsens</span>' + WATCH) +
+      (sept ? box('gp-warn', 'Septen im Ultraschall', 'Auch bei pH über 7,4 eine Drainage erwägen. <span class="gp-src gp-s-B">BTS 2023 Anhang 1, S. 5, Fußnote</span>') : '');
+    /* 7,2 < pH < 7,4 */
+    out += box('gp-warn', 'pH ' + de(ph,2) + ': mittleres Risiko', 'Entscheidend ist jetzt die LDH im Erguss. <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2–3, stark, Konsens</span>');
+    if (ldh === null) return out + miss(['LDH im Erguss']);
+    if (ldh < 900) return out + box('gp-ok', 'LDH ' + de(ldh,0) + ' U/l: unter 900', 'Keine sofortige Drainage. <span class="gp-src gp-s-B">BTS 2023 Anhang 1, S. 5</span>' + WATCH);
+    var z = [], lowg = g !== null && (mg ? g <= 72 : g <= 4);
+    if (chk('pleura-z-f')) z.push('anhaltendes Fieber'); if (chk('pleura-z-v')) z.push('großes Volumen');
+    if (lowg) z.push('niedrige Glukose (≤ 4,0 mmol/l bzw. 72 mg/dl)'); if (chk('pleura-z-k')) z.push('Kontrastmittelanreicherung der Pleura'); if (sept) z.push('Septen');
+    out += box('gp-stop', 'LDH ' + de(ldh,0) + ' U/l: Drainage erwägen', (z.length ? '<strong>Dafür sprechen zusätzlich:</strong> ' + z.join(', ') + '.' : 'Besonders bei anhaltendem Fieber, großem Volumen, niedriger Glukose, Kontrastmittelanreicherung oder Septen. Davon ist nichts angegeben.') + ' <span class="gp-src gp-s-B">BTS 2023 Leitlinie, S. 2–3, stark, Konsens</span>' + SIZE);
+    if (ldh === 900) out += box('gp-conf', 'Genau 900', 'Der Leitlinientext nennt „über 900“ (S. 3), der Entscheidungspfad „ab 900“ (Anhang 1, S. 5). <span class="gp-src gp-s-B">BTS 2023</span>');
+    if (g === null) out += miss(['Glukose im Erguss als Zusatzkriterium']);
+    return out;
+  }
+
+  function light(){
+    var pe = num('pleura-pe'), ps = num('pleura-ps'), l = num('pleura-ldh'), ls = num('pleura-ls'), ln = num('pleura-ln'), rows = [], m = [], hit = 0, done = 0;
+    function row(n, v, g, d){ var y = v > g; done++; if (y) hit++; rows.push('<tr><td>' + n + '</td><td>' + de(v, d) + '</td><td>' + (y ? '<strong>erfüllt</strong>' : 'nicht erfüllt') + '</td></tr>'); }
+    if (pe !== null && ps) row('Eiweiß Erguss ÷ Serum &gt; 0,5', pe / ps, 0.5, 2); else { if (pe === null) m.push('Eiweiß im Erguss'); if (!ps) m.push('Eiweiß im Serum'); }
+    if (l === null) m.push('LDH im Erguss (Schritt 1)');
+    if (l !== null && ls) row('LDH Erguss ÷ Serum &gt; 0,6', l / ls, 0.6, 2); else if (!ls) m.push('LDH im Serum');
+    if (l !== null && ln) row('LDH Erguss ÷ obere Normgrenze &gt; 2/3 (0,67)', l / ln, 2 / 3, 2); else if (!ln) m.push('obere Normgrenze der LDH');
+    var out = '', res = hit ? 'ex' : done === 3 ? 'trans' : null;
+    if (pe !== null && ps && pe / ps > 1.2) out += box('gp-warn', 'Einheiten prüfen', 'Das Eiweiß im Erguss ist deutlich höher als im Serum. Vermutlich sind g/l und g/dl gemischt.');
+    if (done) out += '<div class="gp-tw" style="margin-bottom:8px;"><table class="gp-table"><thead><tr><th>Kriterium</th><th>Wert</th><th></th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+    if (res === 'ex') out += '<div class="gp-box gp-warn"><div class="gp-big">Exsudat</div>' + hit + ' von ' + done + ' prüfbaren Kriterien erfüllt, eines genügt. <span class="gp-src gp-s-B">BTS 2023 Anhang 1, Tab. 1, S. 3</span></div>';
+    else if (res === 'trans') out += '<div class="gp-box gp-ok"><div class="gp-big">Transsudat</div>Keines der drei Kriterien erfüllt. <span class="gp-src gp-s-B">BTS 2023 Anhang 1, Tab. 1, S. 3</span></div>';
+    else if (done) out += box('gp-miss', 'Noch nicht entscheidbar', 'Bisher ist kein Kriterium erfüllt. Für „Transsudat“ müssen alle drei geprüft sein.');
+    if (m.length) out += miss(m);
+    if (chk('pleura-hd')) out += box('gp-warn', 'Hämodialyse', 'Light-Kriterien haben hier nur begrenzten Wert (22 Punktionen, kleine Fallserie). Dort auch eine schwere Blutung nach Punktion. <span class="gp-src gp-s-S">Corbett 2014, nur Zusammenfassung</span>');
+    if (chk('pleura-pd')) out += box('gp-warn', 'Peritonealdialyse', 'An ein Leck zwischen Bauch- und Brusthöhle denken. <a href="pd.html#troubleshooting" onclick="window.pdHandover&amp;&amp;window.pdHandover()" style="color:var(--gp);font-weight:700;">Glukose-Rechner im PD-Tool</a>. Peritonealdialyse ist als seltenere Ursache eines Transsudats gelistet. <span class="gp-src gp-s-B">BTS 2023 Anhang 1, Tab. 2, S. 3</span>');
+    el('pleura-light-out').innerHTML = out;
+    return res;
+  }
+
+  function albumin(res){
+    var s = num('pleura-as'), e = num('pleura-ae'), l = rad('pleura-au') !== 'd';
+    if (s === null && e === null) return box('', 'Optional', 'Nützlich, wenn die Light-Kriterien „Exsudat“ ergeben, klinisch aber ein Transsudat wahrscheinlich ist. Die BTS-Leitlinie nennt diesen Gradienten nicht. <span class="gp-src gp-s-S">Roth 1990, nur Zusammenfassung</span>');
+    if (s === null || e === null) return miss([s === null ? 'Albumin im Serum' : 'Albumin im Erguss']);
+    if (s > (l ? 80 : 8) || (l && s < 8)) return box('gp-warn', 'Einheit prüfen', 'Das Serum-Albumin passt nicht zur gewählten Einheit.');
+    var d = Math.round((s - e) * 100) / 100, t = d > (l ? 12 : 1.2), u = l ? ' g/l' : ' g/dl';
+    return box(t ? 'gp-ok' : 'gp-warn', 'Gradient ' + de(d, l ? 1 : 2) + u + ': spricht für ' + (t ? 'Transsudat' : 'Exsudat'), 'Grenze: Serum minus Erguss über 1,2 g/dl (= 12 g/l) spricht für ein Transsudat. Studie mit 59 Patienten, keine Leitlinie. <span class="gp-src gp-s-S">Roth 1990, nur Zusammenfassung</span>' +
+      (res && (res === 'trans') !== t ? '<br><strong>Widerspruch zu den Light-Kriterien:</strong> klinisch entscheiden.' : ''));
+  }
+
+  function lipide(){
+    var t = num('pleura-tg'), c = num('pleura-ch'), d = rad('pleura-lu') !== 'm', out = '';
+    if (t === null && c === null) return box('', rad('pleura-a') === 'm' ? 'Milchiger Erguss' : 'Nur bei milchigem Erguss nötig', 'Triglyzeride und Cholesterin im Erguss bestimmen. <span class="gp-src gp-s-B">BTS 2023 Anhang 1, S. 2</span>');
+    if (t !== null) out += t > (d ? 110 : 1.24) ? box('gp-warn', 'Triglyzeride hoch: spricht für Chylothorax', 'Grenze &gt; 110 mg/dl (1,24 mmol/l). Dazu passen niedriges Cholesterin und Chylomikronen. Ursachen: Trauma oder Thoraxchirurgie, Lymphom, Metastasen, seltener Zirrhose oder Verschluss zentraler Venen. <span class="gp-src gp-s-B">BTS 2023 Anhang 1, Tab. 5–6, S. 4</span>')
+      : box('', 'Triglyzeride nicht erhöht', 'Nicht über 110 mg/dl (1,24 mmol/l). <span class="gp-src gp-s-B">BTS 2023 Anhang 1, Tab. 5, S. 4</span>');
+    if (c !== null) out += c > (d ? 200 : 5.18) ? box('gp-warn', 'Cholesterin hoch: spricht für Pseudochylothorax', 'Grenze &gt; 200 mg/dl (5,18 mmol/l). Dazu passen niedrige Triglyzeride und Cholesterinkristalle. Ursachen: Tuberkulose, rheumatoide Arthritis. <span class="gp-src gp-s-B">BTS 2023 Anhang 1, Tab. 5–6, S. 4</span>')
+      : box('', 'Cholesterin nicht erhöht', 'Nicht über 200 mg/dl (5,18 mmol/l). <span class="gp-src gp-s-B">BTS 2023 Anhang 1, Tab. 5, S. 4</span>');
+    var m = []; if (t === null) m.push('Triglyzeride'); if (c === null) m.push('Cholesterin');
+    return out + (m.length ? miss(m) : '');
+  }
+
+  window.pleuraCalc = function(){
+    el('pleura-inf-out').innerHTML = infekt();
+    el('pleura-alb-out').innerHTML = albumin(light());
+    el('pleura-lip-out').innerHTML = lipide();
+  };
+
+  /* Dialysestatus aus dem CKD-Tab, nur wenn er sich dort geändert hat */
+  var last = 'praedialysis';
+  window.pleuraAutoImport = function(){
+    var d = el('dialysis_status');
+    if (d && d.value !== last) { last = d.value; el('pleura-hd').checked = last === 'haemodialysis'; el('pleura-pd').checked = last === 'peritoneal'; }
+    window.pleuraCalc();
+  };
+  window.pleuraCalc();
+})();
+</script>
+</div><!-- end tab-pleura -->
+
 
 <div class="shared-footer">
   ⚕️ Nur zur ärztlichen Unterstützung — kein Ersatz für klinisches Urteil &bull;
@@ -20223,7 +20973,7 @@ function clearCKD() {
 
 // Werte in ALLEN Tabs leeren — für Patientenwechsel
 function clearAllTabs() {
-  if (!confirm('Werte UND Medikamenten-Häkchen in ALLEN Tabs (CKD, Anämie/Ca-P, Diabetes, Lipid, Hypertonie, Gicht, Medikationscheck, AKI, VHF, Antikoag) leeren?\n\nKomplett-Reset für neuen Patienten.')) return;
+  if (!confirm('Werte UND Medikamenten-Häkchen in ALLEN Tabs (CKD, Anämie/Ca-P, Diabetes, Lipid, Hypertonie, Gicht, Medikationscheck, AKI, VHF, Antikoag, GI-Blutung, Pleurapunktion) leeren?\n\nKomplett-Reset für neuen Patienten.')) return;
 
   // 1. CKD
   clearCKD();
@@ -20237,6 +20987,9 @@ function clearAllTabs() {
   if (mbdDial) mbdDial.selectedIndex = 0;
   const mbdPanel = document.getElementById('mbd2-panel');
   if (mbdPanel) mbdPanel.innerHTML = '<div class="mbd-placeholder">Bitte Labordaten eingeben und Berechnung starten.</div>';
+
+  // 2b. GI-Blutung / iFOBT und Pleurapunktion
+  if (typeof window.gpReset === 'function') window.gpReset();
 
   // 3. Diabetes
   ['diab-hba1c','diab-age','diab-weight','diab-egfr','diab-uacr','diab-bp-sys','diab-bp-dia'].forEach(id => {
@@ -20329,7 +21082,8 @@ window.clearAllTabs = clearAllTabs;
         window.medcheckAutoImport, window.hiAutoImport, window.abxAutoImport,
         window.hwiAutoImport, window.sdAutoImport, window.elekAutoImport,
         window.gnAutoImport, window.nsAutoImport, window.tmaAutoImport,
-        window.ckmAutoImport, window.pdLinkAutoImport
+        window.ckmAutoImport, window.pdLinkAutoImport,
+        window.gibAutoImport, window.pleuraAutoImport
       ];
       fns.forEach(function(fn){ if (typeof fn === 'function') { try { fn(); } catch(e){} } });
     }, 600);
@@ -20460,6 +21214,10 @@ function switchToolTab(tabName) {
   if (tabName === 'ckm' && window.ckmAutoImport) { window.ckmAutoImport(); }
   document.getElementById('tab-cvrisk').style.display = tabName === 'cvrisk' ? 'block' : 'none';
   if (tabName === 'cvrisk' && window.cvrAutoImport) { window.cvrAutoImport(); }
+  document.getElementById('tab-gib').style.display = tabName === 'gib' ? 'block' : 'none';
+  if (tabName === 'gib' && window.gibAutoImport) { window.gibAutoImport(); }
+  document.getElementById('tab-pleura').style.display = tabName === 'pleura' ? 'block' : 'none';
+  if (tabName === 'pleura' && window.pleuraAutoImport) { window.pleuraAutoImport(); }
 }
 
 // ============================================================

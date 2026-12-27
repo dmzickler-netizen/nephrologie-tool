@@ -33,3 +33,6 @@ Dienstplan_*.xlsx
 
 # PD-Leitlinien und Werte-Datei — Verlagsmaterial, NIEMALS ins öffentliche Repo
 /PD/
+
+# Leitlinien und Werte-Datei GI-Blutung / Eisen und iFOBT / Pleura — Verlagsmaterial, NIEMALS ins öffentliche Repo
+/GI-Eisen-Pleura/
