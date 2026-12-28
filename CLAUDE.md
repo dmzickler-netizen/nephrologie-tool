@@ -407,10 +407,12 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 
 - ✅ **Sepsis-Tab** in crit-care.html auf SSC 2026 umgestellt (Crit Care Med 2026;54(4):725–812; PDF lokal in `Leitlinien/`, nicht im Repo). Klassen `sep-src` (Beleg) und `sep-na` (nicht in der Leitlinie angegeben). Volumenrechner: BMI > 30 → adjustiertes Gewicht.
 - ⬜ **Sepsis: Verlagskorrektur prüfen** (10.1007/s00134-026-08410-9, zur Parallelausgabe in Intensive Care Med; Springer war am 28.12.2026 nicht erreichbar)
+- ✅ **Reanimations-Tab** in crit-care.html auf ERC/ESICM 2025 umgestellt (Resuscitation 2025;215:110809 mit Korrektur 2026;228:111315; PDF lokal in `Leitlinien/`). Klassen `ca-src` und `ca-na`. Prognoserechner nach Abb. 5, NULL-PLEASE auf 0–14 Punkte korrigiert.
+- ⬜ **CAHP-Score** entfernt (falsche Grenzen, Formel ohne Quelle). Neu bauen nur mit der Originalarbeit (Maupain, Eur Heart J 2016;37:3222).
 - ⬜ **NEWS2-Rechner** im Sepsis-Tab: Quelle mit Punktwerten fehlt
 - ⬜ **ARDS-Tab** in crit-care.html
 - ⬜ **Glomerulonephritis / ANCA-Vaskulitis** — KDIGO 2024 Leitlinie vorhanden
-- ⬜ **Überholte Leitlinien einarbeiten** (im Tool mit gelbem Hinweis markiert, Klasse `leitlinien-stand`): ERC/ESICM 2025 (Reanimation), ESC/EACTS Herzklappen 2025, ESC Vorhofflimmern 2024, ESC CCS 2024 und ESC CVD/CKD 2026 (Antiaggregation), KDIGO IgAN 2025 und Lupus 2024 (GN)
+- ⬜ **Überholte Leitlinien einarbeiten** (im Tool mit gelbem Hinweis markiert, Klasse `leitlinien-stand`): ESC/EACTS Herzklappen 2025, ESC Vorhofflimmern 2024, ESC CCS 2024 und ESC CVD/CKD 2026 (Antiaggregation), KDIGO IgAN 2025 und Lupus 2024 (GN)
 - ⬜ **Druckansicht** verbessern (aktuell nur CKD-Arztbrief print-optimiert)
 - ⬜ Navigation/Links zwischen index.html und crit-care.html
 - ✅ **pd.html Etappe 3:** Katheteranlage und Andialyse

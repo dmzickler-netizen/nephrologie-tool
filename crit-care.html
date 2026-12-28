@@ -10680,7 +10680,21 @@ window.toxCalcGaps = function() {
 .ca-score-val{font-size:2.2rem;font-weight:800;color:#b71c1c;}
 .ca-score-label{font-size:.8rem;color:#78909c;margin-top:2px;}
 
+.ca-src{display:block;font-size:.72rem;color:#1565c0;font-weight:500;line-height:1.4;margin-top:3px;}
+.ca-na{display:block;font-size:.72rem;color:#8d6e63;font-style:italic;font-weight:400;line-height:1.4;margin-top:3px;}
+.ca-list{font-size:.85rem;line-height:1.6;margin-left:18px;}
+.ca-list li{margin-bottom:5px;}
+.ca-table td{vertical-align:top;line-height:1.5;}
+.ca-prog-row{display:grid;grid-template-columns:1fr 170px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:.85rem;line-height:1.5;}
+.ca-prog-row select{width:100%;padding:8px 10px;border:1.5px solid #cfd8dc;border-radius:8px;font-size:.85rem;font-family:inherit;background:#fafafa;}
 @media(max-width:500px){
+  .ca-prog-row{grid-template-columns:1fr;gap:6px;}
+  .ca-toggle{align-self:flex-start;}
+  .ca-table thead{display:none;}
+  .ca-table,.ca-table tbody,.ca-table tr,.ca-table td{display:block;}
+  .ca-table tr{border-bottom:1px solid #eee;padding:7px 0;}
+  .ca-table td{border-bottom:none;padding:2px 4px;}
+  .ca-table td:first-child{font-weight:700;color:#b71c1c;}
   .ca-tab-nav{overflow-x:auto;-webkit-overflow-scrolling:touch;}
   .ca-tab-btn{padding:8px 12px;font-size:.8rem;white-space:nowrap;}
   .ca-form-row{flex-direction:column;align-items:stretch;}
@@ -10692,7 +10706,7 @@ window.toxCalcGaps = function() {
 
   <!-- Sub-Tab-Navigation -->
   <div class="ca-tab-nav">
-    <button class="ca-tab-btn active" onclick="caShowTab('workup',this)">🔍 Workup</button>
+    <button class="ca-tab-btn active" onclick="caShowTab('workup',this)">🔍 Diagnostik</button>
     <button class="ca-tab-btn" onclick="caShowTab('therapie',this)">💊 Therapie</button>
     <button class="ca-tab-btn" onclick="caShowTab('prognose',this)">📊 Prognose</button>
   </div>
@@ -10700,68 +10714,32 @@ window.toxCalcGaps = function() {
   <!-- ══ WORKUP ══ -->
   <div id="ca-workup" class="ca-tab active">
 
-    <!-- Initialer Rhythmus -->
-    <div class="leitlinien-stand" style="margin:10px 0 14px;padding:10px 12px;background:#fff8e1;border-left:4px solid #f9a825;border-radius:6px;font-size:.82rem;line-height:1.5;color:#4e342e;"><strong>Neuere Leitlinie erschienen, hier noch nicht eingearbeitet:</strong> ERC/ESICM Postreanimationsbehandlung <a href="https://doi.org/10.1007/s00134-025-08117-3" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2025</a> (hier 2021 und AHA 2020). Temperatur, Koronarangiographie und Prognosestellung vor der Anwendung dort prüfen.</div>
-    <div class="ca-card">
-      <div class="ca-card-head"><span class="ca-card-icon">⚡</span><span class="ca-card-title">Initialer Rhythmus & Koronarangiografie-Indikation</span></div>
-      <div class="ca-card-body">
-        <div class="ca-form-row">
-          <span class="ca-form-label">Initialer Rhythmus</span>
-          <div class="ca-toggle">
-            <input type="radio" name="ca-rhythm" id="ca-rhythm-shock" value="shockable" checked onchange="caEvalWorkup()">
-            <label for="ca-rhythm-shock">VF / pVT</label>
-            <input type="radio" name="ca-rhythm" id="ca-rhythm-nonshock" value="nonshockable" onchange="caEvalWorkup()">
-            <label for="ca-rhythm-nonshock">Asystolie / PEA</label>
-          </div>
-        </div>
-        <div class="ca-form-row">
-          <span class="ca-form-label">ST-Hebung im EKG</span>
-          <div class="ca-toggle">
-            <input type="radio" name="ca-stemi" id="ca-stemi-yes" value="yes" onchange="caEvalWorkup()">
-            <label for="ca-stemi-yes">STEMI</label>
-            <input type="radio" name="ca-stemi" id="ca-stemi-no" value="no" checked onchange="caEvalWorkup()">
-            <label for="ca-stemi-no">Kein STEMI</label>
-          </div>
-        </div>
-        <div class="ca-form-row">
-          <span class="ca-form-label">Offensichtliche nicht-kardiale Ursache</span>
-          <div class="ca-toggle">
-            <input type="radio" name="ca-noncardiac" id="ca-nc-yes" value="yes" onchange="caEvalWorkup()">
-            <label for="ca-nc-yes">Ja</label>
-            <input type="radio" name="ca-noncardiac" id="ca-nc-no" value="no" checked onchange="caEvalWorkup()">
-            <label for="ca-nc-no">Nein</label>
-          </div>
-        </div>
+    <!-- Stand -->
+    <div style="margin:10px 0 14px;padding:10px 12px;background:#e3f2fd;border-left:4px solid #1565c0;border-radius:6px;font-size:.82rem;line-height:1.5;color:#1a2332;"><strong>Stand: Leitlinie 2025 zur Behandlung nach Reanimation</strong>, European Resuscitation Council (ERC) und European Society of Intensive Care Medicine (ESICM), nur Erwachsene. Nolan et al., <a href="https://doi.org/10.1016/j.resuscitation.2025.110809" target="_blank" rel="noopener" style="color:#1565c0;font-weight:600;">Resuscitation 2025;215:110809</a>, mit Korrektur 2026. Gilt nach wiederhergestelltem Kreislauf (ROSC, return of spontaneous circulation), nicht für die Reanimation selbst. Blaue Zeilen nennen Grad und Seite, braune Zeilen kennzeichnen Angaben, die nicht aus dieser Leitlinie stammen.</div>
 
+    <!-- Koronarangiographie oder CT -->
+    <div class="ca-card">
+      <div class="ca-card-head"><span class="ca-card-icon">⚡</span><span class="ca-card-title">Zuerst Herzkatheter oder CT?</span></div>
+      <div class="ca-card-body">
+        <div class="ca-form-row"><span class="ca-form-label">ST-Hebung im EKG</span><div class="ca-toggle"><input type="radio" name="ca-stemi" id="ca-stemi-yes" value="yes" onchange="caEvalWorkup()"><label for="ca-stemi-yes">Ja</label><input type="radio" name="ca-stemi" id="ca-stemi-no" value="no" onchange="caEvalWorkup()"><label for="ca-stemi-no">Nein</label></div></div>
+        <div class="ca-form-row"><span class="ca-form-label">Instabil (Kreislauf oder Rhythmus) oder anderer starker Verdacht auf Koronarverschluss</span><div class="ca-toggle"><input type="radio" name="ca-instab" id="ca-instab-yes" value="yes" onchange="caEvalWorkup()"><label for="ca-instab-yes">Ja</label><input type="radio" name="ca-instab" id="ca-instab-no" value="no" onchange="caEvalWorkup()"><label for="ca-instab-no">Nein</label></div></div>
+        <div class="ca-form-row"><span class="ca-form-label">Hinweis auf nicht-kardiale Ursache vor dem Stillstand</span><div class="ca-toggle"><input type="radio" name="ca-noncardiac" id="ca-noncardiac-yes" value="yes" onchange="caEvalWorkup()"><label for="ca-noncardiac-yes">Ja</label><input type="radio" name="ca-noncardiac" id="ca-noncardiac-no" value="no" onchange="caEvalWorkup()"><label for="ca-noncardiac-no">Nein</label></div></div>
+        <div class="ca-info">Hinweise auf eine nicht-kardiale Ursache: Kopfschmerz, Krampfanfall, neurologischer Ausfall, Atemnot oder Hypoxämie bei bekannter Lungenkrankheit, Bauchschmerz. <span class="ca-src">ERC/ESICM 2025 · S. 4</span></div>
         <div id="ca-koro-result"></div>
       </div>
     </div>
 
-    <!-- CT-Indikation -->
+    <!-- CT -->
     <div class="ca-card">
-      <div class="ca-card-head"><span class="ca-card-icon">🖥️</span><span class="ca-card-title">CT-Diagnostik</span></div>
+      <div class="ca-card-head"><span class="ca-card-icon">🖥️</span><span class="ca-card-title">CT vom Kopf bis zum Becken</span></div>
       <div class="ca-card-body">
-        <p style="font-size:.85rem;line-height:1.6;color:#37474f;margin-bottom:12px;">
-          CT-Kopf und/oder CT-Thorax nach ROSC — Indikation je nach klinischem Kontext:
-        </p>
-        <div class="ca-section">
-          <div class="ca-section-title">CT-Kopf (cCT)</div>
-          <ul style="font-size:.85rem;line-height:1.6;margin-left:18px;">
-            <li>Unklare Ursache des Kreislaufstillstands</li>
-            <li>Non-shockable Rhythmus (Asystolie/PEA) ohne STEMI</li>
-            <li>V.a. intrakranielle Blutung / Stroke (Anamnese, Klinik)</li>
-            <li>Kein Trauma-CT vorab bei Sturzanamnese</li>
-          </ul>
-        </div>
-        <div class="ca-section">
-          <div class="ca-section-title">CT-Thorax/Angio (CTA)</div>
-          <ul style="font-size:.85rem;line-height:1.6;margin-left:18px;">
-            <li>V.a. Lungenarterienembolie (PEA, RV-Dilatation im Echo)</li>
-            <li>V.a. Aortendissektion (Blutdruck-Seitendifferenz, Perikarderguss)</li>
-            <li>Kein STEMI + keine Koronar-Indikation → CT-Koro als Alternative erwägen</li>
-          </ul>
-        </div>
-        <div class="ca-info">💡 Bei STEMI → sofort Koro, CT verzögert nur. CT vor Koro nur bei klinischem V.a. nicht-kardiale Ursache (SAB, LAE, Dissektion).</div>
+        <ul class="ca-list">
+          <li><b>Umfang:</b> Kopf, Hals, Thorax, Abdomen, Becken und Lungenarterien, zweiphasig mit Kontrastmittel <span class="ca-src">ERC/ESICM 2025 · ohne Grad · S. 4, 10</span></li>
+          <li><b>Zuerst CT:</b> bei bewusstlosen Patienten ohne ST-Hebung und ohne klare Zeichen einer kardialen Ursache <span class="ca-src">ERC/ESICM 2025 · ohne Grad · S. 10</span></li>
+          <li><b>Nach der Koronarangiographie:</b> wenn sie die Ursache nicht erklärt <span class="ca-src">ERC/ESICM 2025 · ohne Grad · S. 4</span></li>
+          <li><b>Gesucht werden:</b> Lungenembolie, Hirnblutung, Schlaganfall, Aortendissektion und Reanimationsfolgen (Rippenbrüche, Pneumothorax, Leber- oder Milzriss)</li>
+          <li><b>Nutzen:</b> In einer Vorher-Nachher-Studie fand das systematische CT innerhalb von 6 h die Ursache häufiger (92 % gegenüber 75 %), ohne mehr kontrastmittelbedingte Nierenfunktionsstörungen <span class="ca-src">ERC/ESICM 2025 · Studiendaten · S. 10</span></li>
+        </ul>
       </div>
     </div>
 
@@ -10787,7 +10765,7 @@ window.toxCalcGaps = function() {
             <div class="ca-check"><input type="checkbox" id="ca-t5"><label for="ca-t5"><b>T</b>oxine / Intoxikation</label></div>
           </div>
         </div>
-        <div class="ca-info" style="margin-top:12px;">💡 Systematisch abarbeiten — häufigste Ursachen: ACS (ca. 60–70 %), LAE, primäre Arrhythmie, Hypoxie.</div>
+        <div class="ca-info" style="margin-top:12px;">Häufigste Ursache außerhalb der Klinik ist die koronare Herzkrankheit. Etwa ein Drittel hat extrakardiale Ursachen. <span class="ca-src">ERC/ESICM 2025 · S. 10, Ursachenliste S. 16</span></div>
       </div>
     </div>
 
@@ -10795,12 +10773,23 @@ window.toxCalcGaps = function() {
     <div class="ca-card">
       <div class="ca-card-head"><span class="ca-card-icon">📋</span><span class="ca-card-title">Basis-Diagnostik nach ROSC — Checkliste</span></div>
       <div class="ca-card-body">
-        <div class="ca-check"><input type="checkbox"><label>12-Kanal-EKG (STEMI? Arrhythmie?)</label></div>
+        <div class="ca-check"><input type="checkbox"><label>12-Kanal-EKG. ST-Hebungen direkt nach ROSC sind oft flüchtig: bei Ankunft in der Klinik wiederholen (S. 12)</label></div>
         <div class="ca-check"><input type="checkbox"><label>Echokardiografie / POCUS (Wandbewegungsstörung, RV-Belastung, Perikarderguss)</label></div>
-        <div class="ca-check"><input type="checkbox"><label>Labor: Troponin, Laktat, BGA (pH, pCO₂, Laktat), BB, Elektrolyte, Krea, Gerinnung, BZ, NSE baseline</label></div>
+        <div class="ca-check"><input type="checkbox"><label>Labor: Troponin, Laktat, BGA (pH, pCO₂, Laktat), BB, Elektrolyte, Kreatinin, Gerinnung, Blutzucker. Neuronenspezifische Enolase (NSE) bei 24, 48 und 72 h</label></div>
         <div class="ca-check"><input type="checkbox"><label>Rö-Thorax (Tubuslage, Pneumothorax, Stauung)</label></div>
         <div class="ca-check"><input type="checkbox"><label>Anamnese: Zeugenaussagen, Vorerkrankungen, Medikamente</label></div>
         <div class="ca-check"><input type="checkbox"><label>Reanimations-Details: No-Flow / Low-Flow-Zeit, initialer Rhythmus, Adrenalin-Gesamtdosis</label></div>
+      </div>
+    </div>
+
+    <div class="ca-card">
+      <div class="ca-card-head"><span class="ca-card-icon">🧬</span><span class="ca-card-title">Ungeklärter Kreislaufstillstand</span></div>
+      <div class="ca-card-body">
+        <ul class="ca-list">
+          <li>Toxikologie und Genetik aus dem Blut, Daten aus implantierten Geräten und Wearables auslesen</li>
+          <li>Wiederholte 12-Kanal-EKGs, durchgehendes Monitoring, Herz-MRT, Natriumkanalblocker-Test, Belastungstest</li>
+          <li>Langfristig nachsorgen, weil Rhythmusstörungen häufig wiederkehren <span class="ca-src">ERC/ESICM 2025 · ohne Grad · S. 9</span></li>
+        </ul>
       </div>
     </div>
 
@@ -10809,112 +10798,95 @@ window.toxCalcGaps = function() {
   <!-- ══ THERAPIE ══ -->
   <div id="ca-therapie" class="ca-tab">
 
-    <!-- TTM -->
     <div class="ca-card">
-      <div class="ca-card-head"><span class="ca-card-icon">🌡️</span><span class="ca-card-title">Temperaturmanagement (TTM)</span></div>
+      <div class="ca-card-head"><span class="ca-card-icon">🌡️</span><span class="ca-card-title">Temperatur: Fieber verhindern</span></div>
       <div class="ca-card-body">
-        <div class="ca-algo-box">
-          <div class="ca-algo-title">Zieltemperatur nach ERC/ESICM 2021 + TTM2-Trial</div>
-          <div class="ca-result ca-r-info">
-            <div class="ca-result-title">Ziel: Normothermie ≤ 37,5 °C für mindestens 72 h</div>
-            <div class="ca-result-text">
-              <ul>
-                <li><b>Fieber aktiv vermeiden</b> (&gt;37,7 °C) — Fieber ist assoziiert mit schlechterem neurologischem Outcome</li>
-                <li>Zielbereich: <b>32–36 °C</b> (TTM1) oder strikt <b>≤37,5 °C</b> (TTM2) — kein eindeutiger Vorteil für tiefe Hypothermie</li>
-                <li>Kühlung erwägen bei persistierendem Koma nach ROSC</li>
-                <li>Beginn so früh wie möglich, Dauer mindestens <b>24 h</b> (bei 32–36 °C) bis <b>72 h</b> Fiebervermeidung</li>
-                <li>Aufwärmrate max. <b>0,25–0,5 °C/h</b> (langsam!)</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="ca-section">
-          <div class="ca-section-title">Methoden</div>
-          <table class="ca-table">
-            <tr><th>Methode</th><th>Details</th></tr>
-            <tr><td>Intravaskulärer Katheter</td><td>Präziseste Steuerung (z.B. Arctic Sun, Thermogard)</td></tr>
-            <tr><td>Externe Kühlpads/-decken</td><td>Einfach, kostengünstig; weniger präzise</td></tr>
-            <tr><td>Kalte Infusion</td><td>30 ml/kg 4 °C NaCl — <b>NICHT prähospital</b> (RINSE-Trial: kein Benefit, mehr VF)</td></tr>
-          </table>
-        </div>
-        <div class="ca-info">⚠️ Shivering-Prophylaxe: Sedierung, ggf. Muskelrelaxation. Elektrolyte engmaschig kontrollieren (K⁺ fällt bei Kühlung).</div>
+        <div class="ca-result ca-r-info" style="margin-top:0;"><div class="ca-result-title">Ziel: höchstens 37,5 °C, solange der Patient komatös bleibt</div><span class="ca-src">ERC/ESICM 2025 · schwach · niedrige Evidenz · S. 7, 18</span></div>
+        <div style="height:12px;"></div>
+        <ul class="ca-list">
+          <li><b>Dauer: 36–72 h</b> laut Empfehlungstext. Tabelle 1 und Abbildung 2 derselben Leitlinie nennen „mindestens 72 h“. <span class="ca-src">ERC/ESICM 2025 · Good Practice Statement · S. 7, 18; abweichend S. 3, 5</span></li>
+          <li><b>Milde Hypothermie nach ROSC (32–36 °C):</b> nicht aktiv erwärmen <span class="ca-src">ERC/ESICM 2025 · Good Practice Statement · S. 7, 18</span></li>
+          <li><b>Kühlung auf 32–34 °C:</b> Kein Unterschied zur Normothermie in der Gesamtauswertung. Ob einzelne Gruppen profitieren, ist unklar <span class="ca-src">ERC/ESICM 2025 · S. 18</span></li>
+          <li><b>Verfahren:</b> Oberflächen- oder Katheterverfahren, als Gerät mit fortlaufender Temperaturmessung und Rückkopplung <span class="ca-src">ERC/ESICM 2025 · schwach · niedrig; Rückkopplung Good Practice Statement · S. 18</span></li>
+          <li><b>Prähospital:</b> keine routinemäßige Kühlung mit großen Mengen kalter Infusion <span class="ca-src">ERC/ESICM 2025 · stark dagegen · moderat · S. 18</span></li>
+          <li><b>Kältezittern:</b> mit Opioiden und Sedierung behandeln, kurzzeitige Relaxierung möglich <span class="ca-src">ERC/ESICM 2025 · S. 19, 20</span></li>
+        </ul>
       </div>
     </div>
 
-    <!-- Hämodynamik -->
     <div class="ca-card">
-      <div class="ca-card-head"><span class="ca-card-icon">❤️</span><span class="ca-card-title">Hämodynamik & Kreislaufmanagement</span></div>
+      <div class="ca-card-head"><span class="ca-card-icon">❤️</span><span class="ca-card-title">Kreislauf</span></div>
       <div class="ca-card-body">
-        <div class="ca-section">
-          <div class="ca-section-title">Zielwerte (ERC/ESICM 2021 + AHA 2020)</div>
-          <table class="ca-table">
-            <tr><th>Parameter</th><th>Ziel</th></tr>
-            <tr><td>MAP</td><td><b>≥ 65 mmHg</b> (individuell höher bei chron. Hypertonie)</td></tr>
-            <tr><td>RR systolisch</td><td>Vermeidung von Hypotension (&lt;90 mmHg)</td></tr>
-            <tr><td>Laktat</td><td>Fallender Trend (Clearance &gt;10 %/2 h)</td></tr>
-            <tr><td>ZVD</td><td>Kein striktes Ziel — Volumenreagibilität beachten</td></tr>
-            <tr><td>ScvO₂</td><td>≥ 65–70 %</td></tr>
-          </table>
-        </div>
-        <div class="ca-section">
-          <div class="ca-section-title">Vasopressoren / Inotropika</div>
-          <ul style="font-size:.85rem;line-height:1.65;margin-left:18px;">
-            <li><b>Noradrenalin</b> — Vasopressor der 1. Wahl (Start 0,05–0,1 µg/kg/min)</li>
-            <li><b>Dobutamin</b> — bei kardiogenem Schock / LV-Dysfunktion zusätzlich (2,5–10 µg/kg/min)</li>
-            <li><b>Adrenalin</b> — Alternative bei kombiniertem Schock</li>
-            <li>Echokardiografie zur Steuerung (LV-Funktion, Volumenreagibilität)</li>
-            <li>Erweiterte Diagnostik: PiCCO, PA-Katheter bei refraktärem Schock</li>
-          </ul>
-        </div>
-        <div class="ca-info">💡 Post-Cardiac-Arrest-Syndrom: myokardiale Dysfunktion (Stunning) oft innerhalb 24–72 h reversibel. Frühes Echo essenziell.</div>
+        <div class="ca-section"><div class="ca-section-title">Zielwerte</div>
+        <table class="ca-table"><thead><tr><th>Parameter</th><th>Ziel</th></tr></thead><tbody>
+          <tr><td>Arterieller Mitteldruck (MAP)</td><td><b>&gt;60–65 mmHg.</b> Höheres Ziel im Einzelfall bei chronischer Hypertonie oder anhaltender Minderperfusion (Oligurie, hohes Laktat). <span class="ca-src">ERC/ESICM 2025 · Evidenz laut Text schwach · S. 6, 13</span>Abweichend empfehlen American Heart Association und Neurocritical Care Society &gt;80 mmHg (zitiert auf S. 13).</td></tr>
+          <tr><td>Systolisch, Erstphase</td><td>&gt;100 mmHg <span class="ca-src">ERC/ESICM 2025 · nur Abbildung 2 · S. 5</span></td></tr>
+          <tr><td>Laktat</td><td>Fallend oder normal <span class="ca-src">ERC/ESICM 2025 · S. 6, 14</span></td></tr>
+          <tr><td>Urinausscheidung</td><td>&gt;0,5 ml/kg/h <span class="ca-src">ERC/ESICM 2025 · S. 14</span></td></tr>
+          <tr><td>Kalium</td><td><b>4,0–4,5 mmol/l</b> <span class="ca-src">ERC/ESICM 2025 · Beobachtungsdaten, als bewährte Praxis bezeichnet · S. 15</span></td></tr>
+          <tr><td>Herzfrequenz</td><td>Bradykardie (&lt;30–40/min) ohne Zeichen der Minderperfusion nicht behandeln <span class="ca-src">ERC/ESICM 2025 · S. 13</span></td></tr>
+          <tr><td>Zentralvenöse Sättigung</td><td>≥65–70 % <span class="ca-na">in der Leitlinie nicht angegeben</span></td></tr>
+        </tbody></table></div>
+        <div class="ca-section"><div class="ca-section-title">Volumen, Vasopressoren, Inotropika</div>
+        <ul class="ca-list">
+          <li>Arterielle Druckmessung bei allen, Echokardiographie so früh wie möglich <span class="ca-src">ERC/ESICM 2025 · S. 6</span></li>
+          <li><b>Volumen:</b> Kristalloide bei Hypovolämie, kontrolliert und mit Prüfung des Ansprechens <span class="ca-src">ERC/ESICM 2025 · S. 13, 14</span></li>
+          <li><b>Noradrenalin:</b> erste Wahl. Verdünnt (z.&nbsp;B. 8–40 µg/ml) auch peripher möglich <span class="ca-src">ERC/ESICM 2025 · S. 14</span><span class="ca-na">Startdosis 0,05–0,1 µg/kg/min: in der Leitlinie nicht angegeben</span></li>
+          <li><b>Dobutamin:</b> bei Pumpschwäche. Bei Vasoplegie erst, wenn der Druck mit Volumen und Vasopressor eingestellt ist <span class="ca-src">ERC/ESICM 2025 · S. 6, 14–15</span><span class="ca-na">2,5–10 µg/kg/min: in der Leitlinie nicht angegeben</span></li>
+          <li><b>Adrenalin:</b> vertretbar, wenn Noradrenalin nicht verfügbar ist <span class="ca-src">ERC/ESICM 2025 · S. 14</span></li>
+          <li><b>Mechanische Kreislaufunterstützung:</b> nicht routinemäßig. Erwägen bei anhaltendem kardiogenem Schock und ausgewählten Patienten, z.&nbsp;B. ST-Hebungsinfarkt, Glasgow Coma Scale ≥8 bei Aufnahme und Stillstand &lt;10 min; ebenso bei Koronarsyndrom mit wiederkehrendem Kammerflimmern oder Kammertachykardie <span class="ca-src">ERC/ESICM 2025 · schwach · niedrig · S. 6, 15</span></li>
+          <li><b>Rhythmusstörungen:</b> Ursache behandeln (Koronarverschluss, Elektrolyte). Keine vorbeugenden Antiarrhythmika <span class="ca-src">ERC/ESICM 2025 · S. 6</span></li>
+          <li><b>Steroide:</b> nicht routinemäßig <span class="ca-src">ERC/ESICM 2025 · S. 6; ILCOR schwach dagegen · S. 15</span></li>
+        </ul></div>
+        <div class="ca-info">Die Pumpfunktion ist vor allem in den ersten 24–48 h eingeschränkt und erholt sich dann allmählich. Akutes Nierenversagen tritt bei 34–52 % auf. <span class="ca-src">ERC/ESICM 2025 · S. 12, 14</span></div>
       </div>
     </div>
 
-    <!-- Beatmung -->
     <div class="ca-card">
-      <div class="ca-card-head"><span class="ca-card-icon">🫁</span><span class="ca-card-title">Beatmung & Oxygenierung</span></div>
+      <div class="ca-card-head"><span class="ca-card-icon">🫁</span><span class="ca-card-title">Beatmung und Sauerstoff</span></div>
       <div class="ca-card-body">
-        <table class="ca-table">
-          <tr><th>Parameter</th><th>Ziel</th><th>Bemerkung</th></tr>
-          <tr><td>SpO₂</td><td><b>94–98 %</b></td><td>Hyperoxie vermeiden (schädlich!)</td></tr>
-          <tr><td>PaO₂</td><td>75–100 mmHg</td><td>FiO₂ so schnell wie möglich reduzieren</td></tr>
-          <tr><td>PaCO₂</td><td><b>35–45 mmHg</b> (Normokapnie)</td><td>Hypokapnie vermeiden (zerebrale Vasokonstriktion)</td></tr>
-          <tr><td>Tidalvolumen</td><td>6–8 ml/kg IBW</td><td>Lungenprotektiv beatmen</td></tr>
-          <tr><td>PEEP</td><td>Individuell, ≥5 cmH₂O</td><td>Oxygenierung vs. Hämodynamik abwägen</td></tr>
-        </table>
-        <div class="ca-info" style="margin-top:10px;">⚠️ Tubuslage verifizieren (Kapnografie!). Aspiration häufig — frühzeitige Bronchoskopie bei Verdacht.</div>
+        <div class="ca-info" style="margin:0 0 8px;"><b>Zuerst 100 % Sauerstoff</b>, bis Sättigung oder PaO₂ verlässlich messbar sind. Dann rasch auf den Zielbereich einstellen. <span class="ca-src">ERC/ESICM 2025 · stark · moderat (prähospital), niedrig (Klinik) · S. 11</span></div>
+        <table class="ca-table"><thead><tr><th>Parameter</th><th>Ziel</th><th>Bemerkung</th></tr></thead><tbody>
+          <tr><td>Sättigung</td><td><b>94–98 %</b></td><td>Pulsoxymeter können bei dunkler Haut zu hoch messen <span class="ca-src">ERC/ESICM 2025 · Good Practice Statement · S. 11</span></td></tr>
+          <tr><td>PaO₂</td><td>75–100 mmHg (10–13 kPa)</td><td>Hypoxämie (&lt;60 mmHg) und Hyperoxämie vermeiden <span class="ca-src">ERC/ESICM 2025 · S. 4, 11</span></td></tr>
+          <tr><td>PaCO₂</td><td><b>35–45 mmHg</b> (4,7–6,0 kPa)</td><td>Bei Hypothermie häufig kontrollieren. Abbildung 3 der Leitlinie nennt fälschlich 4,5 kPa (Korrektur 2026) <span class="ca-src">ERC/ESICM 2025 · S. 4</span></td></tr>
+          <tr><td>Tidalvolumen</td><td>6–8 ml/kg Idealgewicht</td><td><span class="ca-src">ERC/ESICM 2025 · S. 4, 11</span></td></tr>
+          <tr><td>PEEP</td><td>Individuell, ≥5 cmH₂O</td><td><span class="ca-na">als Zielwert in der Leitlinie nicht angegeben</span></td></tr>
+        </tbody></table>
+        <div class="ca-info" style="margin-top:10px;">Tubuslage mit Kapnographie bestätigen, Oberkörper 30° hoch lagern. <span class="ca-src">ERC/ESICM 2025 · S. 4, 7</span>Frühe Bronchoskopie bei Verdacht auf Aspiration <span class="ca-na">in der Leitlinie nicht angegeben</span></div>
       </div>
     </div>
 
-    <!-- Weitere Maßnahmen -->
     <div class="ca-card">
-      <div class="ca-card-head"><span class="ca-card-icon">💉</span><span class="ca-card-title">Weitere Post-ROSC-Maßnahmen</span></div>
+      <div class="ca-card-head"><span class="ca-card-icon">💉</span><span class="ca-card-title">Weitere Maßnahmen</span></div>
       <div class="ca-card-body">
-        <div class="ca-section">
-          <div class="ca-section-title">Blutzucker</div>
-          <ul style="font-size:.85rem;line-height:1.65;margin-left:18px;">
-            <li>Ziel: <b>140–180 mg/dl</b> (7,8–10 mmol/l)</li>
-            <li>Hypoglykämie strikt vermeiden (&lt;70 mg/dl)</li>
-            <li>Insulin-Perfusor bei BZ &gt;180 mg/dl</li>
-          </ul>
-        </div>
-        <div class="ca-section">
-          <div class="ca-section-title">Krampfanfälle / Myoklonien</div>
-          <ul style="font-size:.85rem;line-height:1.65;margin-left:18px;">
-            <li>EEG-Monitoring bei persistierendem Koma (kontinuierlich wenn verfügbar)</li>
-            <li>Klinische Krampfanfälle sofort behandeln: <b>Levetiracetam</b> 30–60 mg/kg i.v. oder <b>Valproat</b> 30 mg/kg i.v.</li>
-            <li>Status epilepticus: Midazolam / Propofol + Antikonvulsiva</li>
-            <li>Lance-Adams-Syndrom (postanoxische Myoklonien) ≠ epileptischer Anfall — differenzieren!</li>
-          </ul>
-        </div>
-        <div class="ca-section">
-          <div class="ca-section-title">Sedierung</div>
-          <ul style="font-size:.85rem;line-height:1.65;margin-left:18px;">
-            <li>Propofol ± Remifentanil oder Midazolam + Sufentanil</li>
-            <li>Kurzwirksame Substanzen bevorzugen → neurologische Beurteilbarkeit</li>
-            <li>Sedierungspause für Prognostik erst nach ≥72 h + Normothermie</li>
-          </ul>
-        </div>
+        <div class="ca-section"><div class="ca-section-title">Krampfanfälle und Myoklonien</div>
+        <ul class="ca-list">
+          <li>EEG (Elektroenzephalogramm) ab Tag 1, als Routine-EEG oder kontinuierlich <span class="ca-src">ERC/ESICM 2025 · S. 7, 17</span></li>
+          <li>Anfälle behandeln: <b>Levetiracetam</b> oder <b>Valproat</b> zusätzlich zu Sedativa <span class="ca-src">ERC/ESICM 2025 · Behandlung: Good Practice Statement · S. 7, 16, 17</span><span class="ca-na">Levetiracetam 30–60 mg/kg i.v., Valproat 30 mg/kg i.v.: Dosen in der Leitlinie nicht angegeben</span></li>
+          <li>Phenytoin ist wegen negativ inotroper und gefäßerweiternder Wirkung weniger geeignet <span class="ca-src">ERC/ESICM 2025 · S. 17</span></li>
+          <li><b>Keine</b> vorbeugenden Antiepileptika <span class="ca-src">ERC/ESICM 2025 · schwach dagegen · sehr niedrig · S. 16</span></li>
+          <li>Myoklonien bei gutartigem EEG-Hintergrund: nach einigen Tagen Aufwachversuch. An das Lance-Adams-Syndrom denken; hohe Sedativadosen können die Prognose zu schlecht erscheinen lassen <span class="ca-src">ERC/ESICM 2025 · S. 7, 17</span></li>
+        </ul></div>
+        <div class="ca-section"><div class="ca-section-title">Sedierung</div>
+        <ul class="ca-list">
+          <li>Kurzwirksame Mittel und <b>tägliche Sedierungspausen</b> <span class="ca-src">ERC/ESICM 2025 · S. 7, 19</span></li>
+          <li>Propofol mit Remifentanil: schnelleres Erwachen als unter Midazolam mit Fentanyl, aber häufiger Noradrenalinbedarf <span class="ca-src">ERC/ESICM 2025 · S. 19, 32</span></li>
+          <li>Keine systematische Muskelrelaxierung; erwägen bei ARDS (akutes Atemnotsyndrom) mit kritischer Hypoxämie <span class="ca-src">ERC/ESICM 2025 · S. 7, 20</span></li>
+        </ul></div>
+        <div class="ca-section"><div class="ca-section-title">Blutzucker</div>
+        <ul class="ca-list">
+          <li>Übliches Intensivprotokoll, Hypoglykämie (&lt;70 mg/dl) vermeiden <span class="ca-src">ERC/ESICM 2025 · schwach · moderat · S. 20</span></li>
+          <li>140–180 mg/dl: Empfehlung der American Diabetes Association, in der Leitlinie nur zitiert <span class="ca-src">ERC/ESICM 2025 · S. 20</span></li>
+        </ul></div>
+        <div class="ca-section"><div class="ca-section-title">Infektion, Magen, Ernährung, Thrombose</div>
+        <ul class="ca-list">
+          <li><b>Keine</b> vorbeugenden Antibiotika, aber niedrige Schwelle bei Verdacht auf Pneumonie <span class="ca-src">ERC/ESICM 2025 · schwach dagegen · niedrig · S. 19</span></li>
+          <li>Stressulkusprophylaxe, besonders bei Gerinnungsstörung <span class="ca-src">ERC/ESICM 2025 · S. 7, 20</span></li>
+          <li>Enterale Ernährung langsam beginnen und nach Verträglichkeit steigern <span class="ca-src">ERC/ESICM 2025 · S. 7, 20</span></li>
+          <li>Thromboseprophylaxe individuell nach allgemeinen Intensivregeln <span class="ca-src">ERC/ESICM 2025 · S. 7, 20</span></li>
+        </ul></div>
+
       </div>
     </div>
 
@@ -10923,140 +10895,92 @@ window.toxCalcGaps = function() {
   <!-- ══ PROGNOSE ══ -->
   <div id="ca-prognose" class="ca-tab">
 
-    <!-- Multimodale Prognostik -->
+    <!-- Prognose-Algorithmus -->
     <div class="ca-card">
-      <div class="ca-card-head"><span class="ca-card-icon">🧠</span><span class="ca-card-title">Multimodale Prognostik — Algorithmus (ERC/ESICM 2021)</span></div>
+      <div class="ca-card-head"><span class="ca-card-icon">🧠</span><span class="ca-card-title">Neurologische Prognose ab 72 h</span></div>
       <div class="ca-card-body">
-        <div class="ca-result ca-r-mid" style="margin-top:0;">
-          <div class="ca-result-title">⏱️ Frühestens 72 h nach ROSC — Voraussetzungen beachten!</div>
-          <div class="ca-result-text">
-            <ul>
-              <li>Patient muss <b>normotherm</b> sein (kein TTM mehr aktiv)</li>
-              <li><b>Keine Sedierung</b> / Muskelrelaxation (ausreichende Wash-out-Phase)</li>
-              <li>Keine relevanten Konfounder (metabolisch, toxisch, Medikamente)</li>
-              <li><b>Kein einzelner Test</b> reicht zur Prognosestellung → <b>multimodal!</b></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="ca-section" style="margin-top:16px;">
-          <div class="ca-section-title">Klinische Untersuchung (≥72 h)</div>
-          <table class="ca-table">
-            <tr><th>Befund</th><th>Bedeutung</th></tr>
-            <tr><td>Bilateraler Pupillenreflex fehlend</td><td>Starker Prädiktor für schlechtes Outcome (FPR &lt;5 %)</td></tr>
-            <tr><td>Kornealreflex beidseits fehlend</td><td>Hohe Spezifität für schlechtes Outcome</td></tr>
-            <tr><td>GCS Motor ≤2 (keine / Strecksynergismen)</td><td>Notwendige, aber nicht hinreichende Bedingung</td></tr>
-            <tr><td>Status myoclonus (&lt;72 h)</td><td>Ungünstig, aber NICHT allein prognostisch → EEG!</td></tr>
-          </table>
-        </div>
-
-        <div class="ca-section">
-          <div class="ca-section-title">Apparative Diagnostik</div>
-          <table class="ca-table">
-            <tr><th>Test</th><th>Zeitpunkt</th><th>Pathologisch</th></tr>
-            <tr><td><b>EEG</b></td><td>24–72 h</td><td>Burst-Suppression, Status epilepticus, fehlende Reaktivität</td></tr>
-            <tr><td><b>SSEP</b> (N20)</td><td>≥24 h</td><td>Bilateral fehlende N20 → FPR &lt;1 % (stärkster Einzelprädiktor)</td></tr>
-            <tr><td><b>NSE</b></td><td>24 h + 48–72 h</td><td>&gt;60 µg/l bei 48–72 h hoch spezifisch (Hämolyse ausschließen!)</td></tr>
-            <tr><td><b>CT-Kopf</b></td><td>24–72 h</td><td>Generalisiertes Ödem, aufgehobene Mark-Rinden-Differenzierung</td></tr>
-            <tr><td><b>MRT-Kopf</b></td><td>2–5 Tage</td><td>Diffuse kortikale DWI-Restriktion → schlechtes Outcome</td></tr>
-          </table>
-        </div>
-
-        <div class="ca-result ca-r-info" style="margin-top:14px;">
-          <div class="ca-result-title">Entscheidung zum Therapieziel</div>
-          <div class="ca-result-text">
-            ≥2 Prädiktoren aus verschiedenen Modalitäten → <b>Schlechte Prognose wahrscheinlich</b><br>
-            0–1 Prädiktor → <b>Weiter beobachten</b>, Prognostik nach 5–7 Tagen wiederholen<br>
-            <b>Wichtig:</b> Entscheidung immer im <b>interdisziplinären Team</b> (Intensivmedizin, Neurologie, ggf. Ethikberatung)
-          </div>
-        </div>
+        <div class="ca-result ca-r-mid" style="margin-top:0;margin-bottom:14px;"><div class="ca-result-title">Kein einzelner Test genügt</div><div class="ca-result-text">Immer mehrere Verfahren zusammen beurteilen. Der Rechner folgt Abbildung 5 der Leitlinie. Er bewertet nur die Hirnschädigung, nicht Begleiterkrankungen oder Organversagen. <span class="ca-src">ERC/ESICM 2025 · stark · sehr niedrig · S. 22; Abbildung 5 · S. 9</span></div></div>
+        <div class="ca-section-title">Voraussetzungen</div>
+        <div class="ca-form-row"><span class="ca-form-label">Mindestens 72 h nach ROSC</span><div class="ca-toggle"><input type="radio" name="ca-p-72" id="ca-p-72-yes" value="yes" onchange="caCalcProg()"><label for="ca-p-72-yes">Ja</label><input type="radio" name="ca-p-72" id="ca-p-72-no" value="no" onchange="caCalcProg()"><label for="ca-p-72-no">Nein</label></div></div>
+        <div class="ca-form-row"><span class="ca-form-label">Störfaktoren ausgeschlossen</span><div class="ca-toggle"><input type="radio" name="ca-p-conf" id="ca-p-conf-yes" value="yes" onchange="caCalcProg()"><label for="ca-p-conf-yes">Ja</label><input type="radio" name="ca-p-conf" id="ca-p-conf-no" value="no" onchange="caCalcProg()"><label for="ca-p-conf-no">Nein</label></div></div>
+        <div class="ca-form-row"><label class="ca-form-label" for="ca-p-motor">Beste motorische Antwort (Glasgow Coma Scale)</label><div class="ca-form-input"><select id="ca-p-motor" onchange="caCalcProg()"><option value="">Bitte wählen</option><option value="1">1: keine</option><option value="2">2: Strecken</option><option value="3">3: abnormes Beugen</option><option value="4">4: Zurückziehen</option><option value="5">5: gezielte Abwehr</option><option value="6">6: befolgt Aufforderungen</option></select></div></div>
+        <div class="ca-info" style="margin-bottom:14px;"><b>Störfaktoren:</b> Sedierung, Relaxierung, Hypothermie, schwere Hypotension, Hypoglykämie, Sepsis, metabolische und respiratorische Entgleisung. <span class="ca-src">ERC/ESICM 2025 · S. 9</span><b>Niereninsuffizienz:</b> Sedativa fünf Halbwertszeiten absetzen, meist mindestens 24 h, bei gestörter Nieren- oder Leberfunktion deutlich länger. <span class="ca-src">ERC/ESICM 2025 · ohne Grad · S. 30</span></div>
+        <div class="ca-section-title">Ungünstige Zeichen</div>
+        <div class="ca-prog-row"><label for="ca-u1">Pupillenreflex <b>und</b> Kornealreflex fehlen beidseits, ab 72 h</label><select id="ca-u1" onchange="caCalcProg()"><option value="">Nicht untersucht</option><option value="no">Nein</option><option value="yes">Ja</option></select></div>
+        <div class="ca-prog-row"><label for="ca-u2">N20-Welle in den somatosensibel evozierten Potentialen (SSEP) fehlt beidseits, ab 24 h</label><select id="ca-u2" onchange="caCalcProg()"><option value="">Nicht untersucht</option><option value="no">Nein</option><option value="yes">Ja</option></select></div>
+        <div class="ca-prog-row"><label for="ca-u3">EEG: Suppression oder Burst-Suppression, ab 24 h</label><select id="ca-u3" onchange="caCalcProg()"><option value="">Nicht untersucht</option><option value="no">Nein</option><option value="yes">Ja</option></select></div>
+        <div class="ca-prog-row"><label for="ca-u4">NSE &gt;60 µg/l bei 48 und/oder 72 h</label><select id="ca-u4" onchange="caCalcProg()"><option value="">Nicht untersucht</option><option value="no">Nein</option><option value="yes">Ja</option></select></div>
+        <div class="ca-prog-row"><label for="ca-u5">Status myoclonus innerhalb von 72 h (generalisiert, durchgehend, mindestens 30 min)</label><select id="ca-u5" onchange="caCalcProg()"><option value="">Nicht untersucht</option><option value="no">Nein</option><option value="yes">Ja</option></select></div>
+        <div class="ca-prog-row"><label for="ca-u6">Ausgedehnter hypoxischer Hirnschaden im CT (jederzeit) oder MRT (nach Tag 2)</label><select id="ca-u6" onchange="caCalcProg()"><option value="">Nicht untersucht</option><option value="no">Nein</option><option value="yes">Ja</option></select></div>
+        <div class="ca-section-title" style="margin-top:16px;">Günstige Zeichen</div>
+        <div class="ca-info" style="margin-top:0;">Motorische Antwort 4 oder 5 zählt automatisch mit.</div>
+        <div class="ca-prog-row"><label for="ca-g1">EEG: durchgehender Hintergrund mit normaler Spannung, innerhalb von 72 h</label><select id="ca-g1" onchange="caCalcProg()"><option value="">Nicht untersucht</option><option value="no">Nein</option><option value="yes">Ja</option></select></div>
+        <div class="ca-prog-row"><label for="ca-g2">NSE höchstens 17 µg/l, innerhalb von 72 h</label><select id="ca-g2" onchange="caCalcProg()"><option value="">Nicht untersucht</option><option value="no">Nein</option><option value="yes">Ja</option></select></div>
+        <div class="ca-prog-row"><label for="ca-g3">MRT ohne Diffusionsstörung, Tag 2–7</label><select id="ca-g3" onchange="caCalcProg()"><option value="">Nicht untersucht</option><option value="no">Nein</option><option value="yes">Ja</option></select></div>
+        <div id="ca-prog-result"></div>
       </div>
     </div>
 
-    <!-- CAHP-Score -->
     <div class="ca-card">
-      <div class="ca-card-head"><span class="ca-card-icon">🧮</span><span class="ca-card-title">CAHP-Score — Cardiac Arrest Hospital Prognosis</span></div>
+      <div class="ca-card-head"><span class="ca-card-icon">🔬</span><span class="ca-card-title">Untersuchungen: Zeitpunkt und Fallstricke</span></div>
       <div class="ca-card-body">
-        <p style="font-size:.82rem;color:#546e7a;margin-bottom:12px;">Prognostiziert neurologisches Outcome nach Kreislaufstillstand (Maupain et al., Intensive Care Med 2016).</p>
+        <table class="ca-table"><thead><tr><th>Untersuchung</th><th>Zeitpunkt</th><th>Beachten</th></tr></thead><tbody>
+          <tr><td>Klinik</td><td>Täglich, Beurteilung ab 72 h</td><td>Beide Reflexe müssen fehlen. Pupillometer nutzen, wenn vorhanden <span class="ca-src">ERC/ESICM 2025 · schwach · sehr niedrig · S. 22; S. 9, 31</span></td></tr>
+          <tr><td>EEG</td><td>Ab Tag 1, Prognose erst ab 24 h</td><td>Fehlende Reaktivität nicht allein verwenden. Den Begriff „Status epilepticus“ für die Prognose meiden <span class="ca-src">ERC/ESICM 2025 · schwach · sehr niedrig · S. 23; S. 25</span></td></tr>
+          <tr><td>SSEP</td><td>Ab 24 h</td><td>Relaxierung verbessert die Ableitung. Falsch positive Befunde sind selten, aber beschrieben <span class="ca-src">ERC/ESICM 2025 · schwach · sehr niedrig · S. 23; S. 25, 30</span></td></tr>
+          <tr><td>NSE</td><td>24, 48 und 72 h</td><td>Ein Anstieg stützt den Befund. Hämolyse messen, da sie NSE falsch erhöht. Der Grenzwert hängt vom Labor ab <span class="ca-src">ERC/ESICM 2025 · schwach · sehr niedrig · S. 25; S. 9, 27, 31</span></td></tr>
+          <tr><td>CT Kopf</td><td>Jederzeit</td><td>Bei 72–96 h wiederholen, wenn der Patient bewusstlos bleibt und das erste CT unauffällig war <span class="ca-src">ERC/ESICM 2025 · schwach · sehr niedrig · S. 28; S. 8</span></td></tr>
+          <tr><td>MRT Kopf</td><td>Tag 2–7</td><td>Nur mit erfahrener Beurteilung, notfalls telemedizinisch <span class="ca-src">ERC/ESICM 2025 · schwach · sehr niedrig · S. 28; S. 8, 31</span></td></tr>
+        </tbody></table>
+        <div class="ca-info" style="margin-top:12px;"><b>Spätes Erwachen ist möglich.</b> Es ist häufiger bei <b>Nierenversagen</b>, Schock und nach Midazolam. In Studien erwachten einzelne Patienten noch an Tag 29. <span class="ca-src">ERC/ESICM 2025 · Studiendaten · S. 31</span></div>
+      </div>
+    </div>
 
-        <div class="ca-form-row">
-          <span class="ca-form-label">Alter (Jahre)</span>
-          <div class="ca-form-input"><input type="number" id="ca-cahp-age" min="0" max="120" placeholder="z.B. 65" oninput="caCalcCAHP()"></div>
-        </div>
-        <div class="ca-form-row">
-          <span class="ca-form-label">Initialer Rhythmus</span>
-          <div class="ca-toggle">
-            <input type="radio" name="ca-cahp-rhythm" id="ca-cahp-shock" value="shockable" checked onchange="caCalcCAHP()">
-            <label for="ca-cahp-shock">Schockbar</label>
-            <input type="radio" name="ca-cahp-rhythm" id="ca-cahp-nonshock" value="nonshockable" onchange="caCalcCAHP()">
-            <label for="ca-cahp-nonshock">Nicht-schockbar</label>
-          </div>
-        </div>
-        <div class="ca-form-row">
-          <span class="ca-form-label">No-Flow-Zeit (min)</span>
-          <div class="ca-form-input"><input type="number" id="ca-cahp-noflow" min="0" max="60" placeholder="z.B. 5" oninput="caCalcCAHP()"></div>
-        </div>
-        <div class="ca-form-row">
-          <span class="ca-form-label">Low-Flow-Zeit (min)</span>
-          <div class="ca-form-input"><input type="number" id="ca-cahp-lowflow" min="0" max="180" placeholder="z.B. 20" oninput="caCalcCAHP()"></div>
-        </div>
-        <div class="ca-form-row">
-          <span class="ca-form-label">pH bei Aufnahme</span>
-          <div class="ca-form-input"><input type="number" id="ca-cahp-ph" min="6.5" max="7.8" step="0.01" placeholder="z.B. 7.15" oninput="caCalcCAHP()"></div>
-        </div>
-        <div class="ca-form-row">
-          <span class="ca-form-label">Adrenalin gesamt (mg)</span>
-          <div class="ca-form-input"><input type="number" id="ca-cahp-epi" min="0" max="30" step="1" placeholder="z.B. 5" oninput="caCalcCAHP()"></div>
-        </div>
-        <div class="ca-form-row">
-          <span class="ca-form-label">Ort des Stillstands</span>
-          <div class="ca-toggle">
-            <input type="radio" name="ca-cahp-setting" id="ca-cahp-ohca" value="ohca" checked onchange="caCalcCAHP()">
-            <label for="ca-cahp-ohca">OHCA</label>
-            <input type="radio" name="ca-cahp-setting" id="ca-cahp-ihca" value="ihca" onchange="caCalcCAHP()">
-            <label for="ca-cahp-ihca">IHCA</label>
-          </div>
-        </div>
-
-        <div id="ca-cahp-result"></div>
+    <div class="ca-card">
+      <div class="ca-card-head"><span class="ca-card-icon">🤝</span><span class="ca-card-title">Therapieziel, Organspende, Nachsorge</span></div>
+      <div class="ca-card-body">
+        <ul class="ca-list">
+          <li>Gespräche über eine Therapiebegrenzung von der neurologischen Prognose trennen. Alter, Begleiterkrankungen, Organfunktion und Patientenwillen einbeziehen <span class="ca-src">ERC/ESICM 2025 · S. 8</span></li>
+          <li>Organspende bei allen prüfen, die nach ROSC versterben, nach geltendem Recht <span class="ca-src">ERC/ESICM 2025 · S. 9</span></li>
+          <li>Vor Entlassung körperliche und nicht-körperliche Einschränkungen erfassen, früh rehabilitieren <span class="ca-src">ERC/ESICM 2025 · S. 8</span></li>
+          <li>Nachsorge innerhalb von 3 Monaten: Kognition, Stimmung, Erschöpfung. Angehörige einladen <span class="ca-src">ERC/ESICM 2025 · S. 9</span></li>
+        </ul>
       </div>
     </div>
 
     <!-- NULL-PLEASE Score -->
     <div class="ca-card">
-      <div class="ca-card-head"><span class="ca-card-icon">📊</span><span class="ca-card-title">NULL-PLEASE Score — Prognose neurologisches Outcome</span></div>
+      <div class="ca-card-head"><span class="ca-card-icon">📊</span><span class="ca-card-title">NULL-PLEASE-Score: Sterberisiko nach Stillstand außerhalb der Klinik</span></div>
       <div class="ca-card-body">
-        <p style="font-size:.82rem;color:#546e7a;margin-bottom:12px;">Einfacher bedside-Score für schlechtes neurologisches Outcome nach OHCA (Martinell et al., Resuscitation 2020).</p>
-
-        <div class="ca-check"><input type="checkbox" id="ca-null-n" onchange="caCalcNULL()"><label for="ca-null-n"><b>N</b>on-shockable initial rhythm (+1)</label></div>
-        <div class="ca-check"><input type="checkbox" id="ca-null-u" onchange="caCalcNULL()"><label for="ca-null-u"><b>U</b>nwitnessed arrest (+1)</label></div>
-        <div class="ca-check"><input type="checkbox" id="ca-null-l1" onchange="caCalcNULL()"><label for="ca-null-l1"><b>L</b>ong resuscitation &gt;20 min (+1)</label></div>
-        <div class="ca-check"><input type="checkbox" id="ca-null-l2" onchange="caCalcNULL()"><label for="ca-null-l2"><b>L</b>actate &gt;7 mmol/l (+1)</label></div>
-        <div style="height:8px;"></div>
-        <div class="ca-check"><input type="checkbox" id="ca-null-p" onchange="caCalcNULL()"><label for="ca-null-p"><b>P</b>H &lt;7,2 (+1)</label></div>
-        <div class="ca-check"><input type="checkbox" id="ca-null-l3" onchange="caCalcNULL()"><label for="ca-null-l3">End-stage rena<b>L</b> disease / Dialyse (+1)</label></div>
-        <div class="ca-check"><input type="checkbox" id="ca-null-e" onchange="caCalcNULL()"><label for="ca-null-e"><b>E</b>ighty-five — Alter ≥85 (+1)</label></div>
-        <div class="ca-check"><input type="checkbox" id="ca-null-a" onchange="caCalcNULL()"><label for="ca-null-a"><b>A</b>drenalin &gt;3 mg (+1)</label></div>
-        <div class="ca-check"><input type="checkbox" id="ca-null-s" onchange="caCalcNULL()"><label for="ca-null-s"><b>S</b>till CPR at hospital arrival (+1)</label></div>
-        <div class="ca-check"><input type="checkbox" id="ca-null-e2" onchange="caCalcNULL()"><label for="ca-null-e2"><b>E</b>xtracardiac cause (+1)</label></div>
-
+        <div class="ca-result ca-r-mid" style="margin-top:0;margin-bottom:12px;"><div class="ca-result-text">Sagt <b>Sterblichkeit</b> voraus, nicht die neurologische Erholung. <b>Nicht zur Therapiebegrenzung verwenden.</b> Laut Leitlinie gibt es für die ersten Stunden keinen allgemein anerkannten Score. <span class="ca-src">ERC/ESICM 2025 · S. 12</span></div></div>
+        <div class="ca-check"><input type="checkbox" class="ca-null" id="ca-null-n" data-p="2" onchange="caCalcNULL()"><label for="ca-null-n">Nicht schockbarer erster Rhythmus (+2)</label></div>
+        <div class="ca-check"><input type="checkbox" class="ca-null" id="ca-null-u" data-p="2" onchange="caCalcNULL()"><label for="ca-null-u">Stillstand nicht beobachtet (+2)</label></div>
+        <div class="ca-check"><input type="checkbox" class="ca-null" id="ca-null-nf" data-p="2" onchange="caCalcNULL()"><label for="ca-null-nf">Langer No-Flow: keine Laienreanimation vor Eintreffen des Rettungsdienstes (+2)</label></div>
+        <div class="ca-check"><input type="checkbox" class="ca-null" id="ca-null-lf" data-p="2" onchange="caCalcNULL()"><label for="ca-null-lf">Langer Low-Flow: Reanimation &gt;30 min (+2)</label></div>
+        <div class="ca-check"><input type="checkbox" class="ca-null" id="ca-null-p" data-p="1" onchange="caCalcNULL()"><label for="ca-null-p">pH &lt;7,2 (+1)</label></div>
+        <div class="ca-check"><input type="checkbox" class="ca-null" id="ca-null-la" data-p="1" onchange="caCalcNULL()"><label for="ca-null-la">Laktat &gt;7 mmol/l (+1)</label></div>
+        <div class="ca-check"><input type="checkbox" class="ca-null" id="ca-null-d" data-p="1" onchange="caCalcNULL()"><label for="ca-null-d">Terminale Niereninsuffizienz mit Dialyse (+1)</label></div>
+        <div class="ca-check"><input type="checkbox" class="ca-null" id="ca-null-e" data-p="1" onchange="caCalcNULL()"><label for="ca-null-e">Alter ≥85 Jahre (+1)</label></div>
+        <div class="ca-check"><input type="checkbox" class="ca-null" id="ca-null-s" data-p="1" onchange="caCalcNULL()"><label for="ca-null-s">Laufende Reanimation bei Ankunft (+1)</label></div>
+        <div class="ca-check"><input type="checkbox" class="ca-null" id="ca-null-x" data-p="1" onchange="caCalcNULL()"><label for="ca-null-x">Extrakardiale Ursache (+1)</label></div>
         <div id="ca-null-result"></div>
+        <div class="ca-info">Nicht angekreuzt zählt als nicht vorhanden. Punkte und Definitionen: Huang et al., Resuscitation Plus 2026 (10.1016/j.resplu.2026.101424).</div>
       </div>
     </div>
 
-    <!-- Quellen -->
     <div class="ca-card">
-      <div class="ca-card-head"><span class="ca-card-icon">📚</span><span class="ca-card-title">Quellen & Leitlinien</span></div>
+      <div class="ca-card-head"><span class="ca-card-icon">🧮</span><span class="ca-card-title">CAHP-Score entfernt</span></div>
       <div class="ca-card-body">
-        <ul style="font-size:.82rem;line-height:1.8;margin-left:18px;color:#37474f;">
-          <li><b>ERC/ESICM 2021</b> — Post-Resuscitation Care Guidelines (Nolan et al., Resuscitation 2021)</li>
-          <li><b>AHA 2020</b> — Guidelines for CPR and ECC, Part 9: Post–Cardiac Arrest Care</li>
-          <li><b>TTM2 Trial</b> — Dankiewicz et al., NEJM 2021: Hypothermia vs. Normothermia after OHCA</li>
-          <li><b>COACT Trial</b> — Lemkes et al., NEJM 2019: Immediate vs. Delayed Angiography after CA without STEMI</li>
-          <li><b>TOMAHAWK Trial</b> — Desch et al., NEJM 2021: Immediate vs. Later Angiography in Survivors without STEMI</li>
-          <li><b>CAHP-Score</b> — Maupain et al., Intensive Care Med 2016</li>
-          <li><b>NULL-PLEASE</b> — Martinell et al., Resuscitation 2020</li>
-          <li><b>Sandroni et al.</b> — Prognostication after cardiac arrest, Intensive Care Med 2022</li>
+        <p style="font-size:.85rem;line-height:1.6;color:#37474f;">Der frühere Rechner war eine Näherung mit falschen Grenzwerten. Laut Originalarbeit liegen die Grenzen bei 150 und 200 Punkten (Maupain et al., Eur Heart J 2016;37:3222). Er kommt erst zurück, wenn die vollständige Formel aus der Originalarbeit vorliegt.</p>
+      </div>
+    </div>
+
+    <div class="ca-card">
+      <div class="ca-card-head"><span class="ca-card-icon">📚</span><span class="ca-card-title">Quellen</span></div>
+      <div class="ca-card-body">
+        <ul class="ca-list">
+          <li><b>ERC/ESICM 2025:</b> Nolan et al., Resuscitation 2025;215:110809. Korrektur: Resuscitation 2026;228:111315</li>
+          <li><b>NULL-PLEASE:</b> Huang et al., Resuscitation Plus 2026; Gue et al., Am J Med 2020; Byrne et al., Resuscitation 2022 (die beiden letzten als Zusammenfassung gelesen)</li>
         </ul>
       </div>
     </div>
@@ -11077,175 +11001,82 @@ window.caShowTab = function(id, btn) {
   btn.classList.add('active');
 };
 
-// ── Workup: Koronarangiografie-Empfehlung ─────────────────
+// ── Eingaben lesen ────────────────────────────────────────
+function rv(n){ var e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; }
+function box(cls, title, text){ return '<div class="ca-result ' + cls + '"><div class="ca-result-title">' + title + '</div><div class="ca-result-text">' + text + '</div></div>'; }
+function src(t){ return '<span class="ca-src">' + t + '</span>'; }
+
+// ── Herzkatheter oder CT (Leitlinie 2025, S. 4, 5, 10, 12) ─
 window.caEvalWorkup = function() {
-  var rhythm = document.querySelector('input[name="ca-rhythm"]:checked').value;
-  var stemi  = document.querySelector('input[name="ca-stemi"]:checked').value;
-  var nc     = document.querySelector('input[name="ca-noncardiac"]:checked').value;
-  var out    = document.getElementById('ca-koro-result');
-  var html   = '';
-
-  if (stemi === 'yes') {
-    html = '<div class="ca-result ca-r-high">' +
-      '<div class="ca-result-title">🚨 STEMI → Sofortige Koronarangiografie + PCI</div>' +
-      '<div class="ca-result-text">' +
-      '<ul>' +
-      '<li>Sofortige Verlegung ins Katheterlabor — <b>kein Zeitverzug</b></li>' +
-      '<li>UFH-Bolus (70–100 IE/kg), ASS 250 mg i.v., P2Y12-Inhibitor nach Koro</li>' +
-      '<li>TTM parallel oder nach Intervention starten</li>' +
-      '</ul>' +
-      '<div style="margin-top:6px"><b>Evidenz:</b> ERC/ESICM 2021 — starke Empfehlung bei ST-Hebung</div>' +
-      '</div></div>';
+  var st = rv('ca-stemi'), inst = rv('ca-instab'), nc = rv('ca-noncardiac');
+  var out = document.getElementById('ca-koro-result');
+  var miss = [];
+  if (!st) miss.push('ST-Hebung');
+  if (!inst) miss.push('Instabilität');
+  if (!nc) miss.push('Hinweis auf nicht-kardiale Ursache');
+  if (miss.length) { out.innerHTML = box('ca-r-info', 'Angaben fehlen', 'Bitte noch wählen: ' + miss.join(', ') + '.'); return; }
+  var drugs = '<li>Unfraktioniertes Heparin 70–100 IE/kg, Acetylsalicylsäure 250 mg i.v., P2Y12-Hemmer nach der Angiographie<span class="ca-na">Medikamente und Dosen: in der Leitlinie nicht angegeben</span></li>';
+  if (st === 'yes' || inst === 'yes') {
+    if (nc === 'yes') {
+      out.innerHTML = box('ca-r-high', 'Beides dringlich: Reihenfolge individuell festlegen', '<ul><li>CT vom Kopf bis zum Becken <b>vor oder nach</b> der Koronarangiographie</li><li>Vor Antikoagulation und Plättchenhemmung an eine Blutung denken<span class="ca-na">in der Leitlinie an dieser Stelle nicht angegeben</span></li></ul>' + src('ohne Grad · S. 4'));
+    } else {
+      out.innerHTML = box('ca-r-high', 'Sofort Koronarangiographie, bei Bedarf mit Intervention', '<ul>' + drugs + '<li>Erklärt sie den Stillstand nicht: CT vom Kopf bis zum Becken</li></ul>' + src('ohne Grad · S. 4, 5, 12'));
+    }
   } else if (nc === 'yes') {
-    html = '<div class="ca-result ca-r-info">' +
-      '<div class="ca-result-title">ℹ️ Offensichtliche nicht-kardiale Ursache identifiziert</div>' +
-      '<div class="ca-result-text">' +
-      '<ul>' +
-      '<li>Ursachenspezifische Therapie priorisieren (z.B. CT bei V.a. SAB/LAE, Antidot bei Intoxikation)</li>' +
-      '<li>Koro <b>nicht routinemäßig</b>, nur bei sekundärem V.a. ACS</li>' +
-      '</ul>' +
-      '</div></div>';
-  } else if (rhythm === 'shockable') {
-    html = '<div class="ca-result ca-r-mid">' +
-      '<div class="ca-result-title">⚠️ Schockbarer Rhythmus ohne STEMI → Koronarangiografie erwägen</div>' +
-      '<div class="ca-result-text">' +
-      '<ul>' +
-      '<li>Koro <b>zeitnah (≤24 h)</b>, aber <b>nicht sofort erzwungen</b></li>' +
-      '<li>COACT + TOMAHAWK: kein Vorteil der sofortigen vs. verzögerten Koro bei fehlendem STEMI</li>' +
-      '<li>Erst ITS-Stabilisierung (Hämodynamik, TTM starten), dann Koro planen</li>' +
-      '<li>Bei hämodynamischer Instabilität / V.a. ACS → individuelle Entscheidung für frühe Koro</li>' +
-      '</ul>' +
-      '<div style="margin-top:6px"><b>Evidenz:</b> COACT (NEJM 2019), TOMAHAWK (NEJM 2021)</div>' +
-      '</div></div>';
+    out.innerHTML = box('ca-r-info', 'Zuerst CT vom Kopf bis zum Becken', '<ul><li>Gefundene Ursache behandeln</li><li>Koronarangiographie nur, wenn danach ein Verdacht bleibt</li></ul>' + src('ohne Grad · S. 4, 5'));
   } else {
-    html = '<div class="ca-result ca-r-info">' +
-      '<div class="ca-result-title">ℹ️ Non-shockable Rhythmus ohne STEMI</div>' +
-      '<div class="ca-result-text">' +
-      '<ul>' +
-      '<li>Koronarangiografie <b>nicht routinemäßig sofort</b></li>' +
-      '<li>Zunächst CT (Kopf ± Thorax) zur Ursachenklärung erwägen</li>' +
-      '<li>Koro selektiv: bei V.a. kardiale Ursache nach Ausschluss anderer Ätiologien</li>' +
-      '<li>Echokardiografie kann ACS-Hinweise liefern (Wandbewegungsstörung)</li>' +
-      '</ul>' +
-      '</div></div>';
+    out.innerHTML = box('ca-r-mid', 'Zuerst CT, Koronarangiographie später', '<ul><li>CT vom Kopf bis zum Becken, dann Intensivstation</li><li>Koronarangiographie verzögert erwägen. Fünf randomisierte Studien fanden keinen Vorteil der sofortigen Untersuchung</li><li>Bei neuer Instabilität oder ST-Hebung neu entscheiden</li></ul>' + src('früh oder verzögert vertretbar: schwach · niedrig · S. 12; Ablauf S. 5, 10'));
   }
-
-  out.innerHTML = html;
 };
 
-// ── CAHP-Score ────────────────────────────────────────────
-window.caCalcCAHP = function() {
-  var age     = parseFloat(document.getElementById('ca-cahp-age').value);
-  var rhythm  = document.querySelector('input[name="ca-cahp-rhythm"]:checked').value;
-  var noflow  = parseFloat(document.getElementById('ca-cahp-noflow').value);
-  var lowflow = parseFloat(document.getElementById('ca-cahp-lowflow').value);
-  var ph      = parseFloat(document.getElementById('ca-cahp-ph').value);
-  var epi     = parseFloat(document.getElementById('ca-cahp-epi').value);
-  var setting = document.querySelector('input[name="ca-cahp-setting"]:checked').value;
-  var out     = document.getElementById('ca-cahp-result');
-
-  if (isNaN(age) || isNaN(noflow) || isNaN(lowflow) || isNaN(ph) || isNaN(epi)) {
-    out.innerHTML = '';
-    return;
-  }
-
-  // CAHP continuous scoring (Maupain et al. 2016):
-  // Score = Age_component + Rhythm + No-flow + Low-flow + pH + Epinephrine + Setting
-  // Simplified point-based approximation for bedside use:
-  var score = 0;
-
-  // Age (per 10 years over 30)
-  if (age >= 80) score += 60;
-  else if (age >= 70) score += 50;
-  else if (age >= 60) score += 40;
-  else if (age >= 50) score += 30;
-  else if (age >= 40) score += 20;
-  else if (age >= 30) score += 10;
-
-  // Non-shockable rhythm
-  if (rhythm === 'nonshockable') score += 39;
-
-  // No-flow time
-  score += Math.round(noflow * 2.8);
-
-  // Low-flow time
-  score += Math.round(lowflow * 1.5);
-
-  // pH (inverted: lower pH → higher score)
-  if (ph < 7.0)       score += 51;
-  else if (ph < 7.1)  score += 40;
-  else if (ph < 7.2)  score += 30;
-  else if (ph < 7.3)  score += 20;
-  else if (ph < 7.4)  score += 10;
-
-  // Epinephrine (per mg)
-  score += Math.round(epi * 5);
-
-  // OHCA vs IHCA (OHCA associated with worse outcome in original data)
-  if (setting === 'ohca') score += 10;
-
-  var cat, cls, txt;
-  if (score <= 100) {
-    cat = 'Niedriges Risiko';
-    cls = 'ca-r-low';
-    txt = 'Gute Prognose wahrscheinlich — Fortführung der maximalen Therapie empfohlen.';
-  } else if (score <= 170) {
-    cat = 'Mittleres Risiko';
-    cls = 'ca-r-mid';
-    txt = 'Intermediäre Prognose — multimodale Prognostik nach 72 h essenziell.';
+// ── Neurologische Prognose (Leitlinie 2025, Abb. 5, S. 9) ──
+window.caCalcProg = function() {
+  var out = document.getElementById('ca-prog-result');
+  var t72 = rv('ca-p-72'), conf = rv('ca-p-conf'), m = document.getElementById('ca-p-motor').value;
+  var names = {u1:'Pupillen- und Kornealreflex', u2:'SSEP', u3:'EEG', u4:'NSE', u5:'Status myoclonus', u6:'CT oder MRT'};
+  if (m === '6') { out.innerHTML = box('ca-r-low', 'Patient befolgt Aufforderungen', 'Der Algorithmus gilt nur für bewusstlose Patienten (motorische Antwort höchstens 5).' + src('S. 9, 30')); return; }
+  if (t72 === 'no') { out.innerHTML = box('ca-r-mid', 'Noch keine Prognose möglich', 'Befunde dürfen früher erhoben werden. Beurteilt wird erst ab 72 h nach ROSC.' + src('S. 8')); return; }
+  if (conf === 'no') { out.innerHTML = box('ca-r-mid', 'Noch keine Prognose möglich', 'Zuerst Störfaktoren beseitigen, dann neu untersuchen. Bei Nieren- oder Leberfunktionsstörung wirken Sedativa deutlich länger nach.' + src('S. 9, 30')); return; }
+  var miss = [];
+  if (!t72) miss.push('Zeit seit ROSC');
+  if (!conf) miss.push('Störfaktoren');
+  if (!m) miss.push('motorische Antwort');
+  if (miss.length) { out.innerHTML = box('ca-r-info', 'Angaben fehlen', 'Bitte noch angeben: ' + miss.join(', ') + '.'); return; }
+  var u = 0, g = 0, open = [], openG = [], k;
+  for (k in names) { var v = document.getElementById('ca-' + k).value; if (v === 'yes') u++; else if (!v) open.push(names[k]); }
+  if (m === '4' || m === '5') g++;
+  var gn = {g1:'EEG', g2:'NSE', g3:'MRT'};
+  for (k in gn) { var w = document.getElementById('ca-' + k).value; if (w === 'yes') g++; else if (!w) openG.push(gn[k]); }
+  var count = 'Ungünstige Zeichen: <b>' + u + ' von 6</b>, günstige Zeichen: <b>' + g + ' von 4</b>.';
+  var o = open.length ? '<br>Ungünstige Zeichen, noch nicht untersucht: ' + open.join(', ') + '.' : '';
+  var oG = openG.length ? '<br>Günstige Zeichen, noch nicht untersucht: ' + openG.join(', ') + '.' : '';
+  if (u >= 2 && g > 0) {
+    out.innerHTML = box('ca-r-high', 'Widersprüchliche Befunde: keine Festlegung, Beurteilung wiederholen', count + '<br>Nach Abbildung 5 wäre ein ungünstiger Verlauf sehr wahrscheinlich. Für zugleich bestehende günstige Zeichen riet die Leitlinie von 2021 zu Vorsicht und erneuter Beurteilung, die Fassung 2025 verweist darauf. Fehlerquellen prüfen, z.&nbsp;B. Hämolyse, Sedierung, Ableitungsfehler.' + o + src('S. 9, 29'));
+  } else if (u >= 2) {
+    out.innerHTML = box('ca-r-high', 'Ungünstiger neurologischer Verlauf sehr wahrscheinlich', count + '<br>Im Team besprechen. Eine Therapiebegrenzung ist eine eigene Entscheidung.' + o + oG + src('Abbildung 5 · S. 9; S. 8'));
+  } else if (g > 0 && u === 1) {
+    out.innerHTML = box('ca-r-mid', 'Gemischte Zeichen: günstiger Verlauf möglich, aber unsicher', count + '<br>Nach Abbildung 5 gilt ein günstiger Verlauf als wahrscheinlich. Bei je einem ungünstigen und einem günstigen Zeichen erholten sich in einer Studie aber nur 11 % gut, in einer anderen 32 % (ein ungünstiges, mindestens ein günstiges). Weitere Befunde erheben und neu beurteilen.' + o + src('S. 9, 29'));
+  } else if (g > 0) {
+    out.innerHTML = box('ca-r-low', 'Günstiger neurologischer Verlauf wahrscheinlich', count + '<br>In einer Studie erholten sich mit mindestens einem günstigen Zeichen mehr als 60 % gut, mit zwei mehr als 80 %.' + o + src('Abbildung 5 · S. 9; S. 31'));
   } else {
-    cat = 'Hohes Risiko';
-    cls = 'ca-r-high';
-    txt = 'Schlechtes neurologisches Outcome wahrscheinlich — frühzeitig multimodale Prognostik und Angehörigengespräch planen.';
+    out.innerHTML = box('ca-r-mid', 'Verlauf unbestimmt: beobachten und neu beurteilen', count + '<br>Eine Erholung ist weiterhin möglich.' + o + oG + src('Abbildung 5 · S. 9; S. 31'));
   }
-
-  out.innerHTML =
-    '<div class="ca-score-box">' +
-    '<div class="ca-score-val">' + score + '</div>' +
-    '<div class="ca-score-label">CAHP-Score</div>' +
-    '</div>' +
-    '<div class="ca-result ' + cls + '" style="margin-top:10px;">' +
-    '<div class="ca-result-title"><span class="ca-badge ca-badge-' + (score <= 100 ? 'low' : score <= 170 ? 'mid' : 'high') + '">' + cat + '</span></div>' +
-    '<div class="ca-result-text">' + txt + '</div></div>';
 };
 
-// ── NULL-PLEASE Score ─────────────────────────────────────
+// ── NULL-PLEASE (0–14 Punkte; Huang 2026, Gue 2020, Byrne 2022) ─
 window.caCalcNULL = function() {
-  var ids = ['ca-null-n','ca-null-u','ca-null-l1','ca-null-l2','ca-null-p','ca-null-l3','ca-null-e','ca-null-a','ca-null-s','ca-null-e2'];
   var score = 0;
-  for (var i = 0; i < ids.length; i++) {
-    if (document.getElementById(ids[i]).checked) score++;
-  }
-
-  var out = document.getElementById('ca-null-result');
-  var cat, cls, txt;
-
-  if (score <= 2) {
-    cat = 'Niedriges Risiko';
-    cls = 'ca-r-low';
-    txt = 'Gutes neurologisches Outcome möglich — maximale Therapie + TTM fortführen.';
-  } else if (score <= 4) {
-    cat = 'Mittleres Risiko';
-    cls = 'ca-r-mid';
-    txt = 'Intermediäre Prognose — multimodale Prognostik ab 72 h empfohlen.';
-  } else {
-    cat = 'Hohes Risiko';
-    cls = 'ca-r-high';
-    txt = 'Hohes Risiko für schlechtes neurologisches Outcome (CPC 3–5). Frühzeitig Angehörigengespräch + Ethikberatung.';
-  }
-
-  out.innerHTML =
-    '<div class="ca-score-box">' +
-    '<div class="ca-score-val">' + score + ' / 10</div>' +
-    '<div class="ca-score-label">NULL-PLEASE Score</div>' +
-    '</div>' +
-    '<div class="ca-result ' + cls + '" style="margin-top:10px;">' +
-    '<div class="ca-result-title"><span class="ca-badge ca-badge-' + (score <= 2 ? 'low' : score <= 4 ? 'mid' : 'high') + '">' + cat + '</span></div>' +
-    '<div class="ca-result-text">' + txt + '</div></div>';
+  document.querySelectorAll('.ca-null').forEach(function(e){ if (e.checked) score += +e.getAttribute('data-p'); });
+  var cls, txt;
+  if (score >= 9) { cls = 'ca-r-high'; txt = 'Ab 9 Punkten starben in einem dänischen Register 98 % innerhalb von 30 Tagen (Byrne 2022).'; }
+  else if (score >= 3) { cls = 'ca-r-high'; txt = 'Ab 3 Punkten war das Risiko, in der Klinik zu sterben, deutlich höher als darunter (Odds Ratio 23,6; Gue 2020).'; }
+  else { cls = 'ca-r-mid'; txt = 'Unter 3 Punkten war das Sterberisiko niedriger (Gue 2020). Das ist keine Entwarnung.'; }
+  document.getElementById('ca-null-result').innerHTML = '<div class="ca-score-box"><div class="ca-score-val">' + score + ' / 14</div><div class="ca-score-label">NULL-PLEASE-Score</div></div><div class="ca-result ' + cls + '"><div class="ca-result-text">' + txt + '</div></div>';
 };
 
 // Initial render
 caEvalWorkup();
+caCalcProg();
 
 })();
 </script>
