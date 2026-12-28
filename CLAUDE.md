@@ -405,10 +405,12 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 
 ### Offene TODOs
 
-- ⬜ **Sepsis-Tab** in crit-care.html (Platzhalter schon vorbereitet)
+- ✅ **Sepsis-Tab** in crit-care.html auf SSC 2026 umgestellt (Crit Care Med 2026;54(4):725–812; PDF lokal in `Leitlinien/`, nicht im Repo). Klassen `sep-src` (Beleg) und `sep-na` (nicht in der Leitlinie angegeben). Volumenrechner: BMI > 30 → adjustiertes Gewicht.
+- ⬜ **Sepsis: Verlagskorrektur prüfen** (10.1007/s00134-026-08410-9, zur Parallelausgabe in Intensive Care Med; Springer war am 28.12.2026 nicht erreichbar)
+- ⬜ **NEWS2-Rechner** im Sepsis-Tab: Quelle mit Punktwerten fehlt
 - ⬜ **ARDS-Tab** in crit-care.html
 - ⬜ **Glomerulonephritis / ANCA-Vaskulitis** — KDIGO 2024 Leitlinie vorhanden
-- ⬜ **Überholte Leitlinien einarbeiten** (im Tool mit gelbem Hinweis markiert, Klasse `leitlinien-stand`): SSC 2026 (Sepsis), ERC/ESICM 2025 (Reanimation), ESC/EACTS Herzklappen 2025, ESC Vorhofflimmern 2024, ESC CCS 2024 und ESC CVD/CKD 2026 (Antiaggregation), KDIGO IgAN 2025 und Lupus 2024 (GN)
+- ⬜ **Überholte Leitlinien einarbeiten** (im Tool mit gelbem Hinweis markiert, Klasse `leitlinien-stand`): ERC/ESICM 2025 (Reanimation), ESC/EACTS Herzklappen 2025, ESC Vorhofflimmern 2024, ESC CCS 2024 und ESC CVD/CKD 2026 (Antiaggregation), KDIGO IgAN 2025 und Lupus 2024 (GN)
 - ⬜ **Druckansicht** verbessern (aktuell nur CKD-Arztbrief print-optimiert)
 - ⬜ Navigation/Links zwischen index.html und crit-care.html
 - ✅ **pd.html Etappe 3:** Katheteranlage und Andialyse

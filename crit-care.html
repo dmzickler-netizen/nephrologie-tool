@@ -1198,7 +1198,7 @@ function renderAkiMgmt(stage, volume, k, ph, hco3, sepsis, nephrotox, rhabdo, co
     html += '<div class="aki-mgmt-block"><div class="aki-mgmt-title">🌊 Volumen-Management: Hypervolämie</div><ul class="aki-mgmt-list"><li>Furosemid i.v. (nicht oral — Resorption unsicher bei Ödemen)</li><li>Diuretika-naiv: Furosemid 80 mg i.v. → Urinoutput >200 ml/2h = Ansprechen</li><li>Vorbestehende Diuretika: mind. 2× Tagesdosis i.v.; Ziel-Einzeldosis max. 200 mg</li><li>Kein Ansprechen nach 2h → Dosis verdoppeln (max. 200 mg Einzeldosis)</li><li>Kombination Thiazid (Chlorothiazid 500–1000 mg i.v.) bei Diuretika-Resistenz</li><li>Versagen → KRT erwägen (Ultrafiltration)</li></ul></div>';
   }
   if (sepsis) {
-    html += '<div class="aki-mgmt-block"><div class="aki-mgmt-title">🦠 Sepsis-assoziiertes AKI</div><ul class="aki-mgmt-list"><li>Sepsis-Quelle schnellstmöglich sanieren (Antibiotika, Fokus-Kontrolle)</li><li>FENa kann &lt;1% sein trotz ATN — Urinmikroskopie entscheidend</li><li>Vasopressor-Therapie (Noradrenalin) zur Aufrechterhaltung MAP ≥65 mmHg</li><li>Konservatives Flüssigkeitsregime nach initialer Resuszitation (SMART, SMART-C)</li></ul></div>';
+    html += '<div class="aki-mgmt-block"><div class="aki-mgmt-title">🦠 Sepsis-assoziiertes AKI</div><ul class="aki-mgmt-list"><li>Sepsis-Quelle schnellstmöglich sanieren (Antibiotika, Fokus-Kontrolle)</li><li>FENa kann &lt;1% sein trotz ATN — Urinmikroskopie entscheidend</li><li>Noradrenalin mit MAP-Ziel 65 mmHg, ab 65 Jahren 60–65 mmHg (SSC 2026, S. 745)</li><li>Konservatives Flüssigkeitsregime nach initialer Resuszitation (SMART, SMART-C)</li></ul></div>';
   }
   if (rhabdo) {
     html += '<div class="aki-mgmt-block"><div class="aki-mgmt-title">💪 Rhabdomyolyse</div><ul class="aki-mgmt-list"><li>Aggressive Volumentherapie: Ringer-Laktat 1–2 l/h initial, Ziel Urinoutput ≥200 ml/h</li><li>Myoglobinurie-Überwachung: Urin dunkelrot/braun → Dipstick Heme+ ohne Erythrozyten</li><li>CK-Verlauf: &gt;10.000 U/l = hohes AKI-Risiko</li><li>Hyperkaliämie und Hyperphosphatämie engmaschig kontrollieren</li><li>NSAIDs, Statine pausieren</li></ul></div>';
@@ -4016,7 +4016,7 @@ laeCalcRisk();
       <div class="ern-condition-text">
         <ul style="margin:4px 0;padding-left:16px;line-height:1.8;">
           <li><strong>Akutphase (Tag 1–3): permissive Unterfütterung</strong> ≤70% des errechneten Ziels</li>
-          <li>EN starten sobald hämodynamisch stabilisiert (Vasopressoren rückläufig)</li>
+          <li>EN starten sobald hämodynamisch stabilisiert (Vasopressoren rückläufig), innerhalb von 72 h (SSC 2026, S. 780)</li>
           <li>Protein 1,5–2,0 g/kg/d</li>
           <li><strong>Propofol</strong> als Kalorienquelle berücksichtigen: 1,1 kcal/ml (bei Dauerinfusion relevant!)</li>
           <li>Glutamin: kein Benefit in Sepsis gezeigt — nicht routinemäßig empfohlen</li>
@@ -7029,7 +7029,7 @@ window.delCalcCiwa = function() {
 .sep-therapie-table th{background:#b71c1c;color:#fff;padding:8px 10px;text-align:left;font-weight:600;}
 .sep-therapie-table td{padding:8px 10px;border-bottom:1px solid #f0f4f8;vertical-align:top;line-height:1.4;}
 .sep-therapie-table tr:nth-child(even) td{background:#fafafa;}
-.sep-therapie-table td:first-child{font-weight:600;color:#37474f;white-space:nowrap;}
+.sep-therapie-table td:first-child{font-weight:600;color:#37474f;max-width:260px;}
 
 .sep-target-table{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:8px;}
 .sep-target-table th{background:#37474f;color:#fff;padding:8px 10px;text-align:left;font-weight:600;}
@@ -7044,46 +7044,80 @@ window.delCalcCiwa = function() {
 
 .sep-warning{background:#fff3e0;border:1.5px solid #ffb74d;border-radius:6px;padding:10px 14px;font-size:.82rem;color:#e65100;margin-top:10px;}
 .sep-warning strong{display:block;margin-bottom:2px;}
+.sep-src,.sep-bundle-text span.sep-src{display:block;font-size:.72rem;color:#1565c0;font-weight:500;line-height:1.4;margin-top:3px;white-space:normal;}
+.sep-na,.sep-bundle-text span.sep-na{display:block;font-size:.72rem;color:#8d6e63;font-style:italic;font-weight:400;line-height:1.4;margin-top:3px;white-space:normal;}
+.sep-vol-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;}
+.sep-vol-inputs label{font-size:.85rem;font-weight:600;color:#37474f;display:block;margin-bottom:6px;}
+@media(max-width:600px){.sep-vol-inputs{grid-template-columns:1fr;}.sep-therapie-table thead{display:none;}.sep-therapie-table,.sep-therapie-table tbody,.sep-therapie-table tr,.sep-therapie-table td{display:block;width:auto;}.sep-therapie-table tr{border-bottom:1px solid #e3eaf5;padding:8px 0;}.sep-therapie-table td,.sep-therapie-table tr:nth-child(even) td{border-bottom:none;background:none;padding:2px 4px;}.sep-therapie-table td:first-child{max-width:none;color:#b71c1c;}}
 </style>
 
 <div class="sep-wrap">
   <!-- Sub-Tab-Navigation -->
   <div class="sep-tab-nav">
     <button class="sep-tab-btn active" onclick="sepShowTab('diagnose',this)">&#128269; Diagnose &amp; Screening</button>
-    <button class="sep-tab-btn" onclick="sepShowTab('bundle',this)">&#9200;&#65039; Hour-1 Bundle</button>
+    <button class="sep-tab-btn" onclick="sepShowTab('bundle',this)">&#9200;&#65039; Sofortmaßnahmen</button>
     <button class="sep-tab-btn" onclick="sepShowTab('therapie',this)">&#128138; Therapie</button>
     <button class="sep-tab-btn" onclick="sepShowTab('monitoring',this)">&#128260; Monitoring</button>
   </div>
 
 
-<div class="leitlinien-stand" style="margin:10px 0 14px;padding:10px 12px;background:#fff8e1;border-left:4px solid #f9a825;border-radius:6px;font-size:.82rem;line-height:1.5;color:#4e342e;"><strong>Neuere Leitlinie erschienen, hier noch nicht eingearbeitet:</strong> Surviving Sepsis Campaign <a href="https://doi.org/10.1007/s00134-026-08361-1" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2026</a> (hier 2018 und 2021). Zeitvorgaben, Zielwerte und Medikamente vor der Anwendung dort prüfen.</div>
+<div style="margin:10px 0 14px;padding:10px 12px;background:#e3f2fd;border-left:4px solid #1565c0;border-radius:6px;font-size:.82rem;line-height:1.5;color:#1a2332;"><strong>Stand: Surviving Sepsis Campaign (SSC) 2026, nur Erwachsene.</strong> Prescott et al., <a href="https://doi.org/10.1097/CCM.0000000000007075" target="_blank" rel="noopener" style="color:#1565c0;font-weight:600;">Crit Care Med 2026;54(4):725–812</a>. Blaue Zeilen nennen Empfehlung (E), Stärke, Evidenz und Seite. Braune Zeilen kennzeichnen Angaben, die nicht aus dieser Leitlinie stammen.</div>
   <!-- ── Sub-Tab 1: Diagnose & Screening ── -->
   <div id="sep-diagnose" class="sep-tab active">
 
     <!-- Sepsis-Definition -->
     <div class="sep-card">
-      <h3>Sepsis-Definition (Singer 2016 / SSC 2021)</h3>
+      <h3>Sepsis-Definition (Sepsis-3, Singer 2016)</h3>
       <div class="sep-def-box">
         <h4>Sepsis</h4>
         <ul>
           <li>Lebensbedrohliche Organdysfunktion durch dysregulierte Wirtsantwort auf Infektion</li>
           <li>Diagnosekriterium: SOFA-Score-Anstieg &#8805;2 Punkte gegenüber Baseline</li>
-          <li>Mortalität: ca. 10%</li>
+          <li>Mortalität: ca. 10% <span class="sep-na">in der Leitlinie nicht angegeben</span></li>
         </ul>
       </div>
       <div class="sep-def-box" style="background:#ffebee;border-color:#ef9a9a;">
         <h4 style="color:#b71c1c;">Septischer Schock</h4>
         <ul>
           <li style="color:#7f0000;">Sepsis + Vasopressor-Bedarf (MAP &#8805;65 mmHg) + Laktat &gt;2 mmol/l trotz adäquater Volumentherapie</li>
-          <li style="color:#7f0000;">Mortalität: ca. 40%</li>
+          <li style="color:#7f0000;">Mortalität: ca. 40% <span class="sep-na">in der Leitlinie nicht angegeben</span></li>
         </ul>
       </div>
     </div>
 
+    <!-- Diagnosesicherheit -->
+    <div class="sep-card">
+      <h3>Wie sicher ist die Sepsis?</h3>
+      <p style="font-size:.82rem;color:#546e7a;margin-bottom:4px;">Klinische Einschätzung aus Anamnese, Untersuchung und Diagnostik. Kein einzelner Biomarker und kein einzelner Test beweist eine Sepsis oder schließt sie aus. Die Einstufung bestimmt den Zeitpunkt der Antibiose (s. Sofortmaßnahmen).</p>
+      <table class="sep-therapie-table">
+        <thead><tr><th>Einstufung</th><th>Bedeutung</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Gesichert</td>
+            <td>Durch Anamnese, Untersuchung und Diagnostik bestätigt, andere Diagnose sehr unwahrscheinlich</td>
+          </tr>
+          <tr>
+            <td>Wahrscheinlich</td>
+            <td>Hoher Verdacht: Sepsis ist die wahrscheinlichste Diagnose</td>
+          </tr>
+          <tr>
+            <td>Möglich</td>
+            <td>Mittlerer Verdacht: eine andere Diagnose ist ebenfalls wahrscheinlich</td>
+          </tr>
+          <tr>
+            <td>Unwahrscheinlich</td>
+            <td>Geringer Verdacht: Befund passt nicht oder eine andere Diagnose ist wahrscheinlicher</td>
+          </tr>
+        </tbody>
+      </table>
+      <span class="sep-src">SSC 2026 · Tabelle 3, S. 736 · E5, Good Practice Statement, S. 740</span>
+    </div>
+
     <!-- qSOFA -->
     <div class="sep-card">
-      <h3>qSOFA-Score (Screening)</h3>
-      <p style="font-size:.82rem;color:#546e7a;margin-bottom:12px;">Schnell-Screening außerhalb der ITS. Jedes Kriterium = 1 Punkt.</p>
+      <h3>qSOFA-Score</h3>
+      <p style="font-size:.82rem;color:#546e7a;margin-bottom:12px;">Jedes Kriterium = 1 Punkt.</p>
+      <div class="sep-warning" style="margin:0 0 12px;"><strong>Nicht als alleiniges Screening verwenden</strong>Empfohlen sind NEWS, NEWS2, MEWS oder SIRS statt qSOFA. Ein niedriger qSOFA schließt eine Sepsis nicht aus: Sensitivität präklinisch 23,1 % (NEWS2: 73,1 %). Ein positiver qSOFA bleibt ein Warnzeichen. <span class="sep-src">SSC 2026 · E4 · stark · moderat · S. 739–740</span></div>
       <div class="sep-check-row">
         <input type="checkbox" id="sep-qsofa1" onchange="sepQsofaCalc()">
         <label class="sep-check-label" for="sep-qsofa1"><strong>Atemfrequenz &#8805;22/min</strong></label>
@@ -7256,66 +7290,107 @@ window.delCalcCiwa = function() {
     </div>
   </div><!-- end sep-diagnose -->
 
-  <!-- ── Sub-Tab 2: Hour-1 Bundle ── -->
+  <!-- ── Sub-Tab 2: Sofortmaßnahmen ── -->
   <div id="sep-bundle" class="sep-tab">
     <div class="sep-card">
-      <h3>Hour-1 Bundle (SSC 2018 / 2021)</h3>
+      <h3>Sofortmaßnahmen</h3>
       <div class="sep-info-box">
-        <strong>Evidenz</strong>
-        Konsequente Umsetzung des Hour-1 Bundles reduziert die Krankenhausmortalität. Dokumentation der Uhrzeit jeder Maßnahme ist obligat (Qualitätsindikator). Bei Septic Shock: alle Maßnahmen sofort, keine Verzögerung.
+        <strong>Notfall: Behandlung sofort beginnen</strong>
+        Sepsis und septischer Schock sind Notfälle. Wenn eine Intensivbehandlung nötig ist: Aufnahme innerhalb von 6 h.
+        <span class="sep-src">SSC 2026 · E9, Good Practice Statement, S. 741 · E15, bedingt, niedrig, S. 745</span>
       </div>
       <ul class="sep-bundle-list">
         <li>
-          <span class="sep-bundle-icon">&#9200;&#65039;</span>
+          <span class="sep-bundle-icon">&#129516;</span>
           <div class="sep-bundle-text">
-            <strong>1. Laktat messen</strong>
-            <span>Arteriell oder venös. Ziel: &lt;2 mmol/l. Bei Laktat &#8805;4 mmol/l: sofortige aggressive Intervention. Kontrolle nach 2h wenn erhöht. Laktat-Clearance &gt;10%/h als Ziel.</span>
+            <strong>1. Blutkulturen abnehmen</strong>
+            <span>So früh wie möglich, am besten vor dem Antibiotikum. Die Abnahme darf die Antibiose nicht verzögern, vor allem nicht bei Hypotension. Üblich: zwei Entnahmestellen, 10 ml je Flasche. Die deutsche Leitlinie 2025 empfiehlt laut SSC eine einzige Entnahmestelle.</span><span class="sep-src">SSC 2026 · E7 · stark · niedrig · S. 740–741</span>
           </div>
         </li>
         <li>
-          <span class="sep-bundle-icon">&#129516;</span>
+          <span class="sep-bundle-icon">&#9200;&#65039;</span>
           <div class="sep-bundle-text">
-            <strong>2. Blutkulturen abnehmen (2&#215;2)</strong>
-            <span>Aerob + anaerob, VOR Antibiose-Gabe. Wenn möglich: 1 Set periphervenös + 1 Set durch ZVK. Mindestvolumen: 8&#8211;10 ml pro Flasche. Bei Immunsuppression: ggf. Pilzkulturen ergänzen.</span>
+            <strong>2. Laktat messen</strong>
+            <span>Bei erhöhtem Laktat oder Schock seriell kontrollieren. Volumen nach dem ersten Bolus individuell steuern und <strong style="display:inline;font-size:inherit;">nicht bis zur Laktat-Normalisierung weitergeben</strong>. Beispiel für die Verlaufskontrolle: Abfall ≥10 % alle 2 h; die beste Schwelle ist unklar.</span><span class="sep-src">SSC 2026 · E8 und E51 · bedingt · niedrig · S. 741, 763–764</span>
           </div>
         </li>
         <li>
           <span class="sep-bundle-icon">&#128138;</span>
           <div class="sep-bundle-text">
-            <strong>3. Breitspektrum-Antibiotika i.v.</strong>
-            <span>Innerhalb 1h bei Sepsis, <em>sofort</em> bei septischem Schock. Jede Stunde Verzögerung erhöht Mortalität um ca. 7%. Empirische Auswahl nach Fokus und Resistenzlage (s. Therapie-Tab).</span>
+            <strong>3. Antibiotikum: Zeitpunkt nach Sicherheit und Schock</strong>
+            <span>Siehe Tabelle unten. Auswahl nach Fokus und Resistenzlage (s. Therapie).</span>
           </div>
         </li>
         <li>
           <span class="sep-bundle-icon">&#128167;</span>
           <div class="sep-bundle-text">
-            <strong>4. Volumentherapie: 30 ml/kg i.v.</strong>
-            <span>Bei Hypotension (MAP &lt;65) oder Laktat &#8805;4 mmol/l. Balancierte Kristalloide bevorzugen (Ringer-Laktat, Plasma-Lyte). Kein HES. NaCl 0,9% wenn nötig, aber Cave hyperchlorämische Azidose. Volumenansprechen prüfen: PLR, PPV, Echo.</span>
+            <strong>4. Volumen: mindestens 30 ml/kg in den ersten 3 h</strong>
+            <span>Bei Hypoperfusion oder septischem Schock. Hinweise auf Hypoperfusion: MAP &lt;65 mmHg, systolisch &lt;90 mmHg, deutlich unter dem gewohnten Blutdruck oder erhöhtes Laktat, auch &gt;2 bis &lt;4 mmol/l erwägen. Balancierte Kristalloide bevorzugen (bei Schädel-Hirn-Trauma NaCl 0,9 %). Kein HES, möglichst keine Gelatine. Ansprechen dynamisch prüfen: passives Beinheben, Schlagvolumen, Pulsdruckvariation.</span><span class="sep-src">SSC 2026 · E10, bedingt, niedrig, S. 742 · E44, bedingt, moderat · E46, stark dagegen, hoch · E47, bedingt dagegen, moderat, S. 729 · E49, bedingt, niedrig, S. 730</span>
           </div>
         </li>
         <li>
           <span class="sep-bundle-icon">&#128308;</span>
           <div class="sep-bundle-text">
-            <strong>5. Vasopressoren bei MAP &lt;65 mmHg</strong>
-            <span>Noradrenalin als 1. Wahl. Über ZVK oder großlumigen peripheren Zugang. Ziel: MAP &#8805;65 mmHg (&#8805;70&#8211;80 bei chron. Hypertonie). Parallel Volumen weiter optimieren.</span>
+            <strong>5. Noradrenalin, wenn die Hypotension anhält</strong>
+            <span>MAP-Ziel zu Beginn 65 mmHg (Spanne etwa ±5), <strong style="display:inline;font-size:inherit;">ab 65 Jahren 60–65 mmHg</strong>. Peripher beginnen statt auf den ZVK zu warten. Bei instabilem Schock können Volumen und Vasopressor im Einzelfall gleichzeitig starten.</span><span class="sep-src">SSC 2026 · E11 und E12, bedingt, sehr niedrig, S. 743–744 · E13, stark, moderat · E14, bedingt, niedrig, S. 745</span>
+          </div>
+        </li>
+        <li>
+          <span class="sep-bundle-icon">&#9757;&#65039;</span>
+          <div class="sep-bundle-text">
+            <strong>6. Rekapillarisierungszeit mitverfolgen</strong>
+            <span>Ergänzend zu den anderen Zeichen der Durchblutung. Zielwert in den Studien: ≤3 s.</span><span class="sep-src">SSC 2026 · E52 · bedingt · niedrig · S. 764</span>
           </div>
         </li>
       </ul>
     </div>
 
+    <!-- Zeitpunkt der Antibiose -->
+    <div class="sep-card">
+      <h3>Wann das Antibiotikum?</h3>
+      <table class="sep-therapie-table">
+        <thead><tr><th>Situation</th><th>Zeitpunkt</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Septischer Schock (möglich, wahrscheinlich oder gesichert)</td>
+            <td><strong>Sofort, möglichst innerhalb 1 h</strong><span class="sep-src">SSC 2026 · E16 · stark · sehr niedrig · S. 746</span></td>
+          </tr>
+          <tr>
+            <td>Sepsis wahrscheinlich oder gesichert, kein Schock</td>
+            <td><strong>Sofort, möglichst innerhalb 1 h</strong><span class="sep-src">SSC 2026 · E17 · stark · sehr niedrig · S. 746</span></td>
+          </tr>
+          <tr>
+            <td>Sepsis möglich, kein Schock</td>
+            <td>Rasch abklären. Bleibt der Verdacht bestehen: <strong>innerhalb 3 h</strong> ab dem ersten Verdacht<span class="sep-src">SSC 2026 · E18 · bedingt · sehr niedrig · S. 746</span></td>
+          </tr>
+          <tr>
+            <td>Infektion unwahrscheinlich, kein Schock</td>
+            <td><strong>Zurückstellen</strong> und engmaschig überwachen<span class="sep-src">SSC 2026 · E20 · bedingt · sehr niedrig · S. 746</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:.82rem;color:#546e7a;margin-top:10px;">Procalcitonin nicht heranziehen, um über den Beginn zu entscheiden. <span class="sep-src">SSC 2026 · E22 · bedingt · sehr niedrig · S. 748</span></p>
+    </div>
+
     <!-- Volumen-Rechner -->
     <div class="sep-card">
       <h3>Volumen-Rechner (30 ml/kg)</h3>
-      <label style="font-size:.85rem;font-weight:600;color:#37474f;display:block;margin-bottom:6px;">Körpergewicht (kg)</label>
-      <input type="number" class="sep-input" id="sep-vol-weight" placeholder="z.B. 75" min="30" max="200" oninput="sepVolCalc()" style="max-width:200px;">
+      <div class="sep-vol-inputs">
+        <div><label for="sep-vol-weight">Körpergewicht (kg)</label><input type="number" class="sep-input" id="sep-vol-weight" placeholder="z.B. 75" min="30" max="300" oninput="sepVolCalc()"></div>
+        <div><label for="sep-vol-height">Größe (cm)</label><input type="number" class="sep-input" id="sep-vol-height" placeholder="z.B. 175" min="120" max="230" oninput="sepVolCalc()"></div>
+        <div><label for="sep-vol-sex">Geschlecht</label><select class="sep-input" id="sep-vol-sex" onchange="sepVolCalc()"><option value="">Bitte wählen</option><option value="m">Männlich</option><option value="w">Weiblich</option></select></div>
+      </div>
       <div class="sep-vol-calc" id="sep-vol-result" style="display:none;">
-        <h4>Empfohlenes Volumen (30 ml/kg)</h4>
+        <h4>Mindestvolumen in den ersten 3 h (30 ml/kg)</h4>
         <div class="sep-vol-result" id="sep-vol-ml">&#8212;</div>
         <small id="sep-vol-note"></small>
       </div>
       <div class="sep-warning" style="margin-top:12px;">
         <strong>Klinische Einschätzung obligat</strong>
-        Volumengabe nicht schematisch &#8212; Volumenstatus klinisch und sonographisch beurteilen (IVC-Kollapsibilität, Lungenwasser-POCUS). Herzinsuffizienz: engmaschige Überwachung, ggf. früher Vasopressor-Beginn.
+        Menge an den Patienten anpassen und häufig neu beurteilen, um Unter- und Überwässerung zu vermeiden. Bei untergewichtigen oder kachektischen Patienten besonders auf Überwässerung achten. Schäden durch Volumen treten laut Leitlinie meist erst bei deutlich größeren Mengen auf (z.&nbsp;B. &gt;50 ml/kg).
+        <br>Dialyse und Herzinsuffizienz: In einer retrospektiven Auswertung war das Unterschreiten von 30 ml/kg auch bei diesen Patienten mit höherer Krankenhausmortalität verbunden.
+        <br>Die Leitlinie der ESICM (European Society of Intensive Care Medicine) formuliert anders: <em>bis zu</em> 30 ml/kg in der Anfangsphase.
+        <span class="sep-src">SSC 2026 · E10 · bedingt · niedrig · S. 742–743</span>
       </div>
     </div>
   </div><!-- end sep-bundle -->
@@ -7328,7 +7403,17 @@ window.delCalcCiwa = function() {
       <h3>Empirische Antibiotika-Therapie</h3>
       <div class="sep-warning" style="margin-bottom:12px;">
         <strong>Wichtig: Immer Loading-Dose unabhängig von GFR!</strong>
-        De-Eskalation nach 48&#8211;72h nach Antibiogramm. Therapiedauer i.d.R. 7&#8211;10 Tage. Lokale Resistenzlage beachten.
+        De-Eskalation nach 48&#8211;72h nach Antibiogramm. Lokale Resistenzlage beachten. <span class="sep-na">Wirkstoffe, Dosen, GFR-Angabe und 48–72 h: in der Leitlinie nicht angegeben. Die Auswahl liegt ausdrücklich außerhalb der Leitlinie (S. 750).</span>
+      </div>
+      <div class="sep-info-box" style="margin-bottom:12px;">
+        <strong>Betalaktame verlängert infundieren</strong>
+        Nach der Startdosis als verlängerte Infusion (mindestens halbes Dosisintervall) oder kontinuierlich geben, nicht als Kurzinfusion. Besonders wichtig bei Piperacillin/Tazobactam und Carbapenemen. Spiegelbestimmung im Einzelfall, z.&nbsp;B. bei Nierenversagen oder Nierenersatz.
+        <span class="sep-src">SSC 2026 · E33 · stark · moderat · E34 · bedingt · sehr niedrig · S. 754–755</span>
+      </div>
+      <div class="sep-info-box" style="margin-bottom:12px;">
+        <strong>Spektrum nur so breit wie nötig</strong>
+        Multiresistente Erreger (MRE) nur bei hohem Risiko für den jeweiligen Erreger abdecken: Besiedlung oder Infektion damit, längere Breitspektrum-Antibiose, langer Aufenthalt auf einer Station mit hoher Prävalenz. Anaerobier nur bei Risiko abdecken: Abdomen, tiefer gynäkologischer Fokus, nekrotisierende Weichteilinfektion, Kopf-Hals, Hirnabszess, Empyem. Piperacillin/Tazobactam und Carbapeneme sind trotz Anaerobier-Wirkung vertretbar, wenn sie für die MRE-Abdeckung gebraucht werden.
+        <span class="sep-src">SSC 2026 · E25, 26, 28, 29 · bedingt · sehr niedrig · S. 728, 749–751</span>
       </div>
       <table class="sep-therapie-table">
         <thead>
@@ -7345,15 +7430,15 @@ window.delCalcCiwa = function() {
           </tr>
           <tr>
             <td>Immunsupprimiert / Neutropenie</td>
-            <td>Pip/Tazobactam 4,5 g q6h i.v.<br>+ Caspofungin 70 mg Loading &#8594; 50 mg/d<br><small style="color:#546e7a;">+ Aciclovir 5 mg/kg q8h i.v. bei HSV/VZV-Risiko</small></td>
+            <td>Pip/Tazobactam 4,5 g q6h i.v.<br><small style="color:#546e7a;">Antimykotikum nicht routinemäßig, nur im Einzelfall bei Risikofaktoren (Immunsuppression, lange Antibiose, langer Aufenthalt, abdomineller Fokus): Caspofungin 70 mg Loading &#8594; 50 mg/d</small><span class="sep-src">SSC 2026 · E27 · bedingt dagegen · niedrig · S. 750</span><small style="color:#546e7a;">+ Aciclovir 5 mg/kg q8h i.v. bei HSV/VZV-Risiko</small></td>
           </tr>
           <tr>
             <td>Septischer Schock / schwer</td>
-            <td>Meropenem 2 g q8h i.v. (30-min-Infusion)<br><small style="color:#546e7a;">Breitestes empirisches Spektrum, Karbapenem-Sparing wenn möglich</small></td>
+            <td>Auswahl nach Fokus und MRE-Risiko wie in den übrigen Zeilen. Meropenem nicht allein wegen des Schocks, sondern bei hohem Risiko für resistente Erreger.</td>
           </tr>
           <tr>
-            <td>MRGN-Risiko (Dialyse, Ausland, Vorbehandlung)</td>
-            <td>Meropenem 2 g q8h i.v. empirisch<br><small style="color:#546e7a;">+ ggf. Colistin bei CRKP. Infektiologie-Konsil empfohlen.</small></td>
+            <td>Hohes MRGN-Risiko (z.&nbsp;B. Besiedlung, frühere Infektion, lange Vorbehandlung)</td>
+            <td>Meropenem 2 g q8h i.v. empirisch, nach der ersten Dosis verlängert<br><small style="color:#546e7a;">+ ggf. Colistin bei CRKP. Infektiologie-Konsil empfohlen.</small></td>
           </tr>
           <tr>
             <td>Urosepsis (keine Komplikationen)</td>
@@ -7366,8 +7451,10 @@ window.delCalcCiwa = function() {
         </tbody>
       </table>
       <div class="sep-info-box" style="margin-top:14px;">
-        <strong>PCT-gesteuertes De-Eskalationsprotokoll</strong>
-        PCT-Abfall &gt;80% vom Ausgangswert &#8594; Absetzen der Antibiotika erwägen. Tägliche Re-Evaluation: Fokus saniert? Antibiogramm vorhanden? Spektrum einengbar?
+        <strong>Deeskalation und Dauer</strong>
+        Spektrum einengen oder absetzen, sobald Erreger und Antibiogramm vorliegen (stark), möglichst auch bei negativen Endkulturen (bedingt). Bei saniertem Fokus eher kürzer als länger behandeln. In der BALANCE-Studie waren 7 Tage den 14 Tagen bei Blutstrominfektion nicht unterlegen. Ist die Dauer unklar: Procalcitonin <em>zusammen mit</em> dem klinischen Bild nutzen.
+        <span class="sep-src">SSC 2026 · E36 und E37, sehr niedrig, S. 755 · E39, bedingt, sehr niedrig, S. 756–757 · E40, bedingt, niedrig, S. 757</span>
+        <span class="sep-na">Procalcitonin-Abfall >80 % als Absetzkriterium: in der Leitlinie nicht angegeben</span>
       </div>
     </div>
 
@@ -7380,30 +7467,42 @@ window.delCalcCiwa = function() {
         </thead>
         <tbody>
           <tr>
-            <td>Noradrenalin (NE) &#8212; 1. Wahl</td>
+            <td>Noradrenalin &#8212; 1. Wahl</td>
             <td>0,05&#8211;3 µg/kg/min</td>
-            <td>Ziel MAP &#8805;65 mmHg; über ZVK oder großlumigen pVZ; Titrieren nach Wirkung</td>
+            <td>Vor Dopamin, Adrenalin, Vasopressin und Angiotensin II. <span class="sep-src">SSC 2026 · E53, stark, S. 730 (Evidenz hoch gegenüber Dopamin, niedrig gegenüber Adrenalin) · E55, bedingt</span></td>
           </tr>
           <tr>
-            <td>Vasopressin &#8212; 2. Wahl (Add-on)</td>
+            <td>Vasopressin &#8212; zusätzlich</td>
             <td>0,03 IE/min (fix)</td>
-            <td>NE-sparend, keine Titration; cave: digitale Ischämie bei hohen Dosen</td>
+            <td>Wenn Noradrenalin gesteigert werden muss. Praxis des Gremiums: Beginn im Median bei Noradrenalin 0,3 µg/kg/min (mittlere Hälfte 0,2&#8211;0,5). Cave: digitale Ischämie <span class="sep-src">SSC 2026 · E56 · bedingt · moderat · S. 766</span></td>
           </tr>
           <tr>
-            <td>Dobutamin &#8212; kardiogene Komponente</td>
-            <td>2,5&#8211;20 µg/kg/min</td>
-            <td>Bei CI &lt;2,2 l/min/m&#178; oder klinischen Zeichen der Minderperfusion; cave: Tachykardie</td>
-          </tr>
-          <tr>
-            <td>Adrenalin &#8212; Reservemittel</td>
+            <td>Adrenalin &#8212; dritter Schritt</td>
             <td>0,05&#8211;1 µg/kg/min</td>
-            <td>Nur bei therapierefraktärem Schock; cave: Laktat &#8593; (metabolischer Effekt), Tachyarrhythmie</td>
+            <td>Wenn der MAP trotz Noradrenalin und Vasopressin nicht reicht. Praxis des Gremiums: im Median bei Noradrenalin 0,8 µg/kg/min (0,5&#8211;1,0). Cave: Laktat &#8593;, Tachyarrhythmie <span class="sep-src">SSC 2026 · E57 · bedingt · sehr niedrig · S. 766</span></td>
+          </tr>
+          <tr>
+            <td>Dobutamin &#8212; bei kardialer Dysfunktion</td>
+            <td>2,5&#8211;20 µg/kg/min</td>
+            <td>Bei anhaltender Minderperfusion trotz Volumen und ausreichendem Blutdruck: zusätzlich zu Noradrenalin; alternativ Adrenalin allein. Cave: Tachykardie <span class="sep-src">SSC 2026 · E60 und E61 · bedingt · sehr niedrig · S. 730–731, 767</span></td>
           </tr>
         </tbody>
       </table>
+      <span class="sep-na">Dosisspannen: in der Leitlinie nicht angegeben</span>
       <div class="sep-warning" style="margin-top:10px;">
-        <strong>MAP-Ziel anpassen:</strong>
-        Bei chron. Hypertonie: MAP &#8805;70&#8211;80 mmHg anstreben. NE-Gabe über peripheren Zugang: großlumig (18G), Ellenbeuge/V. antecubiti, engmaschige Überwachung auf Paravasation.
+        <strong>MAP-Ziel: 65 mmHg, ab 65 Jahren 60&#8211;65 mmHg</strong>
+        Anfangsziel, praktikable Spanne etwa ±5 mmHg. Keine Ausnahme für chronische Hypertonie. In einer Studie brauchten Hypertoniker mit höherem Ziel (80&#8211;85 mmHg) zwar seltener Nierenersatz (Subgruppe, absolut &#8722;10,5 %), Vorhofflimmern war unter höherem Ziel aber häufiger.
+        <span class="sep-src">SSC 2026 · E13 · stark · moderat · E14 · bedingt · niedrig · S. 745</span>
+      </div>
+      <div class="sep-info-box" style="margin-top:10px;margin-bottom:0;">
+        <strong>Vasopressor über die periphere Vene</strong>
+        Peripher beginnen, statt auf den ZVK zu warten. Auf guten Zugang und Paravasation achten (Komplikationsrate gepoolt 5,97 %). Für Dauer, Dosis, Kanülengröße und Ort reichen die Daten nicht für eine Empfehlung.
+        <span class="sep-src">SSC 2026 · E12 · bedingt · sehr niedrig · S. 744</span>
+      </div>
+      <div class="sep-info-box" style="margin-top:10px;margin-bottom:0;">
+        <strong>Nicht einsetzen (bedingte Empfehlung dagegen)</strong>
+        Terlipressin, Levosimendan, Betablocker zur Schockbehandlung. Methylenblau: Datenlage unzureichend.
+        <span class="sep-src">SSC 2026 · E54, 59, 62, 64 · S. 730–731</span>
       </div>
     </div>
 
@@ -7411,16 +7510,17 @@ window.delCalcCiwa = function() {
     <div class="sep-card">
       <h3>Steroid-Therapie (Hydrokortison)</h3>
       <div>
-        <p style="font-size:.88rem;color:#37474f;margin-bottom:8px;"><strong>Indikation (APROCCHSS 2018 / SSC 2021):</strong> Septischer Schock + Noradrenalin-Bedarf &#8805;0,25 µg/kg/min nach 1&#8211;2h adäquater Volumen- und Vasopressor-Therapie</p>
-        <p style="font-size:.88rem;color:#37474f;margin-bottom:8px;"><strong>Dosis:</strong> Hydrokortison 200 mg/d &#8212; als Perfusor kontinuierlich (200 mg/24h) oder fraktioniert (50 mg q6h i.v.)</p>
-        <p style="font-size:.88rem;color:#37474f;margin-bottom:8px;"><strong>Dauer:</strong> Mindestens 4&#8211;7 Tage; ausschleichen sobald Vasopressor-Bedarf rückläufig (ACTH-Test nicht erforderlich)</p>
-        <p style="font-size:.88rem;color:#546e7a;"><em>Cave: Hyperglykämie (Insulin-Perfusor anpassen), Myopathie bei Langzeittherapie</em></p>
+        <p style="font-size:.88rem;color:#37474f;margin-bottom:8px;"><strong>Indikation:</strong> Septischer Schock. Eine Noradrenalin-Schwelle nennt die Empfehlung nicht. Praxis des Gremiums: Beginn unter 0,2 µg/kg/min (34 %), bei 0,2&#8211;0,3 (38 %), über 0,3 (28 %). Bei Sepsis ohne Schock kein Hinweis auf Nutzen. <span class="sep-src">SSC 2026 · E79 · bedingt · niedrig · S. 775</span></p>
+        <p style="font-size:.88rem;color:#37474f;margin-bottom:8px;"><strong>Dosis:</strong> Hydrokortison 200 mg/d &#8212; als Perfusor kontinuierlich (200 mg/24h) oder fraktioniert (50 mg q6h i.v.). Praxis: 90 % des Gremiums geben 200 mg/24 h, 86 % als Einzeldosen. Über 260 mg/d kein zusätzlicher Nutzen. <span class="sep-src">SSC 2026 · Begleittext, S. 775</span></p>
+        <p style="font-size:.88rem;color:#37474f;margin-bottom:8px;"><strong>Dauer:</strong> In der größten Studie (ADRENAL) 7 Tage. Absetzen bei klinischer Besserung: 61 % des Gremiums ohne Ausschleichen, 39 % mit. <span class="sep-src">SSC 2026 · Begleittext, S. 775; keine formale Empfehlung</span></p>
+        <p style="font-size:.88rem;color:#546e7a;"><em>Cave: Hyperglykämie, Hypernatriämie, Myopathie bei Langzeittherapie</em></p>
       </div>
     </div>
 
     <!-- Fokussanierung -->
     <div class="sep-card">
       <h3>Fokussanierung</h3>
+      <div class="sep-warning" style="margin:0 0 10px;"><strong>Möglichst innerhalb von 6 h, früher ist besser</strong>Gilt für jeden sanierungsbedürftigen Fokus ab Diagnose. Langes Stabilisieren ohne Sanierung hilft gerade im Schock selten. <span class="sep-src">SSC 2026 · E24 · bedingt · sehr niedrig · S. 749</span></div>
       <table class="sep-therapie-table">
         <thead>
           <tr><th>Fokus</th><th>Maßnahme &amp; Zeitfenster</th></tr>
@@ -7431,8 +7531,8 @@ window.delCalcCiwa = function() {
             <td>Sofortige OP (&lt;6h). Chirurgie-Konsil notfallmäßig.</td>
           </tr>
           <tr>
-            <td>Abszess &gt;3 cm</td>
-            <td>CT-gesteuerte Drainage (&lt;12h) oder chirurgisch</td>
+            <td>Abszess</td>
+            <td>CT-gesteuerte Drainage oder chirurgisch (möglichst &#8804;6 h)</td>
           </tr>
           <tr>
             <td>Nekrotisierende Fasziitis</td>
@@ -7440,7 +7540,7 @@ window.delCalcCiwa = function() {
           </tr>
           <tr>
             <td>Infizierte Prothese / Fremdmaterial</td>
-            <td>Entfernung anstreben (&lt;12h), ggf. Staged-Procedure</td>
+            <td>Entfernung anstreben (möglichst &#8804;6 h), ggf. Staged-Procedure</td>
           </tr>
           <tr>
             <td>ZVK-assoziierte Bakteriämie</td>
@@ -7452,10 +7552,11 @@ window.delCalcCiwa = function() {
           </tr>
           <tr>
             <td>Cholangitis mit Obstruktion</td>
-            <td>ERCP / PTC (&lt;12&#8211;24h)</td>
+            <td>ERCP / PTC (möglichst &#8804;6 h)</td>
           </tr>
         </tbody>
       </table>
+      <span class="sep-na">Einzelne Verfahren je Fokus: in der Leitlinie nicht im Einzelnen angegeben</span>
     </div>
 
     <!-- Supportive Maßnahmen -->
@@ -7468,35 +7569,51 @@ window.delCalcCiwa = function() {
         <tbody>
           <tr>
             <td>Glukosekontrolle</td>
-            <td>Ziel 140&#8211;180 mg/dl; Insulin-Perfusor bei BZ &gt;180; engmaschige BZ-Kontrollen (q1&#8211;2h)</td>
+            <td>Insulin ab &#8805;180 mg/dl (10 mmol/l) beginnen; engmaschige Kontrollen <span class="sep-src">SSC 2026 · E92 · stark · moderat · S. 780</span><span class="sep-na">Zielbereich 140–180 mg/dl: in der Leitlinie nicht angegeben</span></td>
           </tr>
           <tr>
             <td>Transfusion</td>
-            <td>Hb-Ziel &#8805;7 g/dl (restriktiv); &#8805;9 g/dl bei ACS oder aktiver Blutung</td>
+            <td>Restriktive Strategie <span class="sep-src">SSC 2026 · E90 · stark · moderat · S. 780</span><span class="sep-na">Hb ≥7 g/dl, ≥9 g/dl bei ACS oder aktiver Blutung: Grenzwerte in der Leitlinie nicht angegeben</span></td>
           </tr>
           <tr>
             <td>DVT-Prophylaxe</td>
-            <td>NMH nach Nierenfunktion (s. ABx/Antikoag-Tab); mechanisch bei Blutungsrisiko</td>
+            <td>Medikamentös, wenn keine Kontraindikation; NMH vor unfraktioniertem Heparin, Dosis nach Nierenfunktion (s. ABx/Antikoag-Tab). Keine zusätzliche mechanische Prophylaxe <span class="sep-src">SSC 2026 · E97 und E98 · stark · moderat · E99 · bedingt · moderat · S. 732</span><span class="sep-na">Nur mechanisch bei Blutungsrisiko: in der Leitlinie nicht angegeben</span></td>
           </tr>
           <tr>
             <td>Stressulkusprophylaxe</td>
-            <td>PPI bei: Beatmung &gt;48h, Koagulopathie, Vorulkus, hochdosiertem Kortison</td>
+            <td>PPI bei Risikofaktoren für eine Blutung: akutes Nierenversagen, Gerinnungsstörung, Schock, chronisches Leberversagen, männliches Geschlecht <span class="sep-src">SSC 2026 · E87 · bedingt · moderat · S. 778–779</span><span class="sep-na">Beatmung >48 h, Vorulkus, hochdosiertes Kortison: in der Leitlinie nicht angegeben</span></td>
           </tr>
           <tr>
             <td>Enterale Ernährung</td>
-            <td>Beginn innerhalb 24&#8211;48h (s. Ernährungs-Tab); parenterale Ernährung erst nach &gt;7 Tagen unzureichender enteraler Zufuhr</td>
+            <td>Früh beginnen, innerhalb 72 h (s. Ernährungs-Tab) <span class="sep-src">SSC 2026 · E91 · bedingt · sehr niedrig · S. 780</span><span class="sep-na">Parenteral erst nach >7 Tagen: in der Leitlinie nicht angegeben</span></td>
           </tr>
           <tr>
             <td>Nierenersatztherapie</td>
-            <td>Frühzeitig bei AKI + Hypervolämie, Azidose (pH &lt;7,1), Hyperkaliämie &gt;6,5 mmol/l, Urämie</td>
+            <td><strong>Kein Nierenersatz ohne eindeutige Indikation.</strong> Bei Indikation kontinuierlich oder intermittierend <span class="sep-src">SSC 2026 · E93 · bedingt dagegen · moderat · E94 · bedingt · niedrig · S. 780</span><span class="sep-na">Übliche Indikationen (Hypervolämie, pH <7,1, Kalium >6,5 mmol/l, Urämie): in der Leitlinie nicht angegeben</span></td>
           </tr>
           <tr>
             <td>Beatmung (falls notwendig)</td>
-            <td>Tidalvolumen 6 ml/kg IBW; Plateau-Druck &lt;30 cmH&#8322;O; Bauchlage bei P/F &lt;150</td>
+            <td>Bei ARDS 6 ml/kg, Plateaudruck höchstens 30 cmH&#8322;O; bei mittelschwerem bis schwerem ARDS Bauchlage &gt;12 h täglich. Ohne ARDS 6&#8211;8 ml/kg Idealgewicht <span class="sep-src">SSC 2026 · E71 und E73, stark, hoch · E76, bedingt, moderat · E72, bedingt, niedrig · S. 731</span></td>
           </tr>
           <tr>
-            <td>Temperaturmanagement</td>
-            <td>Antipyrese (Paracetamol 1 g q6h) bei T &gt;39&#176;C mit Kreislaufinstabilität. Cave: kein NSAID.</td>
+            <td>Fieber</td>
+            <td>Nicht senken, um die Prognose zu verbessern. Ausnahmen: Schmerzen, Beschwerden, neurologische Intensivpatienten, nach Kreislaufstillstand <span class="sep-src">SSC 2026 · E80 · bedingt dagegen · sehr niedrig · S. 775–776</span></td>
+          </tr>
+          <tr>
+            <td>Bikarbonat</td>
+            <td>Nicht bei Laktatazidose durch Minderperfusion, um Kreislauf oder Vasopressorbedarf zu verbessern. Erwägen bei septischem Schock mit pH &#8804;7,2 <strong>und</strong> akutem Nierenversagen AKIN 2 oder 3 <span class="sep-src">SSC 2026 · E95 · bedingt dagegen · niedrig · E96 · bedingt · sehr niedrig · S. 780</span></td>
+          </tr>
+          <tr>
+            <td>Volumenentzug nach der Akutphase</td>
+            <td>Aktiv entwässern: zuerst Diuretika, wenn das nicht reicht Ultrafiltration. Nicht, solange Vasopressoren steigen oder hoch dosiert sind oder noch Volumen gebraucht wird <span class="sep-src">SSC 2026 · E89 · bedingt · sehr niedrig · S. 779</span></td>
+          </tr>
+          <tr>
+            <td>Blutreinigung</td>
+            <td>Keine Hämoperfusion (auch nicht mit Polymyxin B), Hochdosis-Hämofiltration oder Plasmaaustausch als Sepsistherapie <span class="sep-src">SSC 2026 · E83 · bedingt dagegen · sehr niedrig · E84 · bedingt dagegen · niedrig · S. 776</span></td>
+          </tr>
+          <tr>
+            <td>Ebenfalls nicht</td>
+            <td>Vitamin C i.v., Immunglobuline i.v., Vitamin D als Sepsistherapie, Probiotika <span class="sep-src">SSC 2026 · E81, 82, 85, 88 · bedingt dagegen · S. 776–779</span></td>
           </tr>
         </tbody>
       </table>
@@ -7514,16 +7631,17 @@ window.delCalcCiwa = function() {
           <tr><th>Parameter</th><th>Zielbereich</th></tr>
         </thead>
         <tbody>
-          <tr><td>MAP</td><td>&#8805;65 mmHg (&#8805;70&#8211;80 bei chron. Hypertonie)</td></tr>
-          <tr><td>Laktat</td><td>&lt;2 mmol/l; Abfall &gt;10%/h wenn erhöht; Kontrolle q2h</td></tr>
-          <tr><td>Diurese</td><td>&#8805;0,5 ml/kg/h</td></tr>
-          <tr><td>SvO&#8322; (ZVK)</td><td>&#8805;70% (Orientierungswert, kein Routine-Ziel mehr)</td></tr>
-          <tr><td>Hämoglobin</td><td>&#8805;7 g/dl (&#8805;9 bei ACS / aktiver Blutung)</td></tr>
-          <tr><td>Thrombozyten</td><td>&gt;50/nl bei aktiver Blutung; &gt;20/nl prophylaktisch</td></tr>
-          <tr><td>Glukose</td><td>140&#8211;180 mg/dl</td></tr>
-          <tr><td>Temperatur</td><td>Antipyrese bei &gt;39&#176;C mit Kreislaufinstabilität</td></tr>
-          <tr><td>pCO&#8322; / pH</td><td>pH &gt;7,25 anstreben; permissive Hyperkapnie bei ARDS</td></tr>
-          <tr><td>Kreatinin / Diurese</td><td>AKI-Staging (s. AKI-Tab), frühzeitig Nierenersatz erwägen</td></tr>
+          <tr><td>MAP</td><td>65 mmHg (±5); ab 65 Jahren 60&#8211;65 mmHg <span class="sep-src">SSC 2026 · E13, E14 · S. 745</span></td></tr>
+          <tr><td>Laktat</td><td>Verlauf statt Normalwert: z.&nbsp;B. Abfall &#8805;10 % alle 2 h <span class="sep-src">SSC 2026 · E51 · S. 763–764</span></td></tr>
+          <tr><td>Rekapillarisierungszeit</td><td>&#8804;3 s (Studienziel) <span class="sep-src">SSC 2026 · E52 · S. 764</span></td></tr>
+          <tr><td>Diurese</td><td>&#8805;0,5 ml/kg/h <span class="sep-na">in der Leitlinie nicht angegeben</span></td></tr>
+          <tr><td>SvO&#8322; (ZVK)</td><td>&#8805;70% (Orientierungswert, kein Routine-Ziel mehr) <span class="sep-na">in der Leitlinie nicht angegeben</span></td></tr>
+          <tr><td>Hämoglobin</td><td>&#8805;7 g/dl (&#8805;9 bei ACS / aktiver Blutung) <span class="sep-na">in der Leitlinie nicht angegeben</span></td></tr>
+          <tr><td>Thrombozyten</td><td>&gt;50/nl bei aktiver Blutung; &gt;20/nl prophylaktisch <span class="sep-na">in der Leitlinie nicht angegeben</span></td></tr>
+          <tr><td>Glukose</td><td>Insulin ab &#8805;180 mg/dl <span class="sep-src">SSC 2026 · E92 · S. 780</span></td></tr>
+          <tr><td>Temperatur</td><td>Kein Zielwert, keine routinemäßige Fiebersenkung <span class="sep-src">SSC 2026 · E80 · S. 775</span></td></tr>
+          <tr><td>pCO&#8322; / pH</td><td>pH &gt;7,25 anstreben; permissive Hyperkapnie bei ARDS <span class="sep-na">in der Leitlinie nicht angegeben</span></td></tr>
+          <tr><td>Kreatinin / Diurese</td><td>AKI-Staging (s. AKI-Tab); Nierenersatz nur bei eindeutiger Indikation <span class="sep-src">SSC 2026 · E93 · S. 780</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -7532,7 +7650,7 @@ window.delCalcCiwa = function() {
     <div class="sep-card">
       <h3>Prognose-Orientierung</h3>
       <div class="sep-def-box">
-        <h4>APACHE II (Referenz)</h4>
+        <h4>APACHE II (Referenz)</h4><span class="sep-na">in der Leitlinie nicht angegeben</span>
         <ul>
           <li>Score 0&#8211;4: Mortalität ca. 4%; Score 10&#8211;14: ca. 15%; Score 20&#8211;24: ca. 40%; Score &#8805;35: &gt;80%</li>
           <li>Basiert auf: Alter, Vitalparameter, Laborwerte, GCS, chron. Komorbidität</li>
@@ -7542,10 +7660,10 @@ window.delCalcCiwa = function() {
       <div class="sep-def-box" style="background:#e8f5e9;border-color:#a5d6a7;">
         <h4 style="color:#1b5e20;">Positiv-Zeichen (Erholung)</h4>
         <ul>
-          <li style="color:#2e7d32;">Laktat-Clearance &gt;10%/h über 6h &#8594; gutes Ansprechen</li>
+          <li style="color:#2e7d32;">Laktat fällt im Verlauf (z.&nbsp;B. &#8805;10 % alle 2 h) &#8594; gutes Ansprechen</li>
           <li style="color:#2e7d32;">Vasopressor-Reduktion möglich &#8594; hämodynamische Stabilisierung</li>
           <li style="color:#2e7d32;">Diurese wiederkehrend ohne Diuretika &#8594; Nierenregeneration</li>
-          <li style="color:#2e7d32;">PCT-Abfall &gt;50% nach 48&#8211;72h &#8594; Infekt unter Kontrolle</li>
+          <li style="color:#2e7d32;">PCT-Abfall &gt;50% nach 48&#8211;72h &#8594; Infekt unter Kontrolle <span class="sep-na">in der Leitlinie nicht angegeben</span></li>
         </ul>
       </div>
     </div>
@@ -7556,14 +7674,14 @@ window.delCalcCiwa = function() {
       <p style="font-size:.82rem;color:#546e7a;margin-bottom:14px;">Täglich strukturiert evaluieren &#8212; jeden Punkt aktiv ansprechen:</p>
       <ul class="sep-daily-check">
         <li>Antibiogramm vorhanden? &#8594; De-Eskalation auf schmaleres Spektrum möglich?</li>
-        <li>PCT-Verlauf: Abfall &gt;80% vom Ausgangswert? &#8594; Absetzzeitpunkt planen</li>
+        <li>Fokus saniert, klinisch besser? &#8594; Antibiose beenden, bei unklarer Dauer Procalcitonin mitnutzen</li>
         <li>Vasopressor-Reduktion möglich? &#8594; Stufenweise Deeskalation</li>
         <li>Sedierung reduzieren (SAT/SBT)? &#8594; ABCDEF-Bundle (s. Delir-Tab)</li>
         <li>Frühmobilisation möglich? &#8594; Physiotherapie anmelden</li>
         <li>Fokus vollständig saniert oder weiterer Interventionsbedarf?</li>
         <li>Ernährung ausreichend? Toleranz? Prokinetikum erwägen?</li>
         <li>PICS-Prävention: Familie einbinden, Tagebuch, psychologische Unterstützung</li>
-        <li>DNR/Therapieziel-Gespräch dokumentiert? (bei prolongiertem Verlauf)</li>
+        <li>Therapieziele besprochen und dokumentiert? (innerhalb von 72 h, SSC 2026 E101, S. 733)</li>
         <li>Verlegungsfähigkeit prüfen: ITS &#8594; IMC &#8594; Normalstation</li>
       </ul>
     </div>
@@ -7624,11 +7742,11 @@ window.sepQsofaCalc = function() {
   var res = document.getElementById('sep-qsofa-result');
   res.className = 'sep-result show';
   if (total <= 1) {
-    res.className += ' sep-result-low';
-    res.innerHTML = '<strong>qSOFA ' + total + ' \u2014 Kein erh\u00f6hter Sepsis-Verdacht</strong><br><small>Klinische \u00dcberwachung fortf\u00fchren. Bei Verschlechterung erneut evaluieren.</small>';
+    res.className += ' sep-result-mid';
+    res.innerHTML = '<strong>qSOFA ' + total + ' \u2014 Sepsis damit nicht ausgeschlossen</strong><br><small>Bei klinischem Verdacht mit NEWS, NEWS2, MEWS oder SIRS weiter abkl\u00e4ren.</small>';
   } else {
     res.className += ' sep-result-high';
-    res.innerHTML = '<strong>qSOFA ' + total + ' \u2014 Sepsis-Verdacht \u2191</strong><br><small>SOFA-Score berechnen, Fokussuche, Blutkulturen, Antibiose-Indikation pr\u00fcfen. Hour-1 Bundle einleiten.</small>';
+    res.innerHTML = '<strong>qSOFA ' + total + ' \u2014 Sepsis-Verdacht \u2191</strong><br><small>SOFA-Score berechnen, Fokussuche, Blutkulturen, Antibiose-Indikation pr\u00fcfen, Sofortma\u00dfnahmen beachten.</small>';
   }
 };
 
@@ -7648,7 +7766,7 @@ window.sepSofaCalc = function() {
     res.innerHTML = '<strong>SOFA ' + total + ' \u2014 Keine schwerwiegende Organdysfunktion</strong><br><small>Verlauf beobachten. Anstieg \u22652 gegen\u00fcber Baseline = Sepsis-Diagnose erf\u00fcllt.</small>';
   } else if (total < 6) {
     res.className += ' sep-result-mid';
-    res.innerHTML = '<strong>SOFA ' + total + ' \u2014 Moderate Organdysfunktion</strong><br><small>Bei Anstieg \u22652 gegen\u00fcber Baseline: Sepsis-Diagnose. ITS-Aufnahme und Hour-1 Bundle.</small>';
+    res.innerHTML = '<strong>SOFA ' + total + ' \u2014 Moderate Organdysfunktion</strong><br><small>Bei Anstieg \u22652 gegen\u00fcber Baseline: Sepsis-Diagnose. ITS-Aufnahme pr\u00fcfen, Sofortma\u00dfnahmen einleiten.</small>';
   } else if (total < 10) {
     res.className += ' sep-result-high';
     res.innerHTML = '<strong>SOFA ' + total + ' \u2014 Schwere Organdysfunktion</strong><br><small>Sepsis. Intensivtherapie. Fokussanierung. Bei Vasopressor-Bedarf + Laktat &gt;2: Septischer Schock.</small>';
@@ -7661,20 +7779,30 @@ window.sepSofaCalc = function() {
 // ── Volumen-Rechner ───────────────────────────────────────────
 window.sepVolCalc = function() {
   var w = parseFloat(document.getElementById('sep-vol-weight').value);
+  var cm = parseFloat(document.getElementById('sep-vol-height').value);
+  var sex = document.getElementById('sep-vol-sex').value;
   var resDiv = document.getElementById('sep-vol-result');
   var mlEl = document.getElementById('sep-vol-ml');
   var noteEl = document.getElementById('sep-vol-note');
-  if (isNaN(w) || w < 20) { resDiv.style.display = 'none'; return; }
-  var ml = Math.round(w * 30);
+  if (isNaN(w)) { resDiv.style.display = 'none'; return; }
   resDiv.style.display = 'block';
-  mlEl.textContent = ml + ' ml';
-  var note = 'Bei ' + w + ' kg KG: ' + ml + ' ml balanciertes Kristalloid i.v. (z.B. Ringer-Laktat). ';
-  if (ml > 3000) {
-    note += 'Hohe Volumenmenge \u2014 Volumenansprechen nach 1.000 ml pr\u00fcfen (PLR, Echo).';
-  } else {
-    note += 'Volumenansprechen nach 500\u20131.000 ml pr\u00fcfen.';
+  function show(ml, note) { mlEl.textContent = ml === null ? '\u2014' : ml + ' ml'; noteEl.innerHTML = note; }
+  if (w < 30 || w > 300) { show(null, 'Gewicht bitte pr\u00fcfen: 30\u2013300 kg.'); return; }
+  if (!isNaN(cm) && (cm < 120 || cm > 230)) { show(null, 'Gr\u00f6\u00dfe bitte pr\u00fcfen: 120\u2013230 cm.'); return; }
+  if (isNaN(cm)) { show(null, 'Es fehlt die Gr\u00f6\u00dfe. Ohne sie l\u00e4sst sich nicht pr\u00fcfen, ob der BMI \u00fcber 30 kg/m\u00b2 liegt.'); return; }
+  var bmi = w / Math.pow(cm / 100, 2);
+  var bmiTxt = 'BMI ' + bmi.toFixed(1).replace('.', ',') + ' kg/m\u00b2';
+  if (bmi <= 30) {
+    show(Math.round(w * 30), bmiTxt + ': gerechnet mit dem tats\u00e4chlichen Gewicht (' + w + ' kg). Balanciertes Kristalloid i.v.');
+    return;
   }
-  noteEl.textContent = note;
+  if (!sex) { show(null, bmiTxt + ', also \u00fcber 30. Es fehlt das Geschlecht f\u00fcr das adjustierte Gewicht.'); return; }
+  // Idealgewicht nach Devine; adjustiert = Ideal + 0,4 x (Ist - Ideal), SSC 2026 S. 743 (Formel dort fehlerhaft gedruckt)
+  var ideal = (sex === 'm' ? 50 : 45.5) + 2.3 * (cm / 2.54 - 60);
+  var adj = ideal + 0.4 * (w - ideal);
+  show(Math.round(adj * 30), bmiTxt + ': gerechnet mit dem adjustierten Gewicht (' + adj.toFixed(1).replace('.', ',') + ' kg; Idealgewicht nach Devine ' + ideal.toFixed(1).replace('.', ',') + ' kg). Balanciertes Kristalloid i.v.<br>' +
+    'Zum Vergleich mit tats\u00e4chlichem Gewicht: ' + Math.round(w * 30) + ' ml.<br>' +
+    'Die Formel ist in der Leitlinie fehlerhaft gedruckt und hier sinngem\u00e4\u00df umgesetzt. Tabelle 4 der Leitlinie (f\u00fcr M\u00e4nner) weicht stellenweise um bis zu 0,5 l nach oben ab.' + (sex === 'w' ? ' Das Idealgewicht f\u00fcr Frauen ist in der Leitlinie nicht angegeben.' : ''));
 };
 
 })();

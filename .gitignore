@@ -39,3 +39,6 @@ Dienstplan_*.xlsx
 
 # Leitlinien und Werte-Datei Herzinsuffizienz — Verlagsmaterial, NIEMALS ins öffentliche Repo
 /Herzinsuffizienz/
+
+# Neue Leitlinien (Sepsis, Reanimation, Kardiologie, GN) — Verlagsmaterial, NIEMALS ins öffentliche Repo
+/Leitlinien/
