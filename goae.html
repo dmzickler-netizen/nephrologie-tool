@@ -71,7 +71,7 @@ body { background: #f4f6f8; font-family: -apple-system, BlinkMacSystemFont, "Seg
 .goae-empty { color: #aaa; font-size: .85rem; text-align: center; padding: 24px 0; }
 
 /* Häufigkeits-Badge */
-.goae-freq { display: inline-block; font-size: .63rem; font-weight: 700; padding: 1px 6px; border-radius: 8px; background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; margin-left: 5px; vertical-align: middle; white-space: nowrap; }
+.goae-freq { display: inline-block; font-size: .63rem; font-weight: 700; padding: 1px 6px; border-radius: 8px; background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; margin-left: 5px; vertical-align: middle;  max-width: 100%; white-space: normal; }
 .goae-freq.warn-freq { background: #fff3e0; color: #e65100; border-color: #ffcc80; }
 .goae-freq.info-freq { background: #e3f2fd; color: #1565c0; border-color: #90caf9; }
 
@@ -212,7 +212,7 @@ body { background: #f4f6f8; font-family: -apple-system, BlinkMacSystemFont, "Seg
   <div class="goae-hdr" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
     <div>
       <h2 style="margin:0 0 2px;">🧾 GOÄ-Abrechnung</h2>
-      <p style="margin:2px 0 0;font-size:.75rem;opacity:.7;">GOÄ 1996 · Punktwert 5,8287 ct/P</p>
+      <p style="margin:2px 0 0;font-size:.75rem;opacity:.7;">GOÄ, amtlicher Text · Punktwert 5,82873 ct · Abgleich 28.12.2026</p>
     </div>
     <a href="textbausteine.html" style="background:#fff;color:#1a237e;padding:8px 14px;border-radius:8px;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap;">📝 Textbausteine iMedOne</a>
   </div>
@@ -225,7 +225,7 @@ body { background: #f4f6f8; font-family: -apple-system, BlinkMacSystemFont, "Seg
     <button class="goae-ctx-btn" data-ctx="station" onclick="goaeSetCtx('station',this)">🛏️ Stationär Nephrologie</button>
     <button class="goae-ctx-btn" data-ctx="its" onclick="goaeSetCtx('its',this)">🚨 Intensivmedizin</button>
   </div>
-  <div class="goae-ctx-note" id="goae-ctx-note">Privatambulanz · volle GOÄ-Abrechnung · Steigerung pers. bis 2,3× ohne Begründung</div>
+  <div class="goae-ctx-note" id="goae-ctx-note">Privatambulanz</div>
 
   <!-- Konfigurator-Buttons -->
   <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
@@ -239,12 +239,12 @@ body { background: #f4f6f8; font-family: -apple-system, BlinkMacSystemFont, "Seg
   <!-- Steigerungsfaktoren -->
   <div class="goae-factor-row">
     <div style="display:flex;align-items:center;gap:8px;">
-      <label>Faktor persönlich</label>
+      <label>Faktor ärztlich</label>
       <input type="number" id="goae-fP" class="goae-factor-input" value="2.3" min="1.0" max="3.5" step="0.1" oninput="goaeRender()">
       <span class="goae-factor-note" id="goae-fP-note">≤2,3× ohne Begründung</span>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <label>Faktor technisch</label>
+      <label>Faktor Abschnitt A</label>
       <input type="number" id="goae-fT" class="goae-factor-input" value="1.8" min="1.0" max="2.5" step="0.1" oninput="goaeRender()">
       <span class="goae-factor-note" id="goae-fT-note">≤1,8× ohne Begründung</span>
     </div>
@@ -293,110 +293,106 @@ body { background: #f4f6f8; font-family: -apple-system, BlinkMacSystemFont, "Seg
   </div>
 
   <div class="goae-disc">
-    ⚠️ <strong>Hinweis:</strong> Punktzahlen nach GOÄ 1996 (Anlage zur GOÄ). Steigerungsfaktoren nach § 5 GOÄ pro Leistung individuell: persönlich bis 2,3× (max 3,5×), technisch bis 1,8× (max 2,5×), Labor M II bis 1,15× (max 1,3×) — darüber schriftliche, leistungsbezogene Begründung nach § 12 Abs. 3 GOÄ verpflichtend. Kein Ersatz für rechtliche Abrechnungsberatung. Kombinations- und Ausschlussregeln gemäß GOÄ und BÄK-Empfehlungen. Voraussetzungen / Dokumentation / Häufigkeit sind Orientierungshilfen — GOÄ im Zweifel prüfen. Punktzahlen Wundversorgung bitte vor produktiver Nutzung abgleichen.
+    ⚠️ <strong>Hinweis:</strong> Nummern, Punkte und Ausschlüsse nach dem amtlichen <a href="https://www.gesetze-im-internet.de/go__1982/BJNR015220982.html" target="_blank" rel="noopener">Gebührenverzeichnis zur GOÄ</a> (Abgleich 28.12.2026). Steigerung nach § 5 GOÄ: ärztliche Leistungen bis 2,3× (höchstens 3,5×), Abschnitt A bis 1,8× (höchstens 2,5×), Labor bis 1,15× (höchstens 1,3×), Zuschläge 401 und 404 bis 406 nur 1,0×. Darüber ist eine Begründung nach § 12 Abs. 3 GOÄ nötig.<br>
+    <strong>Im Gebührenverzeichnis nicht eigens genannt</strong> und deshalb hier nicht hinterlegt: kontinuierliche Nierenersatztherapie über 24 Stunden, Hämoperfusion, Immunadsorption, getunnelter Dialysekatheter, perkutane Shunt-Thrombektomie. Analogbewertung mit der PVS klären. Shunt-Duplex als Nr. 410 + 401 + 404 ist aus der Organdefinition (Abschnitt C VI Nr. 6) abgeleitet, ebenfalls mit der PVS klären.<br>
+    Das Tool prüft nicht alle Abrechnungsregeln und ersetzt keine Prüfung der Rechnung.
   </div>
 </div>
 
 <script>
-var PKTW = 0.058287;
+var PKTW = 0.0582873;   // § 5 Abs. 1 GOÄ: 5,82873 Cent
 
+// Nummern, Leistungen, Punkte und Ausschlüsse: Gebührenverzeichnis zur GOÄ, amtlicher Text
+// (gesetze-im-internet.de, Stand Änderung 19.07.2023), abgeglichen am 28.12.2026.
+// typ: P = bis 3,5fach · T = Abschnitt A, bis 2,5fach · L = Labor, bis 1,3fach · Z = Zuschlag, nur 1,0fach
 var goaeDB = [
-  { nr:1,   name:'Beratung (auch telefonisch)',           short:'Beratung kurz / telefonisch',   kat:'Beratung & Untersuchung', typ:'P', p:80,   excl:[3],      voraus:'Kurze Beratung oder Information — persönlich oder telefonisch.', doku:'Bei Telefon: Uhrzeit + Anrufer + Inhalt. Sonst Beratungsinhalt stichpunktartig.', haeufig:'1× je Arzt-Patient-Kontakt', tip:'Auch telefonisch voll ansetzbar. Bei Gespräch >10 min besser Nr. 3.' },
-  { nr:3,   name:'Eingehende Beratung >10 min (auch telefonisch)', short:'Eingehende Beratung',   kat:'Beratung & Untersuchung', typ:'P', p:150,  excl:[1],      voraus:'Mind. 10 min Gesprächsdauer — persönlich oder telefonisch.', doku:'Uhrzeit Beginn/Ende + Dauer + Inhalt; bei Telefon zusätzlich: Anrufer.', haeufig:'1× je Sitzung (nicht neben Nr. 1)', tip:'Mind. 10 min Gesprächsdauer; auch als Telefonberatung voll ansetzbar. Uhrzeit + Dauer zwingend dokumentieren.' },
-  { nr:4,   name:'Fremdanamnese (Bezugsperson)',          short:'Fremdanamnese',                 kat:'Beratung & Untersuchung', typ:'P', p:150,  excl:[],       voraus:'Patient nicht ausreichend auskunftsfähig (z.B. Demenz, Verwirrtheit).', doku:'Bezugsperson + Anamnese getrennt von Nr. 3.', haeufig:'1× je Behandlungsfall', tip:'Anamnese bei Bezugsperson, wenn Patient nicht ausreichend auskunftsfähig (z.B. dement, verwirrt). Neben Nr. 3 ansetzbar — separat dokumentieren.' },
-  { nr:5,   name:'Symptombezogene Untersuchung',          short:'US symptombezogen',             kat:'Beratung & Untersuchung', typ:'P', p:164,  excl:[6,7,8],  voraus:'Untersuchung ein Symptom oder ein Organ.', doku:'Symptom + Befund.', haeufig:'1×/Tag', tip:'Beschränkt auf ein Symptom oder ein Organ.' },
-  { nr:6,   name:'Vollst. Untersuchung Organsystem',      short:'Organsystem vollst.',           kat:'Beratung & Untersuchung', typ:'P', p:260,  excl:[5,7,8],  voraus:'Vollständige Untersuchung eines Organsystems.', doku:'Vollst. Organbefund.', haeufig:'1×/Tag', tip:'Vollst. Untersuchung z.B. kardiovaskuläres System oder Niere.' },
-  { nr:7,   name:'Körperl. Untersuchung (≥2 Systeme)',   short:'US ≥2 Organsysteme',            kat:'Beratung & Untersuchung', typ:'P', p:320,  excl:[5,6,8],  voraus:'Mindestens 2 Organsysteme vollständig untersucht.', doku:'Befund beider Systeme.', haeufig:'1×/Tag', tip:'Mindestens 2 Organsysteme vollständig untersucht und dokumentiert.' },
-  { nr:8,   name:'Eingehende ganzkörperl. Untersuchung', short:'Ganzkörperuntersuchung',        kat:'Beratung & Untersuchung', typ:'P', p:450,  excl:[5,6,7],  voraus:'Eingehende ganzkörperliche Untersuchung (alle Organsysteme).', doku:'Vollst. internist. Status inkl. Anamnese.', haeufig:'1×/Jahr begründbar', tip:'Erstvorstellung oder wesentliche Statusänderung. Vollst. internist. Befund inkl. Anamnese.' },
-  { nr:15,  name:'Betreuung chronisch Kranker',           short:'Chronisch Kranke (≥3 Konsult.)',kat:'Beratung & Untersuchung', typ:'P', p:80,   excl:[],       voraus:'≥3 Konsultationen/Jahr für dieselbe chronische Erkrankung.', doku:'Grunderkrankung + Betreuungsverlauf.', haeufig:'3×/Jahr je Erkrankung', tip:'Bei ≥3 Konsultationen/Jahr für dieselbe Grunderkrankung (CKD, HTN, Diabetes). Zusätzlich neben Nr. 1 oder 3 ansetzbar.' },
-  { nr:558, name:'Muskelfunktionsprüfung',                 short:'Muskuläre Untersuchung',       kat:'Klinische Untersuchung',  typ:'P', p:80,   excl:[],       voraus:'Prüfung Muskelkraft/-funktion.', doku:'Muskelkraftgrade, befallene Muskelgruppen.', haeufig:'je Untersuchung', tip:'Prüfung Muskelkraft/-funktion; relevant bei CKD-Sarkopenie, neuromuskulären Begleiterkrankungen, Myopathie unter Statinen/Steroiden.' },
-  { nr:800, name:'Neurologische Untersuchung (eingehend)', short:'Neurol. Untersuchung',          kat:'Klinische Untersuchung',  typ:'P', p:206,  excl:[],       voraus:'Eingehende neurologische Untersuchung.', doku:'Vollst. neurol. Status (Kraft, Reflexe, Sensibilität).', haeufig:'1×/Tag', tip:'Vollständige neurologische Untersuchung; z.B. urämische Neuropathie, Enzephalopathie, Shunt-bedingte Steal-Syndrome.' },
-  { nr:4100,display:'410+420×3', name:'Sono Abdomen komplett (Bundle)', short:'Abdomen-Sono komplett (1-Klick)', kat:'Sonographie', typ:'T', p:440, virtual:true, excl:[], voraus:'Standard-Oberbauchsono — 4 Organe (z.B. Leber, Galle, Pankreas, Niere). Wird intern als 1× Nr. 410 + 3× Nr. 420 abgerechnet (max. 4 Organe nach GOÄ).', doku:'Alle 4 Organe einzeln im Befund nennen + Bildarchiv.', haeufig:'1×/Tag', tip:'Bundle-Klick: legt automatisch Nr. 410 + Nr. 420 mit Count 3× an. Für individuelle Organauswahl, Doppler oder Patientenkontext: Konfigurator oben verwenden.' },
-  { nr:410, name:'Sonographie 1. Organ',                  short:'Sono 1. Organ',               kat:'Sonographie',             typ:'T', p:200,  excl:[],       voraus:'B-Mode-Sonographie eines Organs (z.B. Niere bds., Leber, Schilddrüse, Pleura, Harnblase, Herz, Pankreas).', doku:'Befund + Bildarchiv.', haeufig:'1×/Tag', tip:'Erstes Organ — Grund-Sono. Bei Abdomen-Sono komplett: zusätzlich 3× Nr. 420 für die weiteren Organe (z.B. Leber + Galle + Pankreas + Niere = 1×410 + 3×420).' },
-  { nr:420, name:'Sono jedes weitere Organ (Zuschlag)',    short:'Sono +1 Organ (Zuschlag)',     kat:'Sonographie',             typ:'T', p:80,   excl:[],       voraus:'Zuschlag zu Nr. 410 — bei Untersuchung eines weiteren Organs in derselben Sitzung.', doku:'Jedes Organ einzeln im Befund nennen + dokumentieren.', haeufig:'max. 3× pro Sitzung', tip:'Nicht mit Duplex verwechseln! Nr. 420 ist der ZUSCHLAG für weitere Organe bei B-Mode-Sono. Max. 3× pro Sitzung → max. 4 Organe gesamt (1×410 + 3×420). Bei ≥5 Organen Faktor bis 3,5 begründbar (Adipositas, Notfall, Tumor-Screening).' },
-  { nr:413, name:'Sono Hüftgelenke Säugling (pädiatr.)',   short:'Hüftgelenke Säugling',        kat:'Sonographie',             typ:'T', p:250,  excl:[],       voraus:'Säugling/Kleinkind bis vollendetes 2. LJ — Hüftgelenks-Sonographie nach Graf.', doku:'Klassifikation nach Graf, beidseits.', haeufig:'U2/U3-Vorsorge', tip:'⚠ Pädiatrische Leistung — in der Erwachsenen-Nephrologie NICHT verwendbar. Wer Abdomen-Sono abrechnen will: 1× Nr. 410 + 3× Nr. 420 (max. 4 Organe).' },
-  { nr:4011,display:'401', name:'Zuschlag Duplex-Verfahren', short:'Duplex-Zuschlag',          kat:'Sonographie',             typ:'T', p:80,   excl:[],       voraus:'Zusätzlicher Zuschlag bei farbkodiertem Duplex-Verfahren zu B-Mode-Sono (Nr. 410-418).', doku:'Flussparameter, Spektralkurven, Farbduplex-Bild.', haeufig:'je Sitzung', tip:'Reiner Zuschlag. Typische Sequenz Nierenarterien-Duplex: 1× Nr. 410 (Aorta) + 3× Nr. 420 (A. renalis re/li + A. lienalis) + Nr. 401 (Duplex) + Nr. 404 (Frequenzanalyse).' },
-  { nr:4014,display:'404', name:'Zuschlag Frequenzspektrum-Analyse', short:'Frequenzanalyse-Zuschlag', kat:'Sonographie',     typ:'T', p:80,   excl:[],       voraus:'Zuschlag bei zusätzlicher Frequenzspektrum-Analyse zur Doppler-/Duplex-Sonographie.', doku:'Spektralkurve, Maximalfluss, Resistance-Index.', haeufig:'je Sitzung', tip:'Wird neben 401 berechnet. Nicht zusätzlich zu 644/645/649/1754 möglich (dort schon enthalten).' },
-  { nr:417, name:'Schilddrüse Sonographie',               short:'Sono Schilddrüse',             kat:'Sonographie',             typ:'T', p:250,  excl:[],       voraus:'Schilddrüsen-Sonographie.', doku:'Volumen, Echogenität, Knoten.', haeufig:'je Untersuchung', tip:'Relevant bei CKD mit Hypothyreose (häufig), HTN, medikamentöser Therapie. Zusätzlich zu Abdomensono ansetzbar.' },
-  { nr:424, name:'Echokardiographie (TTE)',               short:'Echo TTE',                     kat:'Echo / Gefäß-Duplex',     typ:'T', p:700,  excl:[],       voraus:'Transthorakale Echokardiographie (B-Mode).', doku:'Messwerte (LV-EF, Wände, Klappen) + Bild.', haeufig:'1×/Tag', tip:'Herzinsuffizienz, Volumenüberlastung, kardiorenales Syndrom, Perikarderguss. Nr. 424a/424b zusätzlich ansetzbar.' },
-  { nr:4240,display:'424a', name:'Echo + Doppler-Zusatz', short:'Echo Doppler-Zusatz',          kat:'Echo / Gefäß-Duplex',     typ:'T', p:370,  excl:[],       voraus:'Nur zusätzlich zu Nr. 424.', doku:'Doppler-Messwerte (Klappengradient, E/A).', haeufig:'zusätzlich zu 424', tip:'Doppler-Klappengradient, E/A-Ratio. Nur zusätzlich zu Nr. 424.' },
-  { nr:4241,display:'424b', name:'Echo + Farbduplex',     short:'Echo Farbduplex-Zusatz',       kat:'Echo / Gefäß-Duplex',     typ:'T', p:550,  excl:[],       voraus:'Nur zusätzlich zu Nr. 424.', doku:'Farbduplex-Befund (Regurgitation, Shunts).', haeufig:'zusätzlich zu 424', tip:'Farbkodierter Duplex. Nur zusätzlich zu Nr. 424.' },
-  { nr:4201,display:'420a', name:'Shuntsonographie (Farbduplex, analog Nr. 420)', short:'Shunt-Duplex (analog)', kat:'Echo / Gefäß-Duplex', typ:'T', p:600, excl:[], voraus:'Farbkodierter Duplex AV-Shunt / Transplantat (analog § 6 Abs. 2).', doku:'Shuntfluss, Stenosen, Bildarchiv.', haeufig:'je Untersuchung', tip:'Farbkodierte Duplexsonographie AV-Shunt / Transplantat. Abrechnung analog § 6 Abs. 2 GOÄ entsprechend Nr. 420. Shuntfluss, Stenosen, Pseudoaneurysmen. Bei Dialysepatienten standard.' },
-  { nr:428, name:'Duplex Carotis / extrakranielle Gefäße',short:'Carotis-Duplex',              kat:'Echo / Gefäß-Duplex',     typ:'T', p:850,  excl:[],       voraus:'Farbkodierte Duplex extrakranieller Gefäße.', doku:'IMT, Plaques, Stenosegrad.', haeufig:'1×/Jahr', tip:'Arteriosklerose-Screening bei CKD. KDIGO empfiehlt kardiovaskuläres Risiko-Assessment. Intima-Media-Dicke dokumentieren.' },
-  { nr:430, name:'Duplex periphere Gefäße',               short:'Periph. Gefäß-Duplex',         kat:'Echo / Gefäß-Duplex',     typ:'T', p:900,  excl:[],       voraus:'Farbkodierte Duplex peripherer Gefäße.', doku:'Stenosen, ABI, Bildarchiv.', haeufig:'1×/Jahr', tip:'pAVK-Screening bei CKD G3+. Ergänzt klinische ABI-Messung. Hohe Prävalenz bei Diabetiker + CKD.' },
-  { nr:250, name:'Blutentnahme (venös)',                  short:'Blutentnahme',                 kat:'Diagnostik & Therapie',   typ:'T', p:60,   excl:[],       voraus:'Venöse Blutentnahme.', doku:'Entnahmestelle + Material.', haeufig:'1× je Sitzung', tip:'Einfachsatz üblich. Fast immer ansetzbar bei Laborkontrollen.' },
-  { nr:3710,name:'Blutgasanalyse (pH, pO₂, pCO₂, HCO₃)',  short:'BGA komplett',                 kat:'Diagnostik & Therapie',   typ:'T', p:250,  excl:[],       voraus:'Vollständige BGA inkl. Elektrolyte.', doku:'Alle Parameter + Abnahmezeit.', haeufig:'unbegrenzt / je Messung', tip:'GOÄ Nr. 3710: vollständige Blutgasanalyse inkl. Elektrolyte. Auf ITS mehrfach täglich ansetzbar und begründbar. POCT-Gerät = technische Leistung. Auch arterielle BGA = gleiche Position.' },
-  { nr:3714,name:'pO₂ oder pCO₂ (Einzelparameter)',       short:'BGA Einzelmessung',            kat:'Diagnostik & Therapie',   typ:'T', p:80,   excl:[3710],   voraus:'Einzelparameter (pO2 oder pCO2), nicht neben Nr. 3710.', doku:'Parameter + Abnahmezeit.', haeufig:'unbegrenzt / je Messung', tip:'Nur wenn nicht als vollständige BGA (Nr. 3710) — z.B. reine Oxygenierungskontrolle.' },
-  { nr:252, name:'Injektion (i.m. / s.c.)',               short:'Injektion i.m./s.c.',          kat:'Diagnostik & Therapie',   typ:'T', p:70,   excl:[],       voraus:'Intramuskuläre oder subkutane Injektion.', doku:'Substanz, Menge, Lokalisation.', haeufig:'je Injektion', tip:'z.B. EPO s.c., Vitamins B12 i.m. Bei i.v.-Infusion besser Nr. 270.' },
-  { nr:254, name:'Injektion intravenös',                  short:'Injektion i.v.',               kat:'Diagnostik & Therapie',   typ:'T', p:100,  excl:[],       voraus:'Intravenöse Injektion einer Substanz.', doku:'Substanz, Menge, Applikationsweg.', haeufig:'je Injektion', tip:'z.B. Eisen i.v. (Ferrocarboxymaltose/Eisengluconat), Mircera i.v. während Dialyse, Kortison-Bolus. Für Infusionen über 10 min eher Nr. 270.' },
-  { nr:45,  name:'Visite stationär/teilstationär',        short:'Visite',                       kat:'Beratung & Untersuchung', typ:'P', p:170,  excl:[],       voraus:'Ärztliche Visite des stationären/teilstationären Patienten (nicht reine Maschinen-Überwachung während HD).', doku:'Uhrzeit, Befund, Anordnungen.', haeufig:'je Visite', tip:'Visitenziffer bei teilstationärer Dialyse: zusätzlich zu Nr. 789 ansetzbar, WENN eigenständige Visite (Anamnese, Untersuchung, Anordnung). Nicht bei reiner Überwachung der Dialyse. Bis zu 2×/Tag begründbar bei Problemen.' },
-  { nr:270, name:'Infusionstherapie (≤30 min)',           short:'Infusion ≤30 min',             kat:'Diagnostik & Therapie',   typ:'T', p:240,  excl:[],       voraus:'Intravenöse Infusion ≤30 min.', doku:'Substanz, Menge, Dauer.', haeufig:'je Infusion', tip:'Eisencarboxymaltose (Ferinject), Pamidronate, Ibandronsäure. Ab 30 min Nr. 271 ansetzbar.' },
-  { nr:375, name:'Schutzimpfung',                         short:'Impfung',                      kat:'Diagnostik & Therapie',   typ:'T', p:148,  excl:[],       voraus:'Schutzimpfung (i.m./s.c.).', doku:'Impfstoff, Chargen-Nr., Aufklärung, Impfpass.', haeufig:'je Impfung', tip:'Hepatitis B (obligat bei CKD G4/G5/HD), Pneumokokken, Influenza, COVID. KDIGO-Empfehlung. Impfstoff separat berechnen.' },
-  { nr:3531,name:'Urinsediment (Mikroskopie)',             short:'Urinsediment mikrosk.',        kat:'Diagnostik & Therapie',   typ:'T', p:200,  excl:[],       voraus:'Manuelle Urinsediment-Mikroskopie.', doku:'Zellen, Zylinder, Kristalle.', haeufig:'je Probe', tip:'Manuelle Auswertung mit Mikroskop. Diagnostisch wertvoll bei Hämaturie, Zylinder (AKI, GN). Höherer Steigerungsfaktor begründbar.' },
-  { nr:602, name:'Oxymetrie / Pulsoximetrie',              short:'Pulsoximetrie',                kat:'Diagnostik & Therapie',   typ:'T', p:40,   excl:[],       voraus:'Nicht-invasive SpO2-Messung.', doku:'SpO2-Wert + Zeitpunkt.', haeufig:'unbegrenzt / je Messung', tip:'Nicht-invasive SpO2-Messung. Auf ITS mehrfach täglich ansetzbar.' },
-  { nr:644, name:'Doppleruntersuchung Gefäße (CW)',       short:'Gefäß-Doppler',                kat:'Diagnostik & Therapie',   typ:'T', p:350,  excl:[],       voraus:'CW-Doppler-Untersuchung.', doku:'ABI/Flussgeräusch + Lokalisation.', haeufig:'je Untersuchung', tip:'CW-Doppler; ABI-Messung bei pAVK. Niederschwelliger als farbkodierter Duplex (Nr. 428/430).' },
-  { nr:715, name:'Urin-Teststreifen',                     short:'Urin-Stix',                    kat:'Diagnostik & Therapie',   typ:'T', p:40,   excl:[],       voraus:'Urin-Streifentest.', doku:'Parameter (Eiweiß, Nitrit, Blut, pH, Glu).', haeufig:'je Probe', tip:'Basis-Urindiagnostik bei jedem nephrologischen Besuch. GOÄ-Nr. prüfen (je nach Ausgabe 3511/715).' },
-  { nr:659, name:'Langzeit-EKG 24h (Holter)',             short:'Holter-EKG 24h',               kat:'Diagnostik & Therapie',   typ:'T', p:750,  excl:[],       voraus:'24h-EKG-Aufzeichnung + Auswertung.', doku:'Anlagezeit, Ereignisprotokoll, Auswertung.', haeufig:'1–2×/Jahr', tip:'VHF-Screening bei CKD — AF-Prävalenz erhöht. Synkopen, Palpitationen. Anlegen + Auswertung = eine Position. GOÄ-Nr. prüfen (ggf. 653+654 getrennt).' },
-  { nr:3500,name:'Bakteriologische Kultur + Differenzierung', short:'Bakt.-Kultur',            kat:'Mikrobiologie',           typ:'L', p:150,  excl:[],       voraus:'Aerobe/anaerobe Kultur + Keimdifferenzierung (Labor M II).', doku:'Material, Entnahmestelle, Fragestellung, Ergebnis (Keim + Antibiogramm).', haeufig:'je Kultur', tip:'Labor M II — Schwelle 1,15× (max 1,3×). Wichtig bei PD-Peritonitis (Dialysat-Kultur), Shunt-/Katheter-Infektion, Blutkultur-Verdacht. Analog-Ziffer umfasst Anlage + Auswertung.' },
-  { nr:261, name:'Venenpunktion mit Katheteranlage (ZVK)', short:'ZVK-Anlage',                  kat:'Invasive Eingriffe',      typ:'T', p:300,  excl:[],       voraus:'Anlage zentraler Venenverweilkatheter.', doku:'Lage, Sono-Führung, Komplikationen, Röntgen-Kontrolle.', haeufig:'je Anlage', tip:'GOÄ Nr. 261; bei Subclavia/Jugularis-ZVK ggf. als § 6-Analogabrechnung. Sono-Führung dokumentieren. Auch: Shaldon-Katheter für Dialyse.' },
-  { nr:284, name:'Arterienverweilkatheter (A-line)',      short:'Arterienkatheter',              kat:'Invasive Eingriffe',      typ:'T', p:370,  excl:[],       voraus:'Intraarterieller Verweilkatheter (invasives Monitoring).', doku:'Lokalisation + Kontrolle.', haeufig:'je Anlage', tip:'GOÄ Nr. 284: intraarterieller Verweilkatheter für invasives Monitoring. Neben Nr. 3710 (BGA) ansetzbar.' },
-  { nr:307, name:'Pleurapunktion (therapeutisch)',        short:'Pleurapunktion',                kat:'Invasive Eingriffe',      typ:'T', p:250,  excl:[],       voraus:'Therapeutische Pleurapunktion.', doku:'Sono-Markierung, Menge, Makroskopie, Labor.', haeufig:'je Punktion', tip:'GOÄ Nr. 307. Nephrotisches Syndrom, Herzinsuffizienz, Parapneumonisch. Sono-Steuerung (Nr. 410) zusätzlich ansetzbar.' },
-  { nr:2270,name:'Perkutane Thrombektomie (Shunt)',       short:'Shunt-Thrombektomie',           kat:'Invasive Eingriffe',      typ:'T', p:1500, excl:[],       voraus:'Perkutane mechanische/thrombolytische Shuntdeklottierung.', doku:'Methode (mechanisch/lytisch), Punktionsort, Flow-Wiederherstellung, Komplikationen.', haeufig:'je Eingriff', tip:'GOÄ Nr. 2270: perkutane Thrombektomie eines arteriovenösen Shunts. Duplex-Sonographie (Nr. 4016) zusätzlich ansetzbar. Bei Versagen interventionell/chirurgisch eskalieren.' },
-  { nr:320, name:'Aszitespunktion / Parazentese',         short:'Aszitespunktion',               kat:'Invasive Eingriffe',      typ:'T', p:250,  excl:[],       voraus:'Abdominelle Parazentese.', doku:'Sono-Markierung, Menge, Labor.', haeufig:'je Punktion', tip:'GOÄ Nr. 320. Hepatorenales Syndrom, dekompensierte Zirrhose, nephrotisches Syndrom. Nr. 410 für Sono-Steuerung zusätzlich.' },
-  { nr:429, name:'Kardiopulmonale Reanimation',           short:'Reanimation CPR',               kat:'ITS-Notfall',             typ:'P', p:1500, excl:[],       voraus:'Vollständige Reanimationsleistung.', doku:'Ablauf, Dauer, Medikation, Defibrillationen.', haeufig:'je Ereignis', tip:'GOÄ Nr. 429: vollständige Reanimationsleistung (HDM + Beatmung + Defibrillation). Dokumentation Ablauf + Dauer obligat.' },
-  { nr:427, name:'Endotracheale Intubation',              short:'Intubation (ETI)',               kat:'ITS-Notfall',             typ:'P', p:600,  excl:[],       voraus:'Eigenständige endotracheale Intubation.', doku:'Laryngoskopie, Tubusgröße, Lagekontrolle.', haeufig:'je Einleitung', tip:'Selbstständige Intubationsleistung. Neben Nr. 429 ansetzbar. Laryngoskopie + Lagekontrolle dokumentieren.' },
-  { nr:650, name:'Blutdruckmessung',                      short:'RR-Messung',                   kat:'Blutdruck / ABPM',        typ:'T', p:40,   excl:[],       voraus:'Blutdruck-Einzelmessung.', doku:'Wert + Zeitpunkt.', haeufig:'1× je Sitzung', tip:'Einzelmessung; mehrfache Messungen gehen nur 1× an.' },
-  { nr:651, name:'Langzeit-RR-Messung (Anlegen)',         short:'ABPM Anlegen + Aufzeichnung',  kat:'Blutdruck / ABPM',        typ:'T', p:265,  excl:[],       voraus:'Anlegen des ABPM-Geräts + >18h Aufzeichnung.', doku:'Anlagezeit, Messprotokoll.', haeufig:'1–2×/Jahr', tip:'Anlegen des ABPM-Geräts + Aufzeichnung >18h. Auswertung am Folgetag (Nr. 652).' },
-  { nr:652, name:'Langzeit-RR Auswertung',                short:'ABPM Auswertung',              kat:'Blutdruck / ABPM',        typ:'T', p:265,  excl:[],       voraus:'Computergestützte Auswertung + schriftl. Befundung.', doku:'Auswertung + Empfehlung.', haeufig:'1–2×/Jahr', tip:'Computergestützte Auswertung und schriftl. Befundung des ABPM.' },
-  { nr:34,  name:'Erörterung lebensverändernde Erkrankung >20 min', short:'Erörterung Auswirkungen auf Lebensgestaltung', kat:'Nephrologie spezifisch', typ:'P', p:291, excl:[35],    voraus:'Mind. 20 min Erörterung Auswirkung auf Lebensgestaltung.', doku:'Uhrzeit + Dauer + Gesprächsinhalt.', haeufig:'je Sitzung', tip:'GOÄ-Text: „Erörterung der Auswirkungen einer Erkrankung auf die Lebensgestaltung" (mind. 20 min). Kernposition bei Dialyse-Aufklärung, Transplantations-Gespräch, Palliativentscheidung. Uhrzeit + Dauer dokumentieren.' },
-  { nr:35,  name:'Erörterung Lebenssituation (bis 30 min)',short:'Erörterung Lebenssituation',  kat:'Nephrologie spezifisch', typ:'P', p:200,  excl:[34],     voraus:'Kürzere psychosoziale Erörterung (nicht neben Nr. 34).', doku:'Dauer + Inhalt.', haeufig:'je Sitzung', tip:'Kürzere Erörterung psychosozialer Krankheitsfolgen mit Patient oder Bezugspersonen. Nicht neben Nr. 34 ansetzbar — je nach Gesprächsdauer entscheiden.' },
-  { nr:626, name:'Beurteilung Dialysepflichtigkeit',      short:'Dialyseindikation/-beurteilung', kat:'Nephrologie spezifisch', typ:'P', p:292, excl:[],      voraus:'Beurteilung Dialysepflichtigkeit (erstmalig oder erneut).', doku:'eGFR, Symptome, Indikation, Empfehlung.', haeufig:'1×/Quartal begründbar', tip:'Erstmalige oder nach Intervall erneute Einschätzung. Bei CKD G4/G5 im Verlauf ansetzbar.' },
-  { nr:826, name:'Koordination interdisziplinäre Behandlung', short:'Interdiszip. Koordination', kat:'Nephrologie spezifisch', typ:'P', p:160, excl:[],      voraus:'Interdisziplinäre Abstimmung zur Gesamttherapie.', doku:'Fachgebiete + Inhalt + beteiligte Ärzte.', haeufig:'je Koordination', tip:'Absprache mit anderen Fachgebieten zur Gesamttherapieplanung (z.B. Hämatologie + Nephrologie bei MGUS/Myelom-Niere, Transplant-Team).' },
-  { nr:315, name:'Perkutane Nierenbiopsie (USS-gezielt)', short:'Nierenbiopsie perkutan',       kat:'Invasive Eingriffe',      typ:'T', p:1600, excl:[],       voraus:'USS-gezielte perkutane Nierenbiopsie.', doku:'Aufklärung, Anzahl Zylinder, Komplikationen, Ausführung.', haeufig:'je Biopsie', tip:'Ultraschallgeführt. Üblich ×1,8 bis ×2,3. Zusätzlich Nr. 410 für Sono ansetzbar.' },
-  { nr:789, name:'Hämodialyse / Hämofiltration (HD)',     short:'Hämodialyse (je Sitzung)',      kat:'Dialyse / Nierenersatz',  typ:'T', p:1800, excl:[],       voraus:'Ärztliche Leistung HD/HF.', doku:'Verlauf, Gewichtsverlust, RR, Komplikationen.', haeufig:'je Sitzung', tip:'GOÄ Nr. 789: ärztliche Leistung HD/HF. Technische Kosten (Gerät, Verbrauchsmaterial) separat oder in DRG. Dokumentation Verlauf, Gewichtsverlust, RR, Komplikationen.' },
-  { nr:790, name:'Peritonealdialyse (PD)',                short:'Peritonealdialyse',             kat:'Dialyse / Nierenersatz',  typ:'T', p:1200, excl:[],       voraus:'PD-Sitzung inkl. Überwachung + Bilanzierung.', doku:'Bilanz, Austauschprotokoll, Komplikationen.', haeufig:'je Sitzung', tip:'GOÄ Nr. 790: PD-Sitzung inkl. Überwachung, Bilanzierung, Austauschbilanz. APD/CAPD. Bei ambulanter PD-Schulung höherer Faktor begründbar.' },
-  { nr:7890,display:'789a', name:'CRRT (Hämofiltration kontinuierlich, analog 789)', short:'CRRT kontinuierlich',   kat:'Dialyse / Nierenersatz',  typ:'T', p:2500, excl:[],       voraus:'Kontinuierliche Hämofiltration (CVVH/CVVHDF), analog § 6 Abs. 2.', doku:'Maschinen-Parameter + Überwachungsintervalle.', haeufig:'je 24h / je Schicht', tip:'§ 6 Abs. 2 GOÄ analog Nr. 789. Kontinuierliche Hämofiltration (CVVH/CVVHDF) auf ITS. Höherer Aufwand als intermittierende HD begründbar. Dokumentation Maschinen-Parameter + ärztliche Überwachungsintervalle.' },
-  { nr:792, name:'Therapeutischer Plasmaaustausch (TPE)', short:'Plasmapherese / TPE',           kat:'Dialyse / Nierenersatz',  typ:'T', p:2500, excl:[],       voraus:'Plasmapherese-Sitzung.', doku:'Plasma-Menge, Ersatzlösung, Komplikationen.', haeufig:'je Sitzung', tip:'GOÄ Nr. 792: Plasmapherese. Kerntherapie bei iTTP, anti-GBM, ANCA-Vaskulitis (Hämoptoe), Krioglobulinämie. Plasma-Menge und Ersatzlösung dokumentieren.' },
-  { nr:791, name:'Hämoperfusion / extrakorp. Elimination', short:'Hämoperfusion (Intox)',        kat:'Dialyse / Nierenersatz',  typ:'T', p:1800, excl:[],       voraus:'Extrakorporale Elimination (Hämoperfusion) — analog § 6 Abs. 2 GOÄ zu Nr. 789.', doku:'Adsorber-Typ, Laufzeit, Laborverlauf (Eliminat), Komplikationen.', haeufig:'je Sitzung', tip:'Analogziffer § 6 Abs. 2 GOÄ. Intoxikation (Theophyllin, Carbamazepin, Valproat, Paracetamol-Spät), Leberversagen (CytoSorb/MARS). Adsorber + Ziellaborwert dokumentieren.' },
-  { nr:793, name:'Immunadsorption / spezif. Plasmaelimination', short:'Immunadsorption',         kat:'Dialyse / Nierenersatz',  typ:'T', p:2500, excl:[],       voraus:'Immunadsorption (z.B. IgG, anti-HLA) — analog § 6 Abs. 2 GOÄ zu Nr. 792.', doku:'Adsorber-Typ, behandeltes Plasmavolumen, Ziellabor (IgG, DSA).', haeufig:'je Sitzung', tip:'Analogziffer § 6 Abs. 2 GOÄ. ANCA-Vaskulitis refraktär, anti-GBM, AK-vermittelte Tx-Abstoßung (AMR), Desensibilisierung prä-Tx. Unterschied zu TPE: keine Substitution nötig.' },
-  { nr:2770,display:'2770 analog', name:'Dialyse-Katheter-Anlage (Shaldon/Demers/PD-Katheter)', short:'Dialyse-Katheter',    kat:'Dialyse / Nierenersatz',  typ:'T', p:1400, excl:[],       voraus:'Perkutane Anlage eines Dialyse-Katheters (Shaldon akut, Demers getunnelt, PD-Katheter) — analog § 6 Abs. 2 GOÄ.', doku:'Aufklärung, Punktionsort, Sono-Kontrolle, Lagekontrolle (Röntgen), Komplikationen.', haeufig:'je Anlage', tip:'Analogziffer. Shaldon: akut V. jugularis/femoralis. Demers: getunnelt, chronisch. PD-Katheter: meist chirurgisch implantiert. Nr. 410 (Sono) + Röntgen-Thorax zusätzlich ansetzbar.' },
-  { nr:2890,name:'Shuntanlage (AV-Fistel, chirurgisch)',  short:'AV-Shunt-Anlage',               kat:'Dialyse / Nierenersatz',  typ:'T', p:1400, excl:[],       voraus:'Chirurgische Anlage einer arteriovenösen Gefäßverbindung (AV-Fistel oder Graft).', doku:'OP-Bericht: Gefäße, Anastomosetyp, Shunt-Thrill, Sono-Kontrolle.', haeufig:'je OP', tip:'GOÄ Nr. 2890: Herstellung einer arteriovenösen Gefäßverbindung. Meist durch Gefäßchirurgie — nephrologisch nur bei Mitausführung ansetzbar. Unterarm-Cimino / Loop-Graft / Basilic-Transposition.' },
-  { nr:4016,display:'401+406', name:'Shuntsonographie (B-Mode + Farbduplex)', short:'Shunt-Duplex',    kat:'Echo / Gefäß-Duplex',     typ:'T', p:500,  excl:[],       voraus:'B-Mode-Sonographie der Shuntregion + farbkodierter Duplex (Flussmessung, Stenose-Screening).', doku:'Shunttyp, Shuntfluss [ml/min], Aneurysmen, Stenosen, Rezirkulation.', haeufig:'alle 3–6 Monate + bei Problemen', tip:'Kombination Nr. 401 (Sono Gefäßregion 200 P) + Nr. 406 (Farbduplex-Zusatz 300 P). Shuntkontrolle: Fluss <500 ml/min = Stenose-Verdacht. Proximaler Armvenenfluss aussagekräftiger als distaler.' },
-  { nr:75,  name:'Kurze Bescheinigung / Attest',          short:'Attest kurz',                  kat:'Dokumentation',           typ:'P', p:60,   excl:[76,80],  voraus:'Einfaches Attest oder Kurzbescheinigung.', doku:'Attestinhalt + Empfänger.', haeufig:'je Attest', tip:'Einfaches Attest oder Kurzbescheinigung.' },
-  { nr:76,  name:'Ausführlicher Arztbericht',             short:'Arztbrief / Befundbericht',    kat:'Dokumentation',           typ:'P', p:480,  excl:[75,80],  voraus:'Ausführlicher schriftlicher Befundbericht / Arztbrief.', doku:'Anamnese, Befund, Therapie, Empfehlung.', haeufig:'je Bericht', tip:'⭐ Wird sehr häufig vergessen! Nach jeder nephrol. Konsultation mit Arztbrief ansetzbar.' },
-  { nr:80,  name:'Gutachten / schriftl. Äußerung',        short:'Gutachten (umfangreich)',      kat:'Dokumentation',           typ:'P', p:800,  excl:[75,76],  voraus:'Umfangreiche gutachterliche Stellungnahme.', doku:'Fragestellung, Befundbewertung, Beantwortung.', haeufig:'je Gutachten', tip:'Umfangreiche gutachterliche Stellungnahme.' },
-  { nr:60,  name:'Konsiliarische Untersuchung',           short:'Konsil (mit Untersuchung)',    kat:'Konsil',                  typ:'P', p:510,  excl:[61],     voraus:'Schriftliche Konsiliarantwort + eigene Untersuchung.', doku:'Befund + Empfehlung an zuweisenden Arzt.', haeufig:'je Konsil', tip:'Schriftliche Konsiliarantwort an zuweisenden Arzt, inkl. eigener Untersuchung.' },
-  { nr:61,  name:'Konsil ohne Untersuchung',              short:'Konsil (telefonisch/schriftl.)',kat:'Konsil',                 typ:'P', p:290,  excl:[60],     voraus:'Konsiliarantwort ohne eigene Untersuchung.', doku:'Befundbewertung + Empfehlung an zuweisenden Arzt.', haeufig:'je Konsil', tip:'Ohne eigene körperliche Untersuchung; z.B. Telefonkonsil mit einweisendem Arzt.' },
-  { nr:200, name:'Verband (außer Schnellverband)',        short:'Verband',                      kat:'Wundversorgung',          typ:'T', p:70,   excl:[],       voraus:'Verband (kein Schnellverband/Pflaster).', doku:'Wundbefund + Verbandmaterial.', haeufig:'je Sitzung', tip:'Grundposition Wundversorgung. Punktzahl vor Nutzung mit aktueller GOÄ abgleichen.' },
-  { nr:204, name:'Kompressionsverband',                   short:'Kompressionsverband',          kat:'Wundversorgung',          typ:'T', p:130,  excl:[],       voraus:'Fachgerechter Kompressionsverband.', doku:'Lokalisation + Kompressionsklasse.', haeufig:'je Sitzung', tip:'z.B. bei Ulcus cruris, Lymphödem, postoperativ. Punktzahl vor Nutzung mit aktueller GOÄ abgleichen.' },
-  { nr:2000,name:'Erstversorgung kleine Wunde',           short:'Erstversorgung kleine Wunde',  kat:'Wundversorgung',          typ:'T', p:70,   excl:[2001,2003,2004], voraus:'Erstversorgung einer kleinen/oberflächlichen Wunde.', doku:'Größe, Lokalisation, Versorgung.', haeufig:'je Wunde', tip:'Kleine/oberflächliche Wunde ohne Naht. Punktzahl vor Nutzung mit aktueller GOÄ abgleichen.' },
-  { nr:2001,name:'Erstversorgung größere Wunde',          short:'Erstversorgung größere Wunde', kat:'Wundversorgung',          typ:'T', p:130,  excl:[2000,2003,2004], voraus:'Erstversorgung größerer/tieferer Wunde.', doku:'Größe, Tiefe, Lokalisation, Versorgung.', haeufig:'je Wunde', tip:'Größere/tiefere Wunde, aber ohne mehrschichtige Naht. Punktzahl vor Nutzung mit aktueller GOÄ abgleichen.' },
-  { nr:2003,name:'Wundnaht einschichtig',                 short:'Wundnaht einschichtig',        kat:'Wundversorgung',          typ:'T', p:130,  excl:[2000,2001,2004], voraus:'Primäre Wundnaht einschichtig.', doku:'Anzahl Stiche, Lokalisation, Nahtmaterial.', haeufig:'je Wunde', tip:'Haut-Adaptation einschichtig. Punktzahl vor Nutzung mit aktueller GOÄ abgleichen.' },
-  { nr:2004,name:'Wundnaht mehrschichtig',                short:'Wundnaht mehrschichtig',       kat:'Wundversorgung',          typ:'T', p:275,  excl:[2000,2001,2003], voraus:'Mehrschichtige Wundnaht (Faszie/Subcutis/Haut).', doku:'Schichten, Anzahl Stiche, Nahtmaterial.', haeufig:'je Wunde', tip:'Tiefe Wunden mit mehrschichtigem Verschluss. Punktzahl vor Nutzung mit aktueller GOÄ abgleichen.' },
-  { nr:2006,name:'Exzision Haut klein',                   short:'Exzision Haut klein',          kat:'Wundversorgung',          typ:'T', p:85,   excl:[2008],   voraus:'Exzision einer kleinen Hautveränderung.', doku:'Lokalisation, Größe, Histo-Einsendung.', haeufig:'je Exzision', tip:'z.B. Nävus, kleiner Tumor, Biopsat. Punktzahl vor Nutzung mit aktueller GOÄ abgleichen.' },
-  { nr:2008,name:'Exzision größer',                       short:'Exzision größer',              kat:'Wundversorgung',          typ:'T', p:195,  excl:[2006],   voraus:'Exzision größer/tiefer.', doku:'Größe, Tiefe, Histo-Einsendung.', haeufig:'je Exzision', tip:'Größere/tiefere Exzision, ggf. mit Verschluss. Punktzahl vor Nutzung mit aktueller GOÄ abgleichen.' },
-  { nr:2010,name:'Eröffnung oberflächlicher Abszess',     short:'Abszess-Inzision',             kat:'Wundversorgung',          typ:'T', p:140,  excl:[],       voraus:'Inzision eines oberflächlichen Abszesses.', doku:'Lokalisation, Spülung, Drainage, ggf. Abstrich.', haeufig:'je Abszess', tip:'Inzision + Drainage + Spülung. Punktzahl vor Nutzung mit aktueller GOÄ abgleichen.' },
+  { nr:1, name:'Beratung (auch telefonisch)', short:'Beratung', kat:'Beratung & Untersuchung', typ:'P', p:80, excl:[3, 34], voraus:'Beratung, auch telefonisch.', doku:'Bei Telefon: Uhrzeit, Anrufer, Inhalt.', haeufig:'neben Leistungen aus C–O 1× je Behandlungsfall', tip:'Behandlungsfall = ein Monat für dieselbe Erkrankung. Ab 10 Minuten Nr. 3 prüfen.' },
+  { nr:3, name:'Eingehende Beratung, mindestens 10 Min (auch telefonisch)', short:'Eingehende Beratung', kat:'Beratung & Untersuchung', typ:'P', p:150, excl:[1, 4, 15, 34, 45, 46, 410, 417, 420, 401, 404, 424, 405, 406, 644, 645, 651, 650, 652, 654, 659, 250, 252, 253, 271, 272, 375, 602, 3710, 3652, 3653, 3650, 4530, 260, 307, 315, 435, 437, 429, 430, 1529, 427, 428, 792, 791, 790, 793, 785, 786, 2895, 2896, 60, 70, 75, 76, 80, 85, 200, 204, 2000, 2001, 2003, 2004, 2006, 2401, 2403, 2428], voraus:'Mindestens 10 Minuten. Nur als einzige Leistung oder zusammen mit Nr. 5, 6, 7, 8, 800 oder 801.', doku:'Uhrzeit Beginn/Ende, Dauer, Inhalt.', haeufig:'1× je Behandlungsfall; öfter mit Begründung', tip:'Nicht neben Sonographie, EKG, Blutentnahme oder Bericht: dann Nr. 1 ansetzen.' },
+  { nr:4, name:'Fremdanamnese / Unterweisung der Bezugsperson', short:'Fremdanamnese', kat:'Beratung & Untersuchung', typ:'P', p:220, excl:[15, 34], voraus:'Fremdanamnese und/oder Unterweisung und Führung der Bezugsperson.', doku:'Bezugsperson, Inhalt.', haeufig:'1× je Behandlungsfall', tip:'' },
+  { nr:5, name:'Symptombezogene Untersuchung', short:'Symptombezogene Unters.', kat:'Beratung & Untersuchung', typ:'P', p:80, excl:[6, 7, 8], voraus:'Symptombezogene Untersuchung.', doku:'Symptom und Befund.', haeufig:'neben Leistungen aus C–O 1× je Behandlungsfall', tip:'' },
+  { nr:6, name:'Vollständige Untersuchung: Nieren und Harnwege oder Gefäßstatus', short:'Organsystem (Nr. 6)', kat:'Beratung & Untersuchung', typ:'P', p:100, excl:[5, 7, 8], voraus:'Vollständig: Nieren/ableitende Harnwege oder Gefäßstatus (außerdem Augen, HNO, stomatognathes System).', doku:'Nieren/Harnwege: Nierenlager, Unterbauch, äußeres Genitale, Digitaluntersuchung. Gefäßstatus: alle im Verzeichnis genannten Pulse.', haeufig:'1×/Tag', tip:'Herz, Lunge und Bauch gehören zu Nr. 7.' },
+  { nr:7, name:'Vollständige Untersuchung: Brust-, Bauch-, Bewegungsorgane oder Haut', short:'Organsystem (Nr. 7)', kat:'Beratung & Untersuchung', typ:'P', p:160, excl:[5, 6, 8], voraus:'Mindestens ein Organsystem vollständig: Haut, Stütz- und Bewegungsorgane, alle Brustorgane, alle Bauchorgane oder weiblicher Genitaltrakt.', doku:'Brustorgane: Auskultation und Perkussion von Herz und Lunge, Blutdruck. Bauchorgane: Palpation, Perkussion, Auskultation, Bruchpforten, Nierenlager.', haeufig:'1×/Tag', tip:'Die Blutdruckmessung ist enthalten.' },
+  { nr:8, name:'Ganzkörperstatus', short:'Ganzkörperstatus', kat:'Beratung & Untersuchung', typ:'P', p:260, excl:[5, 6, 7, 800], voraus:'Haut, sichtbare Schleimhäute, Brust- und Bauchorgane, Stütz- und Bewegungsorgane, orientierende neurologische Untersuchung.', doku:'Befund aller genannten Bereiche.', haeufig:'1×/Tag', tip:'' },
+  { nr:15, name:'Koordination bei chronisch Kranken', short:'Koordination chronisch Kranke', kat:'Beratung & Untersuchung', typ:'P', p:300, excl:[4, 34], voraus:'Flankierende therapeutische und soziale Maßnahmen während kontinuierlicher ambulanter Betreuung einleiten und koordinieren.', doku:'Maßnahmen, beteiligte Stellen.', haeufig:'1× im Kalenderjahr', tip:'' },
+  { nr:34, name:'Erörterung lebensverändernde Erkrankung, mindestens 20 Min', short:'Erörterung (Nr. 34)', kat:'Beratung & Untersuchung', typ:'P', p:300, excl:[1, 3, 4, 15], voraus:'Mindestens 20 Minuten, in unmittelbarem Zusammenhang mit Feststellung oder erheblicher Verschlimmerung einer nachhaltig lebensverändernden oder lebensbedrohenden Erkrankung.', doku:'Uhrzeit, Dauer, Inhalt, Anlass (Feststellung oder Verschlimmerung).', haeufig:'höchstens 2× in 6 Monaten', tip:'Zum Beispiel Aufklärung über Nierenersatzverfahren bei Verschlimmerung.' },
+  { nr:45, name:'Visite im Krankenhaus', short:'Visite', kat:'Beratung & Untersuchung', typ:'P', p:70, excl:[1, 3, 4, 5, 6, 7, 8, 15, 46], voraus:'Persönlich durch liquidationsberechtigten Arzt oder ständigen ärztlichen Vertreter.', doku:'Uhrzeit, Befund, Anordnungen.', haeufig:'1×/Tag; weitere Visite Nr. 46', tip:'Andere Leistungen des Abschnitts B nur zu einem anderen Zeitpunkt am selben Tag, mit Uhrzeit.' },
+  { nr:46, name:'Zweitvisite im Krankenhaus', short:'Zweitvisite', kat:'Beratung & Untersuchung', typ:'P', p:50, excl:[1, 3, 4, 5, 6, 7, 8, 15, 45], voraus:'Zweite Visite am selben Tag, persönlich durch Wahlarzt oder ständigen Vertreter.', doku:'Uhrzeit, Anlass, Befund.', haeufig:'ab der dritten Visite nur bei Notwendigkeit oder Verlangen', tip:'Nr. 45 und 46 stehen für verschiedene Zeitpunkte: mit Uhrzeit getrennt eintragen.' },
+  { nr:800, name:'Eingehende neurologische Untersuchung', short:'Neurolog. Untersuchung', kat:'Klinische Untersuchung', typ:'P', p:195, excl:[8], voraus:'Eingehende neurologische Untersuchung.', doku:'Vollständiger neurologischer Befund.', haeufig:'je Untersuchung', tip:'Nicht neben Nr. 8.' },
+  { nr:4100,display:'410+420×3', name:'Sono Abdomen, 4 Organe (1-Klick)', short:'Abdomen-Sono 4 Organe', kat:'Sonographie', typ:'P', p:440, virtual:true, excl:[], voraus:'1× Nr. 410 und 3× Nr. 420.', doku:'Alle Organe in der Rechnung angeben, Bilddokumentation.', haeufig:'1×/Tag', tip:'Legt Nr. 410 und Nr. 420 (3×) an.' },
+  { nr:410, name:'Sonographie eines Organs', short:'Sono 1. Organ', kat:'Sonographie', typ:'P', p:200, excl:[417], voraus:'Differenzierung der Organstrukturen in mindestens zwei Ebenen.', doku:'Organ in der Rechnung angeben, Bilddokumentation.', haeufig:'1× je Sitzung', tip:'Als Organ gelten auch Darm sowie Gefäße oder Lymphknoten einer Körperregion.' },
+  { nr:417, name:'Sonographie der Schilddrüse', short:'Sono Schilddrüse', kat:'Sonographie', typ:'P', p:210, excl:[410], voraus:'Sonographie der Schilddrüse.', doku:'Befund, Bilddokumentation.', haeufig:'1× je Sitzung', tip:'Nicht neben Nr. 410. Weitere Organe über Nr. 420.' },
+  { nr:420, name:'Sonographie weiterer Organe, je Organ', short:'Sono weiteres Organ', kat:'Sonographie', typ:'P', p:80, excl:[], voraus:'Im Anschluss an eine Leistung nach Nr. 410 bis 418.', doku:'Jedes Organ in der Rechnung angeben.', haeufig:'max. 3× je Sitzung', tip:'' },
+  { nr:401, name:'Zuschlag Duplex-Verfahren (auch mit Farbkodierung)', short:'Duplex-Zuschlag', kat:'Sonographie', typ:'Z', p:400, excl:[406, 424, 644, 645], voraus:'Zuschlag zu Nr. 410 bis 418.', doku:'Bilddokumentation.', haeufig:'1× je Sitzung', tip:'Nur einfacher Gebührensatz.' },
+  { nr:404, name:'Zuschlag Frequenzspektrumanalyse', short:'Frequenzspektrum-Zuschlag', kat:'Sonographie', typ:'Z', p:250, excl:[644, 645], voraus:'Zuschlag zu dopplersonographischen Leistungen.', doku:'Grafische oder Bilddokumentation.', haeufig:'1× je Sitzung', tip:'Nur einfacher Gebührensatz.' },
+  { nr:424, name:'Echokardiographie mit Doppler (Duplex-Verfahren)', short:'Echo mit Doppler', kat:'Echo / Gefäß-Doppler', typ:'P', p:700, excl:[401], voraus:'Zweidimensionale Doppler-Echokardiographie mit Bilddokumentation.', doku:'Messwerte, Klappen, Bilddokumentation.', haeufig:'1× je Sitzung', tip:'Ohne Doppler: Nr. 423 (500 Punkte, hier nicht hinterlegt).' },
+  { nr:405, name:'Zuschlag cw-Doppler zu Nr. 424', short:'cw-Doppler-Zuschlag', kat:'Echo / Gefäß-Doppler', typ:'Z', p:200, excl:[], voraus:'Zusätzliche Untersuchung mit cw-Doppler, nur zu Nr. 415 oder 424.', doku:'Messwerte.', haeufig:'1× je Sitzung', tip:'Nur einfacher Gebührensatz.' },
+  { nr:406, name:'Zuschlag Farbkodierung zu Nr. 424', short:'Farb-Zuschlag Echo', kat:'Echo / Gefäß-Doppler', typ:'Z', p:200, excl:[401], voraus:'Zusätzliche Farbkodierung, nur zu Nr. 424.', doku:'Farbdoppler-Befund.', haeufig:'1× je Sitzung', tip:'Nur einfacher Gebührensatz.' },
+  { nr:644, name:'Doppler der Extremitätengefäße', short:'Doppler Extremitäten', kat:'Echo / Gefäß-Doppler', typ:'T', p:180, excl:[401, 404], voraus:'Direktionale Ultraschall-Doppler-Untersuchung der Extremitätenarterien oder -venen.', doku:'Grafische Registrierung.', haeufig:'je Untersuchung', tip:'' },
+  { nr:645, name:'Doppler der hirnversorgenden Arterien', short:'Doppler Hirnarterien', kat:'Echo / Gefäß-Doppler', typ:'T', p:650, excl:[401, 404], voraus:'Direktionale Doppler-Untersuchung der hirnversorgenden Arterien und der Periorbitalarterien.', doku:'Grafische Registrierung.', haeufig:'je Untersuchung', tip:'' },
+  { nr:651, name:'EKG in Ruhe, mindestens 9 Ableitungen', short:'Ruhe-EKG', kat:'EKG / Langzeit-Blutdruck', typ:'T', p:253, excl:[650, 652], voraus:'Extremitäten- und Brustwandableitungen.', doku:'EKG-Befund.', haeufig:'je Untersuchung', tip:'' },
+  { nr:650, name:'EKG zur Rhythmuskontrolle / Notfall-EKG', short:'Rhythmus-EKG', kat:'EKG / Langzeit-Blutdruck', typ:'T', p:152, excl:[651, 652], voraus:'Feststellung einer Rhythmusstörung oder Verlaufskontrolle.', doku:'EKG-Befund.', haeufig:'je Untersuchung', tip:'Die einfache Blutdruckmessung hat keine eigene Nummer neben anderen Gebühren.' },
+  { nr:652, name:'Belastungs-EKG (Ergometrie)', short:'Belastungs-EKG', kat:'EKG / Langzeit-Blutdruck', typ:'P', p:445, excl:[650, 651], voraus:'Fortschreibende Registrierung in Ruhe und unter definierter Belastung.', doku:'Protokoll, Befund.', haeufig:'je Untersuchung', tip:'' },
+  { nr:654, name:'Langzeit-Blutdruckmessung, mindestens 18 h', short:'Langzeit-RR', kat:'EKG / Langzeit-Blutdruck', typ:'T', p:150, excl:[], voraus:'Mindestens 18 Stunden, einschließlich Aufzeichnung und Auswertung.', doku:'Anlagezeit, Protokoll, Auswertung.', haeufig:'je Untersuchung', tip:'Anlegen und Auswerten sind eine Leistung.' },
+  { nr:659, name:'Langzeit-EKG, mindestens 18 h', short:'Langzeit-EKG', kat:'EKG / Langzeit-Blutdruck', typ:'T', p:400, excl:[], voraus:'Mindestens 18 Stunden, mit Auswertung.', doku:'Anlagezeit, Auswertung.', haeufig:'je Untersuchung', tip:'' },
+  { nr:250, name:'Blutentnahme aus der Vene', short:'Blutentnahme', kat:'Diagnostik & Therapie', typ:'T', p:40, excl:[], voraus:'Blutentnahme mit Spritze, Kanüle oder Katheter.', doku:'Zeitpunkt.', haeufig:'je Entnahme', tip:'Entnahmen aus liegender Kanüle oder liegendem Katheter sind nicht gesondert berechnungsfähig.' },
+  { nr:252, name:'Injektion s.c. / i.m.', short:'Injektion s.c./i.m.', kat:'Diagnostik & Therapie', typ:'P', p:40, excl:[], voraus:'Subkutan, submukös, intrakutan oder intramuskulär.', doku:'Substanz, Menge, Ort.', haeufig:'je Injektion', tip:'' },
+  { nr:253, name:'Injektion intravenös', short:'Injektion i.v.', kat:'Diagnostik & Therapie', typ:'P', p:70, excl:[], voraus:'Intravenöse Injektion.', doku:'Substanz, Menge.', haeufig:'je Injektion', tip:'Mehrere Mittel nacheinander über dieselbe Kanüle: nur 1×.' },
+  { nr:271, name:'Infusion i.v. bis 30 Min', short:'Infusion ≤ 30 Min', kat:'Diagnostik & Therapie', typ:'P', p:120, excl:[272], voraus:'Intravenöse Infusion bis 30 Minuten.', doku:'Substanz, Beginn, Ende.', haeufig:'je Gefäßzugang 1×, max. 2× je Tag', tip:'Die Gefäßpunktion ist enthalten.' },
+  { nr:272, name:'Infusion i.v. über 30 Min', short:'Infusion > 30 Min', kat:'Diagnostik & Therapie', typ:'P', p:180, excl:[271], voraus:'Intravenöse Infusion von mehr als 30 Minuten.', doku:'Substanz, Beginn, Ende.', haeufig:'je Gefäßzugang 1×, max. 2× je Tag', tip:'Die Gefäßpunktion ist enthalten.' },
+  { nr:375, name:'Schutzimpfung', short:'Impfung', kat:'Diagnostik & Therapie', typ:'P', p:80, excl:[], voraus:'Intramuskulär oder subkutan, einschließlich Eintragung in den Impfpass.', doku:'Impfstoff, Charge, Aufklärung.', haeufig:'je Impfung', tip:'' },
+  { nr:602, name:'Oxymetrie', short:'Oxymetrie', kat:'Diagnostik & Therapie', typ:'T', p:152, excl:[], voraus:'Bestimmung der Sauerstoffsättigung, gegebenenfalls auch nach Belastung.', doku:'Wert, Zeitpunkt, Indikation.', haeufig:'je Untersuchung', tip:'' },
+  { nr:3710, name:'Blutgasanalyse', short:'Blutgasanalyse', kat:'Labor', typ:'L', p:90, excl:[], voraus:'pH und/oder pCO₂ und/oder pO₂ und/oder Hb.', doku:'Werte, Zeitpunkt.', haeufig:'je Messung', tip:'' },
+  { nr:3652, name:'Urin-Teststreifen', short:'Urin-Streifentest', kat:'Labor', typ:'L', p:35, excl:[], voraus:'Streifentest im Urin, auch Mehrfachstreifen.', doku:'Ergebnis.', haeufig:'je Untersuchung', tip:'Nr. 3511 (Praxislabor) gilt nicht im Krankenhaus.' },
+  { nr:3653, name:'Urinsediment, mikroskopisch', short:'Urinsediment', kat:'Labor', typ:'L', p:50, excl:[], voraus:'Mikroskopisches Urinsediment.', doku:'Zellen, Zylinder, Kristalle.', haeufig:'je Probe', tip:'Nr. 3531 und 3532 (Praxislabor, Phasenkontrast) gelten nicht im Krankenhaus.' },
+  { nr:3650, name:'Blut im Stuhl, dreimalige Untersuchung', short:'Blut im Stuhl', kat:'Labor', typ:'L', p:60, excl:[], voraus:'Dreimalige Untersuchung.', doku:'Ergebnis.', haeufig:'je dreimaliger Untersuchung', tip:'' },
+  { nr:4530, name:'Bakterienkultur, einfache Anzüchtung, je Nährmedium', short:'Bakterienkultur', kat:'Labor', typ:'L', p:80, excl:[], voraus:'Aerobe Anzüchtung auf einfachen Nährböden.', doku:'Material, Fragestellung, Ergebnis.', haeufig:'je Nährmedium, max. 4× je Material', tip:'Weitere Verfahren und Keimdifferenzierung haben eigene Nummern; meist rechnet das Labor ab.' },
+  { nr:260, name:'Arterieller Katheter oder zentraler Venenkatheter', short:'Arterie / ZVK', kat:'Invasive Eingriffe', typ:'P', p:200, excl:[], voraus:'Legen einschließlich Fixation.', doku:'Ort, Lagekontrolle, Komplikationen.', haeufig:'je Anlage', tip:'Getunnelter Dialysekatheter: keine eigene Nummer gefunden, mit PVS klären.' },
+  { nr:307, name:'Punktion des Pleuraraums oder der Bauchhöhle', short:'Pleura-/Aszitespunktion', kat:'Invasive Eingriffe', typ:'P', p:250, excl:[], voraus:'Pleura- oder Aszitespunktion.', doku:'Seite, Menge, Aussehen, Labor.', haeufig:'je Punktion', tip:'Injektionen, Spülungen und Entnahmen dabei sind enthalten.' },
+  { nr:315, name:'Organpunktion (z. B. Nierenbiopsie)', short:'Nierenbiopsie', kat:'Invasive Eingriffe', typ:'P', p:250, excl:[], voraus:'Punktion eines Organs, z. B. Niere.', doku:'Aufklärung, Zahl der Zylinder, Komplikationen.', haeufig:'je Punktion', tip:'' },
+  { nr:435, name:'Intensivmedizinische Überwachung und Behandlung, bis 24 h', short:'Intensivbehandlung 24 h', kat:'ITS-Notfall', typ:'P', p:900, excl:[1, 3, 4, 5, 6, 7, 8, 15, 34, 45, 46, 410, 417, 420, 401, 404, 424, 405, 406, 644, 645, 651, 650, 652, 654, 659, 250, 252, 253, 271, 272, 602, 3710, 3652, 3653, 3650, 4530, 260, 307, 315, 429, 430, 1529, 427, 428, 70, 75, 76, 80, 85, 200, 204], voraus:'Gesonderte Intensiveinheit mit spezieller Personal- und Geräteausstattung.', doku:'Beginn, Ende, Verlauf.', haeufig:'je 24 Stunden', tip:'Schließt die meisten Einzelleistungen aus. Diese dürfen auch nicht anstelle von Nr. 435 berechnet werden.' },
+  { nr:437, name:'Labor bei Intensivbehandlung nach Nr. 435, bis 24 h', short:'Intensiv-Labor 24 h', kat:'ITS-Notfall', typ:'L', p:500, excl:[3710, 3652, 3653, 3650], voraus:'Nur im Rahmen der Nr. 435.', doku:'Zeitraum.', haeufig:'je 24 Stunden', tip:'Mikrobiologie (Abschnitt M IV) bleibt zusätzlich möglich.' },
+  { nr:429, name:'Wiederbelebungsversuch', short:'Reanimation', kat:'ITS-Notfall', typ:'P', p:400, excl:[1529], voraus:'Einschließlich Beatmung und Herzdruckmassage, gegebenenfalls einschließlich Intubation.', doku:'Ablauf, Dauer, Medikamente.', haeufig:'je Ereignis', tip:'' },
+  { nr:430, name:'Defibrillation / Elektrostimulation des Herzens', short:'Defibrillation', kat:'ITS-Notfall', typ:'P', p:400, excl:[], voraus:'Extra- oder intrathorakal.', doku:'Zeitpunkt, Energie, Zahl der Schocks.', haeufig:'1× auch bei mehreren Stromstößen', tip:'' },
+  { nr:1529, name:'Intubation als selbständige Leistung', short:'Intubation', kat:'ITS-Notfall', typ:'P', p:152, excl:[429], voraus:'Nur als selbständige Leistung.', doku:'Tubusgröße, Lagekontrolle.', haeufig:'je Intubation', tip:'Bei Reanimation in Nr. 429 enthalten.' },
+  { nr:427, name:'Beatmung bis 12 h', short:'Beatmung ≤ 12 h', kat:'ITS-Notfall', typ:'P', p:150, excl:[428], voraus:'Assistierte oder kontrollierte apparative Beatmung bei vitaler Indikation.', doku:'Beginn, Ende, Einstellung.', haeufig:'bis 12 Stunden', tip:'' },
+  { nr:428, name:'Beatmung über 12 h, je Tag', short:'Beatmung > 12 h', kat:'ITS-Notfall', typ:'P', p:220, excl:[427], voraus:'Assistierte oder kontrollierte apparative Beatmung bei vitaler Indikation.', doku:'Beginn, Ende, Einstellung.', haeufig:'je Tag', tip:'' },
+  { nr:792, name:'Zentrums- oder Praxisdialyse, Hämofiltration, Plasmapherese', short:'HD / HF / Plasmapherese', kat:'Dialyse / Nierenersatz', typ:'P', p:440, excl:[790, 791, 793], voraus:'Ärztliche Betreuung, je Dialyse oder Sitzung; ständige Anwesenheit des Arztes während der Dialyse.', doku:'Verlauf, Ultrafiltration, Blutdruck, Komplikationen.', haeufig:'je Sitzung', tip:'Leistungen der Abschnitte B und C (Beratung, Visite, Blutentnahme, Injektion, Infusion, Sonographie) und bestimmte Laborwerte sind nicht gesondert berechnungsfähig, wenn sie in ursächlichem Zusammenhang mit der Dialyse stehen.' },
+  { nr:791, name:'Heimdialyse oder Limited-Care-Dialyse', short:'Heim-/LC-Dialyse', kat:'Dialyse / Nierenersatz', typ:'P', p:320, excl:[790, 792, 793], voraus:'Ärztliche Betreuung, auch als Hämofiltration.', doku:'Dialyseprotokolle, Beratungen.', haeufig:'je Dialyse', tip:'Leistungen der Abschnitte B und C (Beratung, Visite, Blutentnahme, Injektion, Infusion, Sonographie) und bestimmte Laborwerte sind nicht gesondert berechnungsfähig, wenn sie in ursächlichem Zusammenhang mit der Dialyse stehen.' },
+  { nr:790, name:'Dialysetraining für Heim- oder Limited-Care-Dialyse', short:'Dialysetraining', kat:'Dialyse / Nierenersatz', typ:'P', p:500, excl:[791, 792, 793], voraus:'Training des Patienten und gegebenenfalls des Dialysepartners.', doku:'Trainingsinhalt, Verlauf.', haeufig:'je Dialyse', tip:'Leistungen der Abschnitte B und C (Beratung, Visite, Blutentnahme, Injektion, Infusion, Sonographie) und bestimmte Laborwerte sind nicht gesondert berechnungsfähig, wenn sie in ursächlichem Zusammenhang mit der Dialyse stehen.' },
+  { nr:793, name:'CAPD-Betreuung', short:'CAPD je Tag', kat:'Dialyse / Nierenersatz', typ:'P', p:115, excl:[790, 791, 792], voraus:'Ärztliche Betreuung bei kontinuierlicher ambulanter Peritonealdialyse.', doku:'Protokolle, Beratungen, Untersuchungen.', haeufig:'je Tag', tip:'Leistungen der Abschnitte B und C (Beratung, Visite, Blutentnahme, Injektion, Infusion, Sonographie) und bestimmte Laborwerte sind nicht gesondert berechnungsfähig, wenn sie in ursächlichem Zusammenhang mit der Dialyse stehen. Automatisierte PD (APD) ist nicht eigens genannt: mit PVS klären.' },
+  { nr:785, name:'Anlage und Überwachung einer PD, erste Sitzung', short:'PD-Anlage', kat:'Dialyse / Nierenersatz', typ:'P', p:330, excl:[], voraus:'Anlage einschließlich der ersten Sitzung.', doku:'Zugang, Verlauf.', haeufig:'je Anlage', tip:'' },
+  { nr:786, name:'PD bei liegendem Katheter, jede weitere Spülung', short:'PD-Spülung', kat:'Dialyse / Nierenersatz', typ:'P', p:55, excl:[793], voraus:'Einschließlich Überwachung.', doku:'Zahl der Spülungen, Bilanz.', haeufig:'je Spülung', tip:'Neben Nr. 793 vom Tool vorsorglich ausgeschlossen: mit PVS klären.' },
+  { nr:2895, name:'Anlage eines AV-Shunts zur Hämodialyse', short:'AV-Shunt', kat:'Dialyse / Nierenersatz', typ:'P', p:1480, excl:[2896], voraus:'Operative Shuntanlage.', doku:'OP-Bericht.', haeufig:'je Eingriff', tip:'' },
+  { nr:2896, name:'AV-Shunt mit freiem Transplantat', short:'AV-Shunt mit Transplantat', kat:'Dialyse / Nierenersatz', typ:'P', p:2100, excl:[2895], voraus:'Operative Shuntanlage mit freiem Transplantat.', doku:'OP-Bericht.', haeufig:'je Eingriff', tip:'' },
+  { nr:60, name:'Konsiliarische Erörterung', short:'Konsil', kat:'Konsil', typ:'P', p:120, excl:[], voraus:'Zwischen liquidationsberechtigten Ärzten oder deren ständigen Vertretern; vorher oder zeitnah selbst mit dem Patienten befasst.', doku:'Gesprächspartner, Fachabteilung, Inhalt.', haeufig:'für jeden Arzt', tip:'Nicht innerhalb derselben Abteilung, nicht für Routinebesprechungen. Neben Nr. 435 nur durch einen Arzt, der Nr. 435 nicht berechnet.' },
+  { nr:70, name:'Kurze Bescheinigung, Arbeitsunfähigkeit', short:'Attest kurz', kat:'Dokumentation', typ:'P', p:40, excl:[], voraus:'Kurze Bescheinigung oder kurzes Zeugnis.', doku:'Inhalt, Empfänger.', haeufig:'je Bescheinigung', tip:'' },
+  { nr:75, name:'Ausführlicher Krankheits- und Befundbericht', short:'Arztbrief ausführlich', kat:'Dokumentation', typ:'P', p:130, excl:[], voraus:'Mit Anamnese, Befunden, epikritischer Bewertung und gegebenenfalls Therapie.', doku:'Bericht.', haeufig:'je Bericht', tip:'Ein einfacher Befundbericht ist mit der Leistung abgegolten.' },
+  { nr:76, name:'Individueller schriftlicher Diätplan', short:'Diätplan', kat:'Dokumentation', typ:'P', p:70, excl:[], voraus:'Individuell für den einzelnen Patienten aufgestellt.', doku:'Diätplan.', haeufig:'je Plan', tip:'Zum Beispiel Kalium, Phosphat, Eiweiß, Trinkmenge.' },
+  { nr:80, name:'Schriftliche gutachtliche Äußerung', short:'Gutachten', kat:'Dokumentation', typ:'P', p:300, excl:[85], voraus:'Gutachtliche Äußerung.', doku:'Fragestellung, Bewertung, Antwort.', haeufig:'je Gutachten', tip:'' },
+  { nr:85, name:'Gutachten mit erhöhtem Aufwand, je angefangene Stunde', short:'Gutachten je Stunde', kat:'Dokumentation', typ:'P', p:500, excl:[80], voraus:'Das gewöhnliche Maß übersteigender Aufwand.', doku:'Arbeitszeit, Begründung.', haeufig:'je angefangene Stunde', tip:'' },
+  { nr:200, name:'Verband', short:'Verband', kat:'Wundversorgung', typ:'P', p:45, excl:[], voraus:'Ausgenommen Schnell- und Sprühverbände.', doku:'Befund, Material.', haeufig:'je Verband', tip:'Nach Operation, Punktion, Infusion oder Injektion ist der Wundverband enthalten.' },
+  { nr:204, name:'Kompressionsverband, stabilisierender Verband', short:'Kompressionsverband', kat:'Wundversorgung', typ:'P', p:95, excl:[], voraus:'Zum Beispiel Kompressionsverband.', doku:'Ort, Art.', haeufig:'je Verband', tip:'' },
+  { nr:2000, name:'Erstversorgung einer kleinen Wunde', short:'Kleine Wunde', kat:'Wundversorgung', typ:'P', p:70, excl:[2001, 2003, 2004], voraus:'Erstversorgung.', doku:'Größe, Ort, Versorgung.', haeufig:'je Wunde', tip:'' },
+  { nr:2001, name:'Kleine Wunde einschließlich Naht', short:'Kleine Wunde + Naht', kat:'Wundversorgung', typ:'P', p:130, excl:[2000, 2003, 2004], voraus:'Versorgung einschließlich Naht.', doku:'Größe, Ort, Naht.', haeufig:'je Wunde', tip:'' },
+  { nr:2003, name:'Erstversorgung einer großen oder stark verunreinigten Wunde', short:'Große Wunde', kat:'Wundversorgung', typ:'P', p:130, excl:[2000, 2001, 2004], voraus:'Erstversorgung.', doku:'Größe, Ort, Versorgung.', haeufig:'je Wunde', tip:'' },
+  { nr:2004, name:'Große Wunde einschließlich Naht', short:'Große Wunde + Naht', kat:'Wundversorgung', typ:'P', p:240, excl:[2000, 2001, 2003], voraus:'Versorgung einschließlich Naht.', doku:'Größe, Ort, Naht.', haeufig:'je Wunde', tip:'' },
+  { nr:2006, name:'Behandlung einer schlecht heilenden oder infizierten Wunde', short:'Chronische Wunde', kat:'Wundversorgung', typ:'P', p:63, excl:[], voraus:'Nicht primär heilend, entzündet oder eitrig, auch Abtragung von Nekrosen.', doku:'Befund, Maßnahme.', haeufig:'je Behandlung', tip:'' },
+  { nr:2401, name:'Probeexzision, oberflächlich', short:'Probeexzision Haut', kat:'Wundversorgung', typ:'P', p:133, excl:[], voraus:'Zum Beispiel Haut, Schleimhaut, Lippe.', doku:'Ort, Histologie.', haeufig:'je Exzision', tip:'' },
+  { nr:2403, name:'Exzision einer kleinen Geschwulst', short:'Kleine Geschwulst', kat:'Wundversorgung', typ:'P', p:133, excl:[], voraus:'In oder unter Haut oder Schleimhaut.', doku:'Ort, Größe, Histologie.', haeufig:'je Exzision', tip:'' },
+  { nr:2428, name:'Eröffnung eines oberflächlichen Abszesses', short:'Abszess oberflächlich', kat:'Wundversorgung', typ:'P', p:80, excl:[], voraus:'Oberflächlich unter der Haut oder Schleimhaut, auch Furunkel.', doku:'Ort, Spülung, Drainage.', haeufig:'je Abszess', tip:'' },
 ];
 
 var goaeOptRules = [
-  { cond: function(s){ return s.has(1) && !s.has(3); },
-    text: 'Nr. 1 → Nr. 3 bei Gespräch >10 min', nr: 3, remove: 1 },
-  { cond: function(s){ return (s.has(3)||s.has(1)) && !s.has(5)&&!s.has(6)&&!s.has(7)&&!s.has(8)&&!s.has(60); },
-    text: 'Untersuchung (Nr. 5–8) ergänzen', nr: 6 },
-  { cond: function(s){ return (s.has(3)||s.has(1)||s.has(6)||s.has(7)||s.has(8)) && !s.has(76)&&!s.has(75); },
-    text: 'Nr. 76 Arztbrief — fast immer vergessen!', nr: 76 },
-  { cond: function(s){ return (s.has(3)||s.has(6)||s.has(7)||s.has(8)) && !s.has(410)&&!s.has(60); },
-    text: 'Nr. 410 Sonographie ergänzen', nr: 410 },
-  { cond: function(s){ return s.has(651) && !s.has(652); },
-    text: 'Nr. 652 ABPM-Auswertung (Folgetag)', nr: 652 },
-  { cond: function(s){ return s.has(4240) && !s.has(424); },
-    text: 'Nr. 424 TTE fehlt — 424a nur als Zusatz', nr: 424 },
-  { cond: function(s){ return s.has(34) && !s.has(76); },
-    text: 'Nr. 76 Arztbrief nach Erörterungsgespräch', nr: 76 },
-  { cond: function(s){ return s.has(270) && !s.has(3)&&!s.has(1); },
-    text: 'Nr. 3 Beratung zur Infusionstherapie ergänzen', nr: 3 },
   { cond: function(s){ return s.has(5) && !s.has(6)&&!s.has(7)&&!s.has(8); },
-    text: 'Nr. 6 statt Nr. 5 wenn vollst. Organsystem untersucht', nr: 6, remove: 5 },
+    text: 'Nr. 7 statt Nr. 5, wenn ein Organsystem vollständig untersucht wurde', nr: 7, remove: 5 },
+  { cond: function(s){ return (s.has(6)||s.has(7)||s.has(8)) && !s.has(75) && !s.has(3) && !s.has(435); },
+    text: 'Nr. 75, wenn ein ausführlicher Bericht mit epikritischer Bewertung geschrieben wurde', nr: 75 },
+  { cond: function(s){ return (s.has(405)||s.has(406)) && !s.has(424); },
+    text: 'Nr. 424 fehlt: Nr. 405 und 406 sind nur Zuschläge', nr: 424 },
+  { cond: function(s){ return (s.has(401)||s.has(420)) && !s.has(410)&&!s.has(417); },
+    text: 'Nr. 410 fehlt: Nr. 401 und 420 setzen sie voraus', nr: 410 },
+  { cond: function(s){ return s.has(435) && !s.has(437); },
+    text: 'Nr. 437 Labor bei Intensivbehandlung', nr: 437 },
 ];
 
 // Befund-Templates — Fließtext mit [Platzhaltern] für häufige Ziffern
@@ -416,20 +412,19 @@ var goaeBefundTpl = {
      '- Therapieoptionen und Empfehlung: […]\n' +
      '- Rückfragen geklärt\n' +
      'Ergebnis: [Therapieänderung / Wiedervorstellung / weiterführende Diagnostik].',
-  6: 'Vollständige Untersuchung Organsystem [kardiovaskulär / nephrologisch / …]:\n' +
-     '- Inspektion: [Allg.zustand, Haut/Schleimhäute, Ödeme]\n' +
-     '- Palpation: [Pulsstatus, Lymphknoten, ggf. Nierenlager]\n' +
-     '- Perkussion: [Herzgrenzen / Nierenlager]\n' +
-     '- Auskultation: [Herztöne rein, rhythmisch, HF …/min; Strömungsgeräusche]\n' +
-     '- Funktionsprüfung: [RR …/… mmHg bds., Orthostase, …]\n' +
-     'Beurteilung: [regelrecht / pathologische Befunde: …]\n' +
-     'Weitere Organsysteme klinisch nicht untersucht.',
-  7: 'Untersuchung mehrerer Organsysteme (vollständig):\n' +
-     '1) Kardiovaskulär: Inspektion, Palpation, Auskultation — Herztöne rein, HF …/min, rhythmisch, keine Ödeme, Pulsstatus allseits tastbar. RR …/… mmHg bds.\n' +
-     '2) Respiratorisch: Thorax symmetrisch, sonorer KS, vesikuläres AG bds., keine RG, SpO2 … %.\n' +
-     '3) Abdominell: weich, indolent, DG regelrecht, Leber am RB, Milz nicht tastbar, Nierenlager frei.\n' +
-     'Beurteilung: [regelrecht / Auffälligkeiten: …]\n' +
-     'Beide Organsysteme vollständig dokumentiert.',
+  6: 'Vollständige Untersuchung Nieren und ableitende Harnwege:\n' +
+     '- Nierenlager: [frei / klopfschmerzhaft re./li.]\n' +
+     '- Unterbauch: [weich, Blase nicht tastbar]\n' +
+     '- Äußeres Genitale: […]\n' +
+     '- Digitale rektale Untersuchung: […]; bei Männern Prostata, Bruchpforten, Hoden und Nebenhoden: […]\n' +
+     'ODER vollständiger Gefäßstatus:\n' +
+     '- Pulse Handgelenke, Ellenbeugen, Achseln, Fußrücken, Sprunggelenke, Kniekehlen, Leisten, Hals und Kopf: […]\n' +
+     '- Oberflächliche Bein- und Halsvenen: […]\n' +
+     'Beurteilung: […]',
+  7: 'Vollständige Untersuchung (mindestens ein Organsystem):\n' +
+     '- Brustorgane: Herz [Auskultation, Perkussion], Lunge [Auskultation, Perkussion], RR …/… mmHg\n' +
+     '- Bauchorgane: Palpation, Perkussion, Auskultation, Bruchpforten, Nierenlager: […]\n' +
+     'Beurteilung: […]',
   8: 'Eingehende ganzkörperliche Untersuchung:\n' +
      '- Allg.zustand: [gut / reduziert], EZ [normal], BMI […]\n' +
      '- Haut/Schleimhäute: [rosig, keine Zyanose, kein Ikterus, keine Exantheme]\n' +
@@ -452,7 +447,7 @@ var goaeBefundTpl = {
       '- Einbeziehung von Angehörigen [Name]\n' +
       '- Gemeinsame Entscheidungsfindung / Therapieziel\n' +
       'Fragen des Patienten wurden geklärt. Dokumentation im Krankenblatt.',
-  76: 'Sehr geehrte(r) Frau/Herr Kollege/Kollegin,\n\n' +
+  75: 'Sehr geehrte(r) Frau/Herr Kollege/Kollegin,\n\n' +
       'wir berichten über unsere(n) Pat. [Name, geb. …], den/die wir am [Datum] in unserer [Privatambulanz / Station] betreut haben.\n\n' +
       'Anamnese: […]\n' +
       'Klinischer Befund: […]\n' +
@@ -486,14 +481,14 @@ var goaeBefundTpl = {
        '- Harnblase: [gefüllt/leer]\n' +
        'Keine freie intraabdominelle Flüssigkeit. Bildarchivierung erfolgt.\n' +
        'Beurteilung: [regelrecht / pathologisch: …]',
-  401: 'Farbkodierte Duplexsonographie Nierenarterien (Zuschlag Nr. 401 zu Nr. 410+420):\n' +
+  401: 'Farbkodierte Duplexsonographie Nierenarterien (Nr. 410, 420, Zuschlag Nr. 401):\n' +
        'Aorta abdominalis: Vmax [X] cm/s, Durchmesser … mm.\n' +
        'Rechte A. renalis: Abgang darstellbar, Vmax abgangsnah [X] cm/s, Vmax intraparench. [Y] cm/s, RI [0,XX]; aorto-renale Ratio [Z].\n' +
        'Linke A. renalis: Abgang darstellbar, Vmax abgangsnah [X] cm/s, Vmax intraparench. [Y] cm/s, RI [0,XX].\n' +
        'Akzessorische Gefäße: [keine / rechts/links nachgewiesen].\n' +
        'Beurteilung: [Kein Hinweis auf hämodynamisch relevante NAST / Stenose …% …].\n' +
-       'Bildarchivierung erfolgt.',
-  4201: 'Shuntsonographie AV-Fistel ([Typ: Cimino / Brescia-Cimino / Graft / Unterarm-Loop]):\n' +
+       'Bildarchivierung erfolgt.\n\n' +
+       'ODER Shuntsonographie AV-Fistel ([Typ: Cimino / Brescia-Cimino / Graft / Unterarm-Loop]):\n' +
         'Anastomose: unauffällig, kein Aneurysma, kein Pseudoaneurysma.\n' +
         'A. brachialis vor Anastomose: Vmax [X] cm/s, RI [Y]; Lumen frei.\n' +
         'Shuntfluss (proximale Shuntvene, geräteeigene Software): [Z] ml/min.\n' +
@@ -511,17 +506,7 @@ var goaeBefundTpl = {
        'VCI: [normal atemvariabel / dilatiert, reduziert variabel].\n' +
        'Beurteilung: [Normalbefund / LV-Hypertrophie / HFpEF / HFrEF / kardiorenales Syndrom].\n' +
        'Bildarchivierung erfolgt.',
-  626: 'Beurteilung der Dialysepflichtigkeit:\n' +
-       'Aktuelle Laborwerte: eGFR [X] ml/min/1,73m² (CKD-EPI 2021), Krea [Y] mg/dl, Harnstoff [Z] mg/dl, K [A] mmol/l, Bicarbonat [B] mmol/l, Hb [C] g/dl, Phosphat [D] mg/dl, iPTH [E] pg/ml.\n' +
-       'Klinik: Urämiesymptome [keine / Übelkeit, Juckreiz, Foetor], Volumenstatus [euvoläm / hypervoläm], Appetit [X], Leistungsfähigkeit [Y].\n' +
-       'Vorhandene Komplikationen: [keine / therapierefraktäre Hyperkaliämie / metabolische Azidose / Perikarderguss].\n' +
-       'Indikation Nierenersatz:\n' +
-       '  - Absolut: [keine / zutreffend: …]\n' +
-       '  - Relativ: [progrediente eGFR-Verschlechterung, Malnutrition, …]\n' +
-       'Empfehlung: [Aktuell keine Dialyseindikation / Vorbereitung Gefäßzugang / Start innerhalb … Wochen / sofort dialysepflichtig].\n' +
-       'Geplantes Verfahren: [HD / PD / konservativ (palliativ)]; Tx-Eignung geprüft: [ja/nein].\n' +
-       'Nächste Kontrolle: [TERMIN].',
-  789: 'Hämodialyse-Sitzung:\n' +
+  792: 'Hämodialyse-Sitzung:\n' +
        'Zugang: [AV-Fistel li/re / Shaldon / permanenter HD-Katheter], Funktion [o.B. / …].\n' +
        'Dauer: [X] h; Blutfluss [Y] ml/min; Dialysatfluss [Z] ml/min.\n' +
        'Ultrafiltration: [A] l (Zielgewicht [B] kg erreicht: ja/nein).\n' +
@@ -529,8 +514,8 @@ var goaeBefundTpl = {
        'RR vor/während/nach: […/…] – [Min. …/…] – [Ende …/…] mmHg; Herzfrequenz […].\n' +
        'Komplikationen: [keine / Hypotonie bei UF → NaCl-Bolus / Krämpfe / Blutung / Dysäquilibrium].\n' +
        'Verlauf: [stabil / vorzeitiger Abschluss wegen …].\n' +
-       'Nachsorge: Punktionsstellen reizlos, nachblutungsfrei; Gewicht postdialytisch [X] kg.',
-  792: 'Therapeutischer Plasmaaustausch (TPE):\n' +
+       'Nachsorge: Punktionsstellen reizlos, nachblutungsfrei; Gewicht postdialytisch [X] kg.\n\n' +
+       'ODER Therapeutischer Plasmaaustausch (TPE):\n' +
        'Indikation: [iTTP / anti-GBM / ANCA-Vaskulitis mit Hämoptoe / Cryoglobulinämie / …].\n' +
        'Zugang: [Shaldon / Dialysekatheter / periphere Zugänge].\n' +
        'Plasmavolumen: [X] l (ca. 1,0–1,5× PV), Ersatzlösung [FFP / 5% Humanalbumin].\n' +
@@ -539,7 +524,7 @@ var goaeBefundTpl = {
        'RR/Verlauf: [stabil / Hypotonie bei Substitution / allergische Reaktion auf FFP →].\n' +
        'Komplikationen: [keine / …].\n' +
        'Labor vor/nach: ADAMTS13 […], Thrombozyten [… → …], LDH […], Haptoglobin […].',
-  3531: 'Urinsediment (manuelle Mikroskopie, Phasenkontrast):\n' +
+  3653: 'Urinsediment (Mikroskopie):\n' +
         '- Erythrozyten: [X]/Gesichtsfeld, dysmorph [Y] %, Akanthozyten [Z] %\n' +
         '- Leukozyten: [X]/GF\n' +
         '- Zylinder: [hyalin/granuliert/Erythrozyten-/Leukozyten-/Wachszylinder] [X]/GF\n' +
@@ -591,17 +576,12 @@ var goaeBegSpezifisch = {
     'Detaillierte Beurteilung bei kardiorenalem Syndrom mit Volumenüberlastung',
     'Zusätzliche Beurteilung pulmonalarterieller Druck und Rechtsherzbelastung'
   ],
-  626: [
-    'Mehrdimensionale Beurteilung (Labor, Klinik, Verfahrenswahl HD/PD/Tx)',
-    'Besondere Komplexität bei Mehrorgan-Insuffizienz und Transplantationskandidatur',
-    'Erhöhter Zeitaufwand durch Einbeziehung interdisziplinärer Vorbefunde'
-  ],
-  789: [
+  792: [
     'Hämodynamische Instabilität mit erhöhtem ärztlichen Überwachungsaufwand',
     'Komplizierter Verlauf (Dysäquilibrium-Syndrom, Shuntproblem, intradialytische Blutung)',
     'Erhöhter Aufwand bei Erstdialyse / neuer Zugangssituation'
   ],
-  3531: [
+  3653: [
     'Differenzierte Beurteilung mit Phasenkontrast (dysmorphe Erythrozyten, Zylinder-Typisierung)',
     'Zeitintensive Auswertung bei V.a. Glomerulonephritis',
     'Vollständige Dokumentation mit Bildarchiv'
@@ -611,12 +591,7 @@ var goaeBegSpezifisch = {
     'Mehrfache Zylinderentnahme zur Sicherung repräsentativen Materials',
     'Erhöhter Aufwand durch vorbestehende Antikoagulation / Risikokonstellation'
   ],
-  792: [
-    'Komplizierter Verlauf mit hämodynamischer Instabilität',
-    'Großes Plasmavolumen (>1,5× PV) bei fulminantem Verlauf',
-    'Erhöhter Aufwand bei kombinierter Therapie (Steroid / Rituximab / Caplacizumab)'
-  ],
-  76: [
+  75: [
     'Umfangreiche Dokumentation mit detaillierter Anamnese, Befund, Labor und Empfehlung',
     'Komplexer Bericht an mehrere Fachrichtungen (Hausarzt, Kardiologe, Transplantzentrum)'
   ]
@@ -659,9 +634,10 @@ window.goaeSetCount = function(nr, val) {
 
 // Kategorie-Config nach § 5 GOÄ: min/max/Schwellenwert je Leistungstyp
 var GOAE_CAT = {
-  P: { label:'persönlich',   thr:2.3,  min:1.0, max:3.5, step:0.1,  dflt:2.3  },
-  T: { label:'technisch',    thr:1.8,  min:1.0, max:2.5, step:0.1,  dflt:1.8  },
-  L: { label:'Labor M II',   thr:1.15, min:1.0, max:1.3, step:0.05, dflt:1.15 }
+  P: { label:'ärztlich',   thr:2.3,  min:1.0, max:3.5, step:0.1,  dflt:2.3  },
+  T: { label:'Abschnitt A',    thr:1.8,  min:1.0, max:2.5, step:0.1,  dflt:1.8  },
+  L: { label:'Labor',        thr:1.15, min:1.0, max:1.3, step:0.05, dflt:1.15 },
+  Z: { label:'Zuschlag, nur einfach', thr:1.0, min:1.0, max:1.0, step:0.1, dflt:1.0 }
 };
 function goaeCat(pos) { return GOAE_CAT[pos.typ] || GOAE_CAT.T; }
 
@@ -729,8 +705,10 @@ function goaeBefundSection(pos) {
 }
 
 function goaeBegHtml(pos) {
-  var thr = pos.typ === 'P' ? '2,3×' : '1,8×';
-  var thrNote = pos.typ === 'P' ? 'persönliche Leistung (>2,3× begründungspflichtig)' : 'technische Leistung (>1,8× begründungspflichtig)';
+  if (pos.typ === 'Z') return '<div class="goae-beg-sec"><div class="goae-beg-hint">Zuschlag: nur mit dem einfachen Gebührensatz berechnungsfähig.</div></div>';
+  var cat0 = goaeCat(pos);
+  var thr = String(cat0.thr).replace('.', ',') + '×';
+  var thrNote = cat0.label + ' (>' + thr + ' begründungspflichtig, höchstens ' + String(cat0.max).replace('.', ',') + '×)';
   var html = '<div class="goae-beg-sec">';
   html += '<div class="goae-beg-title">📝 Begründung >' + thr + ' <small>· ' + thrNote + '</small></div>';
   var spec = goaeBegSpezifisch[pos.nr];
@@ -895,29 +873,26 @@ var goaeCurrentCtx = 'ambulanz';
 var goaeCatCtx = {
   'Beratung & Untersuchung':  ['ambulanz','teilstat','station','its'],
   'Klinische Untersuchung':   ['ambulanz','teilstat','station','its'],
-  'Nephrologie spezifisch':   ['ambulanz','teilstat','station','its'],
   'Sonographie':              ['ambulanz','teilstat','station','its'],
-  'Echo / Gefäß-Duplex':      ['ambulanz','teilstat','station','its'],
-  'Blutdruck / ABPM':         ['ambulanz','teilstat','station'],
+  'Echo / Gefäß-Doppler':     ['ambulanz','teilstat','station','its'],
+  'EKG / Langzeit-Blutdruck': ['ambulanz','teilstat','station','its'],
   'Diagnostik & Therapie':    ['ambulanz','teilstat','station','its'],
+  'Labor':                    ['ambulanz','teilstat','station','its'],
   'Wundversorgung':           ['ambulanz','teilstat','station'],
-  'Mikrobiologie':            ['ambulanz','teilstat','station','its'],
   'Dokumentation':            ['ambulanz','teilstat','station','its'],
   'Konsil':                   ['ambulanz','teilstat','station','its'],
-  'Invasive Eingriffe':       ['teilstat','station','its'],
+  'Invasive Eingriffe':       ['ambulanz','teilstat','station','its'],
   'ITS-Notfall':              ['its'],
-  'Dialyse / Nierenersatz':   ['teilstat','station','its']
+  'Dialyse / Nierenersatz':   ['ambulanz','teilstat','station','its']
 };
 
 var goaeCtxPresets = {
   teilstat: [
-    {key:'hd_routine',     label:'💧 HD-Routine-Sitzung'},
-    {key:'hd_quartal',     label:'📊 HD-Quartals-Check'},
-    {key:'hd_einleitung',  label:'🆕 Dialyseeinleitung'},
-    {key:'shunt_problem',  label:'🩸 Shunt-Problem akut'},
+    {key:'hd_sitzung',     label:'💧 HD-Sitzung'},
+    {key:'tpe_sitzung',    label:'🔄 Plasmapherese'},
+    {key:'shunt_problem',  label:'🩸 Shunt-Duplex'},
     {key:'pd_peritonitis', label:'🦠 PD-Peritonitis-Abklärung'},
-    {key:'epo_eisen',      label:'💊 EPO/Eisen-Gabe'},
-    {key:'kath_infekt',    label:'🔥 Katheter-Infekt'},
+    {key:'dialyse',        label:'🫘 Dialyse-Aufklärung'},
     {key:'konsil',         label:'📞 Konsil'}
   ],
   ambulanz: [
@@ -926,7 +901,7 @@ var goaeCtxPresets = {
     {key:'htn',         label:'💊 Hypertonie-Kontrolle'},
     {key:'hypertensio', label:'💓 Hypertensio-Sprechstunde'},
     {key:'sono',        label:'🔍 Sono-Kontrolle'},
-    {key:'biopsy',      label:'🩸 Post-Biopsie'},
+    {key:'biopsy',      label:'🩸 Nierenbiopsie'},
     {key:'dialyse',     label:'🫘 Dialyse-Aufklärung'},
     {key:'wundErst',    label:'🩹 Wund-Erstvorstellung'},
     {key:'wundFolge',   label:'🩹 Wund-Folge'},
@@ -945,24 +920,23 @@ var goaeCtxPresets = {
     {key:'konsil',    label:'📞 Konsil'}
   ],
   its: [
-    {key:'its_aufnahme', label:'🚨 ITS-Aufnahme'},
-    {key:'its_visite',   label:'📋 ITS-Visite + BGA'},
-    {key:'its_reani',    label:'❤️ Reanimation'},
-    {key:'its_zvk',      label:'🩸 ZVK-Anlage'},
-    {key:'its_pleura',   label:'🫁 Pleurapunktion'},
-    {key:'crrt_sitzung', label:'💧 CRRT (kontinuierlich)'},
-    {key:'tpe_sitzung',  label:'🔄 TPE-Sitzung (TTP/HUS)'},
-    {key:'its_ecu',      label:'🔵 Eculizumab-Gespräch (aHUS)'},
+    {key:'its_tag',      label:'🏥 Intensivbehandlung 24 h (435 + 437)'},
+    {key:'its_reani',    label:'❤️ Reanimation ohne Nr. 435'},
+    {key:'its_pleura',   label:'🫁 Pleurapunktion ohne Nr. 435'},
+    {key:'crrt_sitzung', label:'💧 Hämofiltration'},
+    {key:'tpe_sitzung',  label:'🔄 Plasmapherese'},
     {key:'dialyse',      label:'🫘 Dialyse-Aufklärung'},
     {key:'konsil',       label:'📞 Konsil'}
   ]
 };
 var goaeCtxNotes = {
-  ambulanz: 'Privatambulanz · volle GOÄ-Abrechnung · Steigerung pers. bis 2,3× ohne Begründung',
-  teilstat: 'Teilstationäre Dialyse (§ 115a SGB V) · Privatliquidation · HD 3×/Woche, Visiten/Injektionen/Shuntkontrolle zusätzlich zu Nr. 789 ansetzbar',
-  station:  'Stationär Wahlleistung · §17 KHEntgG · Liquidation auf Patientenwunsch · gleiche GOÄ-Faktoren',
-  its:      'Intensivmedizin · Wahlleistungsarzt · ggf. Analogabrechnung bei ITS-spezifischen Leistungen'
+  ambulanz: 'Privatambulanz · ohne Minderung · bis 2,3× ohne Begründung (Abschnitt A bis 1,8×, Labor bis 1,15×)',
+  teilstat: 'Teilstationär · Summe um 25 % gemindert (§ 6a GOÄ) · neben Nr. 792 sind Leistungen der Abschnitte B und C im ursächlichen Zusammenhang mit der Dialyse nicht berechnungsfähig',
+  station:  'Stationäre Wahlleistung · Summe um 25 % gemindert (§ 6a GOÄ) · persönliche Leistung nach § 4 Abs. 2 GOÄ beachten',
+  its:      'Intensivmedizin · Summe um 25 % gemindert (§ 6a GOÄ) · Nr. 435 schließt die meisten Einzelleistungen aus'
 };
+// § 6a Abs. 1 GOÄ: 25 % Minderung bei stationären und teilstationären Leistungen (Belegärzte 15 %: nicht abgebildet)
+function goaeMinderung() { return goaeCurrentCtx === 'ambulanz' ? 0 : 0.25; }
 function goaeSetCtx(ctx, btn) {
   goaeCurrentCtx = ctx;
   document.querySelectorAll('.goae-ctx-btn').forEach(function(b){ b.classList.remove('active'); });
@@ -998,40 +972,30 @@ function goaePreset(type, btn) {
   document.querySelectorAll('.goae-preset-btn').forEach(function(b){ b.classList.remove('active'); });
   if (btn) btn.classList.add('active');
   var map = {
-    erst:       [3,8,410,420,76],
-    folge:      [3,6,410,420],
-    htn:        [3,6,650,410,420,76],
-    hypertensio:[3,6,650,410,420,76],
-    sono:       [3,5,410,420],
-    biopsy:     [3,7,315,410],
-    dialyse:    [3,34,626,76],
-    wundErst:   [3,5,2000,200,76],
-    wundFolge:  [1,200,204,76],
+    erst:       [1,8,410,420,75],
+    folge:      [1,7,410,420],
+    htn:        [1,7,651,654],
+    hypertensio:[1,7,651,654,410,420,75],
+    sono:       [1,5,410,420],
+    biopsy:     [1,315,410],
+    dialyse:    [34,75],
+    wundErst:   [1,5,2006,75],
+    wundFolge:  [2006,204],
     telKurz:    [1],
-    telLang:    [3,76],
-    konsil:     [60,76],
-    // Stationär + ITS
-    aufnahme:     [8,34,410,76],
-    visite:       [3,6,410],
-    epikrise:     [3,80],
-    entlass:      [3,7,76],
-    hd_sitzung:   [3,789,410,76],
-    tpe_sitzung:  [3,792,410,76],
-    its_aufnahme: [8,34,410,420,3710,76],
-    its_visite:   [3,7,410,3710],
-    its_reani:    [429,427,3710,76],
-    its_zvk:      [3,261,284,3710,410],
-    its_pleura:   [3,307,410,3710],
-    crrt_sitzung: [3,7890,3710,76],
-    its_ecu:      [3,34,420,4201,76],
-    // Teilstationär (Dialyse-Tagesklinik)
-    hd_routine:    [789,45,250],
-    hd_quartal:    [789,45,4016,5,76],
-    hd_einleitung: [789,34,4016,76,250],
-    shunt_problem: [4016,826,45],
-    pd_peritonitis:[320,3500,250,826,76],
-    epo_eisen:     [789,254,252],
-    kath_infekt:   [200,250,3500,45,76]
+    telLang:    [3],
+    konsil:     [60],
+    aufnahme:     [8,34,410],
+    visite:       [45],
+    epikrise:     [80],
+    entlass:      [1,7,75],
+    hd_sitzung:   [792],
+    tpe_sitzung:  [792],
+    crrt_sitzung: [792],
+    its_tag:      [435,437],
+    its_reani:    [429,430,3710],
+    its_pleura:   [307,410],
+    shunt_problem: [410,401,404],
+    pd_peritonitis:[1,7,4530]
   };
   (map[type]||[]).forEach(function(n){ goaeSelected.add(n); });
   // Per-Preset Mehrfach-Counts (z.B. Nr. 420 bei Komplett-Abdomen-Sono = 3×)
@@ -1041,8 +1005,7 @@ function goaePreset(type, btn) {
     folge:       { 420: 3 },
     htn:         { 420: 3 },
     hypertensio: { 420: 3 },
-    its_aufnahme:{ 420: 3 },
-    its_ecu:     { 420: 1 }   // ITS-Echo: nur 1 weiteres Organ relevant
+    _: {}
   };
   if (presetCounts[type]) {
     Object.keys(presetCounts[type]).forEach(function(nrStr){
@@ -1182,7 +1145,11 @@ function goaeRender() {
     itemsHtml += '<div style="font-size:.75rem;color:#c62828;margin-top:6px;padding-top:6px;border-top:1px dashed #f48fb1;">⊘ Ausgeschlossen: Nr. ' + Array.from(conflicts).join(', ') + '</div>';
   }
   document.getElementById('goae-res-items').innerHTML = itemsHtml || '<div class="goae-empty">Leistungen links auswählen</div>';
-  document.getElementById('goae-total').textContent = total.toFixed(2).replace('.', ',') + ' €';
+  var mind = goaeMinderung();
+  if (mind && total > 0) {
+    document.getElementById('goae-res-items').innerHTML += '<div class="goae-res-row"><span class="goae-res-label">Minderung 25 % <small>(§ 6a Abs. 1 GOÄ)</small></span><span class="goae-res-amt">−' + (total * mind).toFixed(2).replace('.', ',') + ' €</span></div>';
+  }
+  document.getElementById('goae-total').textContent = (total * (1 - mind)).toFixed(2).replace('.', ',') + ' €';
 
   var optList = '';
   goaeOptRules.forEach(function(rule) {
@@ -1212,11 +1179,12 @@ window.goaeBuildAuftrag = function() {
   goaeDB.forEach(function(pos) {
     if (!goaeSelected.has(pos.nr) || conflicts.has(pos.nr)) return;
     var f = goaeGetFactor(pos, fP, fT);
-    var fee = pos.p * PKTW * f;
+    var fee = goaeFee(pos, fP, fT);
+    var cnt = goaeGetCount(pos.nr);
     total += fee;
     var cat = goaeCat(pos);
     var beg = (goaeBegruendung[pos.nr] || '').trim();
-    rows.push({ nr: pos.display || pos.nr, name: pos.name, typ: pos.typ, cat: cat, p: pos.p, f: f, fee: fee, voraus: pos.voraus, doku: pos.doku, beg: beg, overThr: f > cat.thr + 0.001 });
+    rows.push({ nr: pos.display || pos.nr, name: (cnt > 1 ? cnt + '× ' : '') + pos.name, typ: pos.typ, cat: cat, p: pos.p, f: f, fee: fee, voraus: pos.voraus, doku: pos.doku, beg: beg, overThr: f > cat.thr + 0.001 });
   });
 
   var panel = document.getElementById('goae-auftrag-panel');
@@ -1250,7 +1218,7 @@ window.goaeBuildAuftrag = function() {
   if (pat) txt += 'Patient: ' + pat + '\n';
   if (ctxLabel) txt += 'Setting: ' + ctxLabel + '\n';
   txt += 'Punktwert: 5,8287 ct/P (GOÄ 1996)\n';
-  txt += 'Standard-Faktoren: persönlich ' + fP.toFixed(1).replace('.', ',') + '× · technisch ' + fT.toFixed(1).replace('.', ',') + '×\n';
+  txt += 'Standard-Faktoren: ärztlich ' + fP.toFixed(1).replace('.', ',') + '× · Abschnitt A ' + fT.toFixed(1).replace('.', ',') + '×\n';
   txt += '\n';
   txt += 'Leistungen:\n';
   txt += '─'.repeat(nrCol + nameCol + pCol + fCol + 12) + '\n';
@@ -1286,6 +1254,11 @@ window.goaeBuildAuftrag = function() {
   });
 
   txt += '─'.repeat(nrCol + nameCol + pCol + fCol + 12) + '\n';
+  var mind = goaeMinderung();
+  if (mind) {
+    txt += pad('Minderung 25 % (§ 6a Abs. 1 GOÄ)', nrCol + nameCol + pCol + fCol + 4) + '  ' + padL('−' + (total * mind).toFixed(2).replace('.', ',') + ' €', 9) + '\n';
+    total = total * (1 - mind);
+  }
   txt += pad('GESAMT', nrCol + nameCol + pCol + fCol + 4) + '  ' + padL(total.toFixed(2).replace('.', ',') + ' €', 9) + '\n';
 
   var missingCount = rows.filter(function(r){ return r.overThr && (!r.beg || r.beg.length < GOAE_BEG_MIN); }).length;
@@ -1335,10 +1308,9 @@ goaeRender();
 //  Interaktiver Modus zur korrekten GOÄ-Abrechnung der Abdomensonographie:
 //  - Organ-Checkliste (1. Organ → Nr. 410, weitere → Nr. 420 max. 3×)
 //  - Doppler/Duplex (Nr. 401 = Farbduplex, Nr. 404 = Frequenzspektrum-Analyse)
-//  - Patientenkontext → Steigerungsfaktor 2,3 als Vorschlag
+//  - Patientenkontext → Begründungstext, Faktor bleibt unverändert
 //
-//  Quellen GOÄ-Nrn: deutschesarztportal.de, abrechnungsstelle.com,
-//  Bundesärztekammer GOÄ-Ratgeber (Abschn. C IV).
+//  Quelle: amtliches Gebührenverzeichnis, Abschnitt C VI.
 //
 const ABD_ORGANE = [
   { key:'leber',          label:'Leber' },
@@ -1374,8 +1346,8 @@ window.goaeAbdomenUpdate = function() {
   const spektral   = document.getElementById('goae-abd-spek').checked;
   const ctxAktiv   = checked('#goae-abd-modal input[name="abd-ctx"]').length > 0;
 
-  const fT = parseFloat(document.getElementById('goae-fT').value) || 1.8;
-  const PKT = 0.058287;
+  const fT = parseFloat(document.getElementById('goae-fP').value) || 2.3;   // Nr. 410/420: Abschnitt C
+  const PKT = PKTW;
 
   let html = '';
   let total = 0;
@@ -1398,17 +1370,17 @@ window.goaeAbdomenUpdate = function() {
       html += '<div class="abd-prev-row"><span><b>Nr. 420</b> Zuschlag jedes weitere Organ × ' + cnt420 + '</span><span>' + fee420.toFixed(2).replace('.',',') + ' €</span></div>';
     }
     if (weitere > 3) {
-      warn += '<div class="abd-warn">⚠ Nr. 420 ist max. 3× ansetzbar. Die zusätzlichen ' + (weitere-3) + ' Organe sind dokumentationspflichtig, aber nicht separat abrechenbar (ggf. Faktor bis 3,5 begründen: Adipositas, Notfall, Tumor-Screening).</div>';
+      warn += '<div class="abd-warn">⚠ Nr. 420 ist max. 3× ansetzbar. Die zusätzlichen ' + (weitere-3) + ' Organe sind dokumentationspflichtig, aber nicht separat abrechenbar (höherer Faktor nur mit Begründung).</div>';
     }
 
     // Doppler-Zuschläge
     if (farbduplex) {
-      const fee401 = 80 * PKT * fT;
+      const fee401 = 400 * PKT;   // nur einfacher Satz
       total += fee401;
       html += '<div class="abd-prev-row"><span><b>Nr. 401</b> Zuschlag Duplex-Verfahren (Farbduplex)</span><span>' + fee401.toFixed(2).replace('.',',') + ' €</span></div>';
     }
     if (spektral) {
-      const fee404 = 80 * PKT * fT;
+      const fee404 = 250 * PKT;   // nur einfacher Satz
       total += fee404;
       html += '<div class="abd-prev-row"><span><b>Nr. 404</b> Zuschlag Frequenzspektrum-Analyse (PW)</span><span>' + fee404.toFixed(2).replace('.',',') + ' €</span></div>';
     }
@@ -1417,7 +1389,7 @@ window.goaeAbdomenUpdate = function() {
     }
 
     if (ctxAktiv) {
-      html += '<div class="abd-info">💡 Bei aktiviertem Patientenkontext wird Faktor <b>2,3</b> empfohlen (statt 1,8). Begründung wird automatisch als Platzhalter eingetragen.</div>';
+      html += '<div class="abd-info">💡 Der Faktor bleibt unverändert. Der Text steht als Begründung bereit, falls Sie den Faktor im Einzelfall über 2,3 setzen.</div>';
     }
   }
 
@@ -1437,7 +1409,7 @@ window.goaeAbdomenApply = function() {
   if (organe.length === 0) { alert('Mindestens 1 Organ auswählen.'); return; }
 
   // Bestehende Sono-Positionen entfernen, damit der Konfigurator als Quelle der Wahrheit gilt
-  [410, 420, 4011, 4014, 413, 401].forEach(function(nr){
+  [410, 420, 401, 404, 417].forEach(function(nr){
     goaeSelected.delete(nr);
     delete goaeCount[nr];
     delete goaeFactorOverride[nr];
@@ -1455,15 +1427,14 @@ window.goaeAbdomenApply = function() {
   }
 
   // Doppler
-  if (farbduplex) goaeSelected.add(4011);
-  if (spektral)   goaeSelected.add(4014);
+  if (farbduplex) goaeSelected.add(401);
+  if (spektral)   goaeSelected.add(404);
 
-  // Kontext → Faktor 2,3 setzen wenn aktiviert
+  // Kontext → Begründungstext bereitlegen
   if (ctxAktivList.length > 0) {
     const begText = 'Erschwerte Schallbedingungen / erhöhter Aufwand: ' + ctxAktivList.join(', ') + '. Detaillierte Befundung aller Organe inkl. Bildarchiv.';
-    [410, 420, 4011, 4014].forEach(function(nr){
+    [410, 420].forEach(function(nr){
       if (goaeSelected.has(nr)) {
-        goaeFactorOverride[nr] = 2.3;
         goaeBegruendung[nr] = begText;
       }
     });
@@ -1476,7 +1447,7 @@ window.goaeAbdomenApply = function() {
 // 1-Klick Quick-Apply: typische Komplett-Abdomen-Sono (1× Nr. 410 + 3× Nr. 420)
 window.goaeAbdomenQuick = function() {
   // Bestehende Sono-Positionen entfernen
-  [410, 420, 4011, 4014, 413, 401].forEach(function(nr){
+  [410, 420, 401, 404, 417].forEach(function(nr){
     goaeSelected.delete(nr);
     delete goaeCount[nr];
     delete goaeFactorOverride[nr];
@@ -1530,7 +1501,7 @@ window.goaeAbdomenQuick = function() {
           '</fieldset>' +
           '<fieldset class="abd-fieldset"><legend>Patientenkontext (Steigerungsfaktor-Begründung)</legend>' +
             '<div class="abd-checks">'+ctxChecks+'</div>' +
-            '<div class="abd-doppler-hint">Aktiviert Faktor 2,3 als Vorschlag + Begründungs-Platzhalter.</div>' +
+            '<div class="abd-doppler-hint">Legt einen Begründungstext bereit; der Faktor bleibt unverändert.</div>' +
           '</fieldset>' +
           '<div class="abd-preview-box">' +
             '<div style="font-size:.78rem;font-weight:700;color:#00695c;margin-bottom:6px;">Abrechnungsvorschlag</div>' +

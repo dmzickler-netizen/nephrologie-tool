@@ -2333,7 +2333,7 @@ var abxData = [
       '<15':   { dosis: '500 mg 1\u00d7 ED, dann 125 mg q24h', hinweis: '' },
       'HD':    { dosis: '500 mg 1\u00d7 ED, dann 125 mg q24h', hinweis: 'keine zus\u00e4tzliche Supplementierung nach HD' },
       'CRRT':  { dosis: '500 mg 1\u00d7 ED, dann 250 mg q24h', hinweis: 'CRRT entfernt ~15%; etwas h\u00f6here Erhaltungsdosis als bei HD' },
-      'PD':    { dosis: '500 mg 1\u00d7 ED, dann 125 mg q24h', hinweis: 'wie HD; geringe PD-Clearance' }
+      'PD':    { dosis: '500 mg 1\u00d7 ED, dann 125 mg q24h', hinweis: 'wie HD; geringe PD-Clearance; bei PD-Peritonitis: 250 mg/Tag oder 500 mg alle 48 h oral (ISPD 2022, Tab. 6, S. 125)' }
     },
     tdm: false, cave: 'QTc-Verl\u00e4ngerung; bessere Pneumokokken-Wirksamkeit als Ciprofloxacin'
   },
@@ -2456,7 +2456,7 @@ var abxData = [
       '<15':   { dosis: 'KONTRAINDIZIERT bei HWI', hinweis: 'nur PCP (lebensrettend) unter engem Monitoring' },
       'HD':    { dosis: 'KONTRAINDIZIERT Standardtherapie', hinweis: 'TMP partiell dialysierbar; nur PCP in Notfall' },
       'CRRT':  { dosis: 'PCP: 5 mg/kg TMP q8\u201312h i.v.', hinweis: 'CRRT erh\u00f6ht Clearance; bei PCP Standard-Dosierung m\u00f6glich; HWI-Therapie nicht geeignet; TDM/K\u207a-Monitoring!' },
-      'PD':    { dosis: 'KONTRAINDIZIERT bei HWI', hinweis: 'nur PCP in Notfall; wie HD dosieren; Hyperkali\u00e4mie-Risiko hoch' }
+      'PD':    { dosis: 'KONTRAINDIZIERT bei HWI', hinweis: 'nur PCP in Notfall; wie HD dosieren; Hyperkali\u00e4mie-Risiko hoch; bei PD-Peritonitis: 160/800 mg 2×/Tag oral (ISPD 2022, Tab. 6, S. 125)' }
     },
     tdm: false, cave: '\u26a0\ufe0f HYPERKALI\u00c4MIE (TMP blockiert ENaC); \u26a0\ufe0f Falscher Kreatinin-Anstieg (kein echter GFR-Abfall); Folsäuremangel, Knochenmarksuppression'
   },
@@ -2501,7 +2501,7 @@ var abxData = [
       '<15':   { dosis: '600 mg q12h i.v./p.o.', hinweis: 'keine Anpassung; ggf. Monitoring' },
       'HD':    { dosis: '600 mg q12h i.v./p.o.', hinweis: 'nach HD keine Supplementierung n\u00f6tig' },
       'CRRT':  { dosis: '600 mg q12h i.v./p.o.', hinweis: 'keine Anpassung; CRRT entfernt minimal; Metaboliten-Akkumulation m\u00f6glich' },
-      'PD':    { dosis: '600 mg q12h i.v./p.o.', hinweis: 'keine Anpassung' }
+      'PD':    { dosis: '600 mg q12h i.v./p.o.', hinweis: 'keine Anpassung; bei PD-Peritonitis: 600 mg 2×/Tag für 48 h, dann 300 mg 2×/Tag i.v. oder oral (ISPD 2022, Tab. 6, S. 125)' }
     },
     tdm: false, cave: '\u26a0\ufe0f Thrombozytopenie >2 Wochen (w\u00f6chentliches BB!); serotonerges Syndrom; Laktatazidose m\u00f6glich'
   },
@@ -2516,7 +2516,7 @@ var abxData = [
       '<15':   { dosis: '6\u20138 mg/kg q48h i.v.', hinweis: '' },
       'HD':    { dosis: '6\u20138 mg/kg q48h i.v.', hinweis: 'nach HD geben; HD entfernt ~11\u201315%' },
       'CRRT':  { dosis: '6\u20138 mg/kg q24\u201348h i.v.', hinweis: 'CRRT-Clearance variabel; TDM erw\u00e4gen; Intervall nach Nierenfunktion' },
-      'PD':    { dosis: '6\u20138 mg/kg q48h i.v.<br>Bei PD-Peritonitis: i.p. Dosis im <a href="pd.html#peritonitis" onclick="window.pdHandover&&window.pdHandover()" style="color:#00796b;font-weight:700;">PD-Tool</a>', hinweis: 'i.v.: geringe PD-Clearance; wie HD dosieren' }
+      'PD':    { dosis: '6\u20138 mg/kg q48h i.v.<br>Bei PD-Peritonitis: i.p. Dosis im <a href="pd.html#peritonitis" onclick="window.pdHandover&&window.pdHandover()" style="color:#00796b;font-weight:700;">PD-Tool</a>', hinweis: 'i.v.: geringe PD-Clearance; wie HD dosieren; bei PD-Peritonitis: 4–6 mg/kg alle 48 h i.v. (ISPD 2022, Tab. 6, S. 125)' }
     },
     tdm: false, cave: '\u26a0\ufe0f Myopathie/Rhabdomyolyse \u2192 CK w\u00f6chentlich; NICHT bei Pneumonie (Surfactant-Inaktivierung); Statin pausieren'
   },
@@ -2762,7 +2762,7 @@ var abxData = [
       '<15':   { dosis: '2\u00d7 450\u2013600 mg p.o./i.v.', hinweis: 'keine Anpassung; \u00fcberwiegend hepatisch/bili\u00e4r eliminiert' },
       'HD':    { dosis: '2\u00d7 450\u2013600 mg p.o./i.v.', hinweis: 'nicht signifikant dialysierbar; Standarddosis' },
       'CRRT':  { dosis: '2\u00d7 450\u2013600 mg p.o./i.v.', hinweis: 'keine Anpassung; hepatische Elimination dominiert' },
-      'PD':    { dosis: '2\u00d7 450\u2013600 mg p.o./i.v.', hinweis: 'keine Anpassung' }
+      'PD':    { dosis: '2\u00d7 450\u2013600 mg p.o./i.v.', hinweis: 'keine Anpassung; bei PD-Peritonitis: 450 mg/Tag (< 50 kg), 600 mg/Tag (≥ 50 kg), oral oder i.v. (ISPD 2022, Tab. 6, S. 125)' }
     },
     tdm: false, cave: '\u26a0\ufe0f MASSIVER CYP3A4/2C9-INDUKTOR: Antikoagulanzien (Marcumar!), Steroide, Immunsuppressiva, Kontrazeptiva, Antiepileptika verlieren Wirksamkeit! NIEMALS Monotherapie (Resistenz nach Tagen). Urin/Tr\u00e4nen orange. LFT \u00fcberwachen'
   },
@@ -7055,6 +7055,8 @@ window.delCalcCiwa = function() {
     <button class="sep-tab-btn" onclick="sepShowTab('monitoring',this)">&#128260; Monitoring</button>
   </div>
 
+
+<div class="leitlinien-stand" style="margin:10px 0 14px;padding:10px 12px;background:#fff8e1;border-left:4px solid #f9a825;border-radius:6px;font-size:.82rem;line-height:1.5;color:#4e342e;"><strong>Neuere Leitlinie erschienen, hier noch nicht eingearbeitet:</strong> Surviving Sepsis Campaign <a href="https://doi.org/10.1007/s00134-026-08361-1" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2026</a> (hier 2018 und 2021). Zeitvorgaben, Zielwerte und Medikamente vor der Anwendung dort prüfen.</div>
   <!-- ── Sub-Tab 1: Diagnose & Screening ── -->
   <div id="sep-diagnose" class="sep-tab active">
 
@@ -10571,6 +10573,7 @@ window.toxCalcGaps = function() {
   <div id="ca-workup" class="ca-tab active">
 
     <!-- Initialer Rhythmus -->
+    <div class="leitlinien-stand" style="margin:10px 0 14px;padding:10px 12px;background:#fff8e1;border-left:4px solid #f9a825;border-radius:6px;font-size:.82rem;line-height:1.5;color:#4e342e;"><strong>Neuere Leitlinie erschienen, hier noch nicht eingearbeitet:</strong> ERC/ESICM Postreanimationsbehandlung <a href="https://doi.org/10.1007/s00134-025-08117-3" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2025</a> (hier 2021 und AHA 2020). Temperatur, Koronarangiographie und Prognosestellung vor der Anwendung dort prüfen.</div>
     <div class="ca-card">
       <div class="ca-card-head"><span class="ca-card-icon">⚡</span><span class="ca-card-title">Initialer Rhythmus & Koronarangiografie-Indikation</span></div>
       <div class="ca-card-body">
@@ -10597,7 +10600,7 @@ window.toxCalcGaps = function() {
           <div class="ca-toggle">
             <input type="radio" name="ca-noncardiac" id="ca-nc-yes" value="yes" onchange="caEvalWorkup()">
             <label for="ca-nc-yes">Ja</label>
-            <input type="radio" name="ca-nc-no" value="no" checked onchange="caEvalWorkup()">
+            <input type="radio" name="ca-noncardiac" id="ca-nc-no" value="no" checked onchange="caEvalWorkup()">
             <label for="ca-nc-no">Nein</label>
           </div>
         </div>

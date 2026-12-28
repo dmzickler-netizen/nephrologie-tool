@@ -4643,17 +4643,16 @@ if (document.readyState === 'loading') {
       <div class="electro-grid">
         <div class="electro-card">
           <h3>🩸 Hämoglobin &amp; Eisen — KDIGO 2026</h3>
-          <div class="electro-row"><span>Hb-Ziel (ESA)</span><span class="electro-val normal">10–11,5 g/dl</span><span class="electro-action">max. 11,5 g/dl · Rec 3.3.1 (1D)</span></div>
+          <div class="electro-row"><span>Hb-Ziel (ESA)</span><span class="electro-val normal">&lt; 11,5 g/dl</span><span class="electro-action">Untergrenze individuell · Rec 3.3.1 (1D)</span></div>
           <div class="electro-row"><span>ESA starten (HD/PD)</span><span class="electro-val warning">Hb &le; 9–10 g/dl</span><span class="electro-action">Rec 3.2.1; Non-HD: individualisiert</span></div>
-          <div class="electro-row"><span>Eisen Non-HD: Start</span><span class="electro-val warning">Ferritin &lt;100 (TSAT &lt;40%)</span><span class="electro-action">oder Ferritin 100–300 &amp; TSAT &lt;25%</span></div>
-          <div class="electro-row"><span>Eisen HD: Start</span><span class="electro-val warning">Ferritin &le;500 &amp; TSAT &le;30%</span><span class="electro-action">i.v. Eisen bevorzugt · Rec 2.2</span></div>
-          <div class="electro-row"><span>Eisen Stop</span><span class="electro-val danger">Ferritin &ge;700 oder TSAT &ge;40%</span><span class="electro-action">alle Patienten</span></div>
+          <div class="electro-row"><span>Eisen Non-HD: Start</span><span class="electro-val warning">Ferritin &lt;100 (TSAT &lt;40%)</span><span class="electro-action">oder Ferritin 100 bis &lt;300 &amp; TSAT &lt;25% · auch PD · Rec 2.3 (2D)</span></div>
+          <div class="electro-row"><span>Eisen HD: Start</span><span class="electro-val warning">Ferritin &le;500 &amp; TSAT &le;30%</span><span class="electro-action">Rec 2.1 · i.v. bevorzugt, Rec 2.2 (2D)</span></div>
+          <div class="electro-row"><span>Eisen Stop</span><span class="electro-val danger">Ferritin &gt;700 oder TSAT &ge;40%</span><span class="electro-action">Eisen pausieren · Practice Point 2.2</span></div>
           <hr style="margin:8px 0;border-color:#f0f0f0;">
           <div style="font-size:.75rem;color:#607d8b;">
-            Ferritin-Ziel (Non-HD): Start bei &lt;100 (TSAT &lt;40%) oder 100–300 (TSAT &lt;25%); Stop &gt;700 ng/ml<br>
-            Ferritin-Ziel HD: Start bei &le;500 (TSAT &le;30%); Stop &gt;700 ng/ml<br>
-            TSAT: &lt;40% (Non-HD) / &le;30% (HD) → Eisengabe; &ge;40% → Stop<br>
-            HIF-PHI bei ESA-Hyporesponsivität (Roxadustat, Daprodustat) · Rec 3.7.2
+            Einen Ferritin- oder TSAT-Zielbereich nennt KDIGO 2026 nicht, nur Start- und Pausengrenzen (S20).<br>
+            Kontrolle Hb, Ferritin, TSAT: ohne Dialyse und PD alle 3 Monate, HD alle 1–3 Monate (Practice Point 2.5)<br>
+            HIF-PHI: nicht erste Wahl (Rec 3.1.1, 2D); bei ESA-Hyporesponsivität Versuch erwägen (Practice Point 3.7.2, S27)
           </div>
         </div>
         <div class="electro-card">
@@ -6377,7 +6376,7 @@ if (document.readyState === 'loading') {
     var txt = '<strong>TSAT '+t+' % → Eisenmangel nach ESC 2026.</strong><br>';
     if (cls === 'hfref') {
       txt += '<strong>Eisen i.v. empfohlen</strong> bei symptomatischer HFrEF (I B1; gegen Krankenhausaufenthalte IIa B1).';
-      if (hb != null && w != null) txt += '<br>Dosis: in der Leitlinie nicht angegeben. Bisherige Tool-Angabe ohne geprüfte Quelle: '+((hb < 10 || w < 70) ? 1500 : 1000)+' mg gesamt; Fachinformation beachten.';
+      if (hb != null && w != null) txt += '<br>Dosis: in der Leitlinie nicht angegeben. '+ferinjectBedarf(hb, w).text;
       el.className='hi-result hi-res-hfref';
     } else {
       txt += cls === 'hfpef' ? 'HFpEF: Daten spärlich, keine Empfehlung für Eisen i.v. wegen der Herzinsuffizienz.'
@@ -6711,6 +6710,7 @@ if (document.readyState === 'loading') {
   </div>
 
   <!-- Card 1: Patientenprofil -->
+<div class="leitlinien-stand" style="margin:10px 0 14px;padding:10px 12px;background:#fff8e1;border-left:4px solid #f9a825;border-radius:6px;font-size:.82rem;line-height:1.5;color:#4e342e;"><strong>Neuere Leitlinie erschienen, hier noch nicht eingearbeitet:</strong> ESC/EACTS Herzklappen <a href="https://doi.org/10.1093/eurheartj/ehaf194" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2025</a> (hier 2021), ESC Vorhofflimmern <a href="https://doi.org/10.1093/eurheartj/ehae176" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2024</a> (hier als „ESC AF 2023“ zitiert), ESC chronisches Koronarsyndrom <a href="https://doi.org/10.1093/eurheartj/ehae177" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2024</a> (hier 2019), ESC Herz-Kreislauf-Erkrankung und chronische Nierenerkrankung <a href="https://doi.org/10.1093/eurheartj/ehag098" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2026</a>. INR-Ziele, Dauer und Kombinationen vor der Anwendung dort prüfen.</div>
   <div class="diab-card">
     <h2>👤 Patientenprofil</h2>
     <div style="font-size:.78rem;color:#c62828;margin-bottom:10px;padding:7px 11px;background:#ffebee;border-radius:6px;border-left:3px solid #c62828;">
@@ -9806,6 +9806,8 @@ window.gichtAutoImport = function() {
 <div class="gn-container">
   <h2 style="margin:0 0 3px;font-size:1.1rem;color:#1b5e20;">🔬 Glomerulonephritis</h2>
   <p style="margin:0 0 14px;font-size:.8rem;color:#78909c;">Diagnose, Differentialdiagnose und Therapiealgorithmen — S3-Leitlinie 2025 &amp; KDIGO GN-Guideline</p>
+<div class="leitlinien-stand" style="margin:10px 0 14px;padding:10px 12px;background:#fff8e1;border-left:4px solid #f9a825;border-radius:6px;font-size:.82rem;line-height:1.5;color:#4e342e;"><strong>Neuere Leitlinie erschienen, hier noch nicht eingearbeitet:</strong> KDIGO IgA-Nephropathie und IgA-Vaskulitis <a href="https://doi.org/10.1016/j.kint.2025.04.004" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2025</a> (hier 2021), KDIGO Lupusnephritis 2024 (hier 2021), KDIGO ANCA-Vaskulitis 2024 (Umsetzung hier nicht geprüft). Therapieangaben vor der Anwendung dort prüfen.</div>
+
 
   <div class="gn-subtabs">
     <button class="gn-stab-btn active" onclick="gnShowTab('entitaeten',this)">🔬 Entitäten &amp; Therapie</button>
@@ -12815,7 +12817,7 @@ var abxData = [
       '<15':   { dosis: '500 mg 1\u00d7 ED, dann 125 mg q24h', hinweis: '' },
       'HD':    { dosis: '500 mg 1\u00d7 ED, dann 125 mg q24h', hinweis: 'keine zus\u00e4tzliche Supplementierung nach HD' },
       'CRRT':  { dosis: '500 mg 1\u00d7 ED, dann 250 mg q24h', hinweis: 'CRRT entfernt ~15%; etwas h\u00f6here Erhaltungsdosis als bei HD' },
-      'PD':    { dosis: '500 mg 1\u00d7 ED, dann 125 mg q24h', hinweis: 'wie HD; geringe PD-Clearance' }
+      'PD':    { dosis: '500 mg 1\u00d7 ED, dann 125 mg q24h', hinweis: 'wie HD; geringe PD-Clearance; bei PD-Peritonitis: 250 mg/Tag oder 500 mg alle 48 h oral (ISPD 2022, Tab. 6, S. 125)' }
     },
     tdm: false, cave: 'QTc-Verl\u00e4ngerung; bessere Pneumokokken-Wirksamkeit als Ciprofloxacin'
   },
@@ -12938,7 +12940,7 @@ var abxData = [
       '<15':   { dosis: 'KONTRAINDIZIERT bei HWI', hinweis: 'nur PCP (lebensrettend) unter engem Monitoring' },
       'HD':    { dosis: 'KONTRAINDIZIERT Standardtherapie', hinweis: 'TMP partiell dialysierbar; nur PCP in Notfall' },
       'CRRT':  { dosis: 'PCP: 5 mg/kg TMP q8\u201312h i.v.', hinweis: 'CRRT erh\u00f6ht Clearance; bei PCP Standard-Dosierung m\u00f6glich; HWI-Therapie nicht geeignet; TDM/K\u207a-Monitoring!' },
-      'PD':    { dosis: 'KONTRAINDIZIERT bei HWI', hinweis: 'nur PCP in Notfall; wie HD dosieren; Hyperkali\u00e4mie-Risiko hoch' }
+      'PD':    { dosis: 'KONTRAINDIZIERT bei HWI', hinweis: 'nur PCP in Notfall; wie HD dosieren; Hyperkali\u00e4mie-Risiko hoch; bei PD-Peritonitis: 160/800 mg 2×/Tag oral (ISPD 2022, Tab. 6, S. 125)' }
     },
     tdm: false, cave: '\u26a0\ufe0f HYPERKALI\u00c4MIE (TMP blockiert ENaC); \u26a0\ufe0f Falscher Kreatinin-Anstieg (kein echter GFR-Abfall); Folsäuremangel, Knochenmarksuppression'
   },
@@ -12983,7 +12985,7 @@ var abxData = [
       '<15':   { dosis: '600 mg q12h i.v./p.o.', hinweis: 'keine Anpassung; ggf. Monitoring' },
       'HD':    { dosis: '600 mg q12h i.v./p.o.', hinweis: 'nach HD keine Supplementierung n\u00f6tig' },
       'CRRT':  { dosis: '600 mg q12h i.v./p.o.', hinweis: 'keine Anpassung; CRRT entfernt minimal; Metaboliten-Akkumulation m\u00f6glich' },
-      'PD':    { dosis: '600 mg q12h i.v./p.o.', hinweis: 'keine Anpassung' }
+      'PD':    { dosis: '600 mg q12h i.v./p.o.', hinweis: 'keine Anpassung; bei PD-Peritonitis: 600 mg 2×/Tag für 48 h, dann 300 mg 2×/Tag i.v. oder oral (ISPD 2022, Tab. 6, S. 125)' }
     },
     tdm: false, cave: '\u26a0\ufe0f Thrombozytopenie >2 Wochen (w\u00f6chentliches BB!); serotonerges Syndrom; Laktatazidose m\u00f6glich'
   },
@@ -12998,7 +13000,7 @@ var abxData = [
       '<15':   { dosis: '6\u20138 mg/kg q48h i.v.', hinweis: '' },
       'HD':    { dosis: '6\u20138 mg/kg q48h i.v.', hinweis: 'nach HD geben; HD entfernt ~11\u201315%' },
       'CRRT':  { dosis: '6\u20138 mg/kg q24\u201348h i.v.', hinweis: 'CRRT-Clearance variabel; TDM erw\u00e4gen; Intervall nach Nierenfunktion' },
-      'PD':    { dosis: '6\u20138 mg/kg q48h i.v.<br>Bei PD-Peritonitis: i.p. Dosis im <a href="pd.html#peritonitis" onclick="window.pdHandover&&window.pdHandover()" style="color:#00796b;font-weight:700;">PD-Tool</a>', hinweis: 'i.v.: geringe PD-Clearance; wie HD dosieren' }
+      'PD':    { dosis: '6\u20138 mg/kg q48h i.v.<br>Bei PD-Peritonitis: i.p. Dosis im <a href="pd.html#peritonitis" onclick="window.pdHandover&&window.pdHandover()" style="color:#00796b;font-weight:700;">PD-Tool</a>', hinweis: 'i.v.: geringe PD-Clearance; wie HD dosieren; bei PD-Peritonitis: 4–6 mg/kg alle 48 h i.v. (ISPD 2022, Tab. 6, S. 125)' }
     },
     tdm: false, cave: '\u26a0\ufe0f Myopathie/Rhabdomyolyse \u2192 CK w\u00f6chentlich; NICHT bei Pneumonie (Surfactant-Inaktivierung); Statin pausieren'
   },
@@ -13244,7 +13246,7 @@ var abxData = [
       '<15':   { dosis: '2\u00d7 450\u2013600 mg p.o./i.v.', hinweis: 'keine Anpassung; \u00fcberwiegend hepatisch/bili\u00e4r eliminiert' },
       'HD':    { dosis: '2\u00d7 450\u2013600 mg p.o./i.v.', hinweis: 'nicht signifikant dialysierbar; Standarddosis' },
       'CRRT':  { dosis: '2\u00d7 450\u2013600 mg p.o./i.v.', hinweis: 'keine Anpassung; hepatische Elimination dominiert' },
-      'PD':    { dosis: '2\u00d7 450\u2013600 mg p.o./i.v.', hinweis: 'keine Anpassung' }
+      'PD':    { dosis: '2\u00d7 450\u2013600 mg p.o./i.v.', hinweis: 'keine Anpassung; bei PD-Peritonitis: 450 mg/Tag (< 50 kg), 600 mg/Tag (≥ 50 kg), oral oder i.v. (ISPD 2022, Tab. 6, S. 125)' }
     },
     tdm: false, cave: '\u26a0\ufe0f MASSIVER CYP3A4/2C9-INDUKTOR: Antikoagulanzien (Marcumar!), Steroide, Immunsuppressiva, Kontrazeptiva, Antiepileptika verlieren Wirksamkeit! NIEMALS Monotherapie (Resistenz nach Tagen). Urin/Tr\u00e4nen orange. LFT \u00fcberwachen'
   },
@@ -15187,17 +15189,17 @@ var MC_DOSING = [
    'PD':{dosis:'40 mg 1×/d',hinweis:''}}},
 
   // ── 9. CKD-SUPPORTIV ─────────────────────────────────────
-  {name:'Eisen i.v. (Ferrinject®)',brand:'Ferrinject®/Ferinject®',gruppe:'CKD-Supportiv',medId:'eisen',
-   dosierung:{'>50':{dosis:'500–1000 mg als Einzelgabe (max. 20 mg/kg)',hinweis:'Ziel: Ferritin 100–500, TSAT 20–30%'},
-   '30-50':{dosis:'500–1000 mg i.v.',hinweis:''},
-   '15-30':{dosis:'500–1000 mg i.v.',hinweis:''},
-   '<15':{dosis:'200–500 mg i.v.',hinweis:'bei HD kleinere Einzeldosen (100–200 mg)'},
-   'HD':{dosis:'100–200 mg i.v. nach HD (1–3×/Wo)',hinweis:'Ziel: Ferritin 200–500, TSAT 20–40% (KDIGO 2026)'},
-   'PD':{dosis:'500 mg i.v. als Einzelgabe',hinweis:''}}},
+  {name:'Eisen i.v. (Ferinject®)',brand:'Ferinject®',gruppe:'CKD-Supportiv',medId:'eisen',
+   dosierung:{'>50':{dosis:'Gesamtbedarf nach Hb und Gewicht 500–2000 mg; je Infusion max. 20 mg/kg und 1000 mg',hinweis:'max. 1000 mg pro Woche (Fachinformation 03/2025)'},
+   '30-50':{dosis:'wie eGFR > 50',hinweis:'Start: Ferritin <100 und TSAT <40% oder Ferritin 100 bis <300 und TSAT <25% (KDIGO 2026)'},
+   '15-30':{dosis:'wie eGFR > 50',hinweis:'Pause: Ferritin >700 oder TSAT ≥40% (KDIGO 2026)'},
+   '<15':{dosis:'wie eGFR > 50',hinweis:'bei Hämodialyse siehe HD'},
+   'HD':{dosis:'max. 200 mg pro Tag i.v.',hinweis:'Höchstdosis laut Fachinformation 03/2025. Start: Ferritin ≤500 und TSAT ≤30%; Pause: Ferritin >700 oder TSAT ≥40% (KDIGO 2026)'},
+   'PD':{dosis:'wie eGFR > 50',hinweis:'Start wie ohne Dialyse (KDIGO 2026)'}}},
   {name:'Darbepoetin alfa',brand:'Aranesp®',gruppe:'CKD-Supportiv',medId:'esa',
    dosierung:{'>50':{dosis:'selten indiziert',hinweis:''},
-   '30-50':{dosis:'0,45 µg/kg 1×/Wo oder 0,75 µg/kg alle 2 Wo',hinweis:'Ziel-Hb 10–11,5 g/dl; Eisenstatus zuerst optimieren'},
-   '15-30':{dosis:'0,45 µg/kg 1×/Wo s.c.',hinweis:'Ziel-Hb 10–11,5; nicht >13'},
+   '30-50':{dosis:'0,45 µg/kg 1×/Wo oder 0,75 µg/kg alle 2 Wo',hinweis:'Hb-Ziel unter 11,5 g/dl (KDIGO 2026); Eisenstatus zuerst optimieren'},
+   '15-30':{dosis:'0,45 µg/kg 1×/Wo s.c.',hinweis:'Hb-Ziel unter 11,5 g/dl (KDIGO 2026)'},
    '<15':{dosis:'0,45 µg/kg 1×/Wo s.c.',hinweis:''},
    'HD':{dosis:'0,45 µg/kg 1×/Wo i.v.',hinweis:'i.v. bevorzugt bei HD'},
    'PD':{dosis:'0,45 µg/kg 1×/Wo s.c.',hinweis:''}}},
@@ -15505,11 +15507,11 @@ var MC_RULES = [
    message:'Sulfonylharnstoff bei eGFR\u202F<\u202F30: erhöhtes Hypoglykämierisiko — Absetzen erwägen',source:'KDIGO 2022'},
   // Eisen / ESA
   {id:'eisen-ckd',group:'Eisentherapie',type:'missing',priority:'medium',
-   condition:function(c){return c.egfr&&c.egfr<60&&c.hb&&c.hb<10&&c.ferritin&&c.ferritin<200&&c.tsat&&c.tsat<20&&!c.meds.eisen;},
-   message:'Eisensubstitution bei CKD-Anämie mit Eisenmangel (Ferritin\u202F<\u202F200, TSAT\u202F<\u202F20%) ggf. prüfen',source:'KDIGO 2026 Anemia'},
+   condition:function(c){return c.egfr&&c.egfr<60&&c.hb&&c.hb<12&&c.ferritin&&c.tsat&&((c.ferritin<100&&c.tsat<40)||(c.ferritin>=100&&c.ferritin<300&&c.tsat<25))&&!c.meds.eisen;},
+   message:'Anämie mit Eisengrenzen für Behandlungsbeginn erfüllt (ohne Dialyse/PD: Ferritin\u202F<\u202F100 und TSAT\u202F<\u202F40% oder Ferritin 100 bis <\u202F300 und TSAT\u202F<\u202F25%): Eisen prüfen. Bei HD gelten andere Grenzen (Ferritin\u202F≤\u202F500 und TSAT\u202F≤\u202F30%).',source:'KDIGO 2026 Anämie, S20'},
   {id:'esa-ckd',group:'ESA',type:'missing',priority:'medium',
-   condition:function(c){return c.egfr&&c.egfr<60&&c.hb&&c.hb<10&&c.ferritin&&c.ferritin>=200&&c.tsat&&c.tsat>=20&&!c.meds.esa;},
-   message:'ESA bei CKD-Anämie nach Eisenausgleich ggf. evaluieren (Ziel-Hb 10\u2013\u202F11,5)',source:'KDIGO 2026 Anemia'},
+   condition:function(c){return c.egfr&&c.egfr<60&&c.hb&&c.hb<10&&c.ferritin&&c.tsat&&!((c.ferritin<100&&c.tsat<40)||(c.ferritin>=100&&c.ferritin<300&&c.tsat<25))&&!c.meds.esa;},
+   message:'ESA bei Anämie nach Eisenausgleich ggf. prüfen (Hb-Ziel unter 11,5 g/dl)',source:'KDIGO 2026 Anämie, S24'},
   // Phosphatbinder
   {id:'phosphat-ckd',group:'Phosphatbinder',type:'missing',priority:'medium',
    condition:function(c){return c.egfr&&c.egfr<30&&c.phosphat&&c.phosphat>4.5&&!c.meds.phosphatbinder;},
@@ -19484,7 +19486,7 @@ function generateTexts(age, sex, scr, cys, uacr, bpSys, bpDia, extraInfo,
     // ── KOMPLIKATIONEN (CKD-MBD, Anämie) ────────────────────────────────
     if (stage === 'G3b' || stage === 'G4' || stage === 'G5') {
       recAdd('mbd', 'CKD-MBD: phosphatarme Diät (< 1.000 mg/d); Phosphatbinder bei dauerhafter Erhöhung (> 1,45 mmol/l); Dekristol® 20.000 IE/Woche (ab GFR < 60 immer!)');
-      recAdd('mbd', 'Renale Anämie (KDIGO 2026): Eisenstatus prüfen (Ferritin, TSAT); Non-HD: Start Eisen bei Ferritin <100 (TSAT <40%) oder 100–300 (TSAT <25%); Stop bei ≥700 ng/ml oder TSAT ≥40%; ESA individualisiert — Ziel Hb 10–11,5 g/dl (max. 11,5 g/dl, Rec 3.3.1); bei ESA-Hyporesponsivität nach 90d: HIF-PHI erwägen (Rec 3.7.2)');
+      recAdd('mbd', 'Renale Anämie (KDIGO 2026): Ferritin und TSAT prüfen. Ohne Dialyse/PD: Eisen beginnen bei Ferritin <100 ng/ml und TSAT <40% oder Ferritin 100 bis <300 ng/ml und TSAT <25%; bei HD Ferritin ≤500 ng/ml und TSAT ≤30%. Pause bei Ferritin >700 ng/ml oder TSAT ≥40%. ESA individuell, Hb-Ziel unter 11,5 g/dl; bei ESA-Hyporesponsivität Ursache suchen, HIF-PHI-Versuch erwägen (Practice Point 3.7.2)');
     }
 
     // ── NIERENERSATZTHERAPIE ────────────────────────────────────────────
@@ -19672,9 +19674,9 @@ function buildTherapyPanel(gfrStage, albStage, egfr, uacr, diseases, riskInfo) {
     html += `<div class="therapy-block">
       <h3>💉 Anämie / CKD-MBD</h3>
       <ul>
-        <li>Eisen i.v. bei Ferritin &lt;300 ng/ml oder TSAT &lt;25%</li>
-        <li>ESA (<span class="drug-tag">Darbepoetin, Epoetin</span>) bei Hb &lt;10 g/dl — Ziel: 10–12 g/dl</li>
-        <li>HIF-PHI (<span class="drug-tag">Roxadustat, Daprodustat</span>) als Alternative</li>
+        <li>Eisen (KDIGO 2026, S20): ohne Dialyse/PD oral oder i.v. bei Ferritin &lt;100 ng/ml und TSAT &lt;40% oder Ferritin 100 bis &lt;300 ng/ml und TSAT &lt;25%; bei HD i.v. bei Ferritin &le;500 ng/ml und TSAT &le;30%</li>
+        <li>ESA (<span class="drug-tag">Darbepoetin, Epoetin</span>): bei Dialyse ab Hb &le;9–10 g/dl, ohne Dialyse individuell; Hb-Ziel unter 11,5 g/dl (KDIGO 2026, S24)</li>
+        <li>HIF-PHI (<span class="drug-tag">Roxadustat</span>): ESA wird bevorzugt (2D); Versuch bei ESA-Hyporesponsivität erwägen (S23, S27)</li>
         <li>Phosphatbinder bei Phosphat ↑: <span class="drug-tag">Sevelamer</span>, <span class="drug-tag">Calciumcarbonat</span></li>
         <li>Vitamin D3-Substitution, ggf. aktiviertes Vitamin D (Calcitriol)</li>
         <li>Bicarbonat oral bei Azidose (Ziel: 22–26 mmol/l)</li>
@@ -20394,6 +20396,22 @@ function printArztbrief() {
 }
 
 // ===== CKD-MBD DOSING PANEL =====
+// Gesamteisenbedarf Ferinject (Erwachsene): Fachinformation März 2025, Tab. 1 und Abschnitt 4.2
+function ferinjectBedarf(hb, kg, isHD) {
+  const src = 'Fachinformation Ferinject, März 2025, S. 1–2';
+  if (!hb || !kg) return { mg: null, text: 'Gesamtbedarf nicht berechenbar: ' + [!hb && 'Hb', !kg && 'Körpergewicht'].filter(Boolean).join(' und ') + ' fehlt (' + src + ').' };
+  let mg;
+  if (kg < 35) mg = Math.round((hb < 10 ? 30 : 15) * kg);
+  else if (hb < 10) mg = kg < 70 ? 1500 : 2000;
+  else if (hb < 14) mg = kg < 70 ? 1000 : 1500;
+  else mg = 500;
+  const einzel = isHD ? 200 : Math.min(1000, Math.floor(20 * kg));
+  const f = n => n.toLocaleString('de-DE');
+  return { mg, einzel, text: 'Ferinject®: Gesamtbedarf ' + f(mg) + ' mg; ' + (isHD
+    ? 'bei Hämodialyse höchstens 200 mg pro Tag'
+    : 'höchstens ' + f(einzel) + ' mg je Infusion (20 mg/kg, maximal 1.000 mg) und 1.000 mg pro Woche') + ' (' + src + ').' };
+}
+
 function generateCKDMBDPanel({ weight, dialysisSt, hb, ferritin, tsat, pth, bicarb, ph, phosphat, calcium, vitd, gfrStage }, panelId) {
   const panel = document.getElementById(panelId || 'mbd-panel');
   const hasAny = hb || ferritin || tsat || pth || bicarb || phosphat;
@@ -20413,110 +20431,61 @@ function generateCKDMBDPanel({ weight, dialysisSt, hb, ferritin, tsat, pth, bica
   let cardsAcid    = '';
 
   // ── 1. EISEN (Ferinject) ──────────────────────────────────────────────────
-  // KDIGO 2026 Zielwerte:
-  //   Non-HD/PD: Start bei Ferritin <100 (TSAT <40%) ODER Ferritin 100–300 (TSAT <25%); Stop >700 oder TSAT ≥40%
-  //   HD: Start bei Ferritin ≤500 UND TSAT ≤30%; Stop >700 oder TSAT ≥40%
+  // KDIGO 2026 Anämie, S20–S22; Dosis: Fachinformation Ferinject, März 2025
   if (ferritin !== null || tsat !== null) {
-    // Display targets (for detail texts)
-    const ferMinTarget  = isHD ? 0   : 100;   // HD: "Eisengabe bei ≤500"
-    const ferMaxTarget  = 700;                 // Stop-Schwelle einheitlich
-    const tsatMinTarget = isHD ? 30  : 25;    // Stop-TSAT: ≥40% für alle; Startindikation unterschiedlich
-    const tsatMaxTarget = 40;
-
-    // ferOver: Safety Cutoff — Ferritin ≥700 ODER TSAT ≥40% (KDIGO 2026, identisch mit PIVOTAL)
-    const ferOver  = (ferritin !== null && ferritin >= 700) || (tsat !== null && tsat >= 40);
-
-    // ivIron: Eisengabe-Indikation nach KDIGO 2026
-    let ivIron;
-    if (isHD) {
-      // HD: Start wenn Ferritin ≤500 UND TSAT ≤30% (Rec 2.2)
-      ivIron = (ferritin !== null && tsat !== null)
-        ? (ferritin <= 500 && tsat <= 30)
-        : (ferritin !== null ? ferritin <= 500 : tsat !== null ? tsat <= 30 : false);
-    } else {
-      // Non-HD / PD: Start wenn (Ferritin <100 UND TSAT <40%) ODER (Ferritin 100–300 UND TSAT <25%) (Rec 2.4)
-      ivIron = (ferritin !== null && tsat !== null)
-        ? ((ferritin < 100 && tsat < 40) || (ferritin >= 100 && ferritin < 300 && tsat < 25))
-        : (ferritin !== null ? ferritin < 100 : tsat !== null ? tsat < 40 : false);
-    }
-
-    // ivIronHighDose: schwerer systemischer Eisenmangel — Ferritin <30 UND TSAT <20%
-    const ivIronHighDose = (ferritin !== null && ferritin < 30) && (tsat !== null && tsat < 20);
-
-    // ferOk: kein Mangel, kein Überschuss
-    const ferOk = !ferOver && !ivIron;
-
-    // Iron deficit formula: [Soll-Hb – Ist-Hb] × KG × 2,4 + 500 mg
-    let eisenDefizit = null;
-    let defizitText = '';
-    if (weight && hb) {
-      const sollHb = 11;
-      const deficit = Math.round(((sollHb - hb) * weight * 2.4) + 500);
-      eisenDefizit = Math.max(500, Math.min(deficit, 2000));
-      defizitText = `<br>• Eisendefizit nach Formel: [${sollHb}–${hb}] × ${weight} kg × 2,4 + 500 = <strong>${deficit} mg</strong>`;
-    }
+    // Pause (Practice Point 2.2): Ferritin >700 ODER TSAT ≥40 %
+    const ferOver = (ferritin !== null && ferritin > 700) || (tsat !== null && tsat >= 40);
+    // Beginn braucht beide Werte: Rec 2.1 (HD), Rec 2.3 (ohne Dialyse / PD)
+    const beide  = ferritin !== null && tsat !== null;
+    const ivIron = beide && (isHD
+      ? (ferritin <= 500 && tsat <= 30)
+      : ((ferritin < 100 && tsat < 40) || (ferritin >= 100 && ferritin < 300 && tsat < 25)));
+    const schwer = beide && ferritin < 30 && tsat < 20;   // Practice Point 2.11
+    const bedarf = ferinjectBedarf(hb, weight, isHD);
+    const werte  = `Ferritin ${ferritin ?? 'fehlt'}${ferritin !== null ? ' ng/ml' : ''} / TSAT ${tsat ?? 'fehlt'}${tsat !== null ? '%' : ''}`;
+    const grenzen = isHD
+      ? 'Beginn bei HD: Ferritin &le; 500 ng/ml <em>und</em> TSAT &le; 30% (KDIGO 2026 Rec 2.1, 2D, S20)'
+      : 'Beginn ohne Dialyse/PD: Ferritin &lt; 100 ng/ml <em>und</em> TSAT &lt; 40% <em>oder</em> Ferritin 100 bis &lt; 300 ng/ml <em>und</em> TSAT &lt; 25% (KDIGO 2026 Rec 2.3, 2D, S20)';
+    const pause = 'Pause: Ferritin &gt; 700 ng/ml <em>oder</em> TSAT &ge; 40% (Practice Point 2.2, S20)';
+    const kontrolle = `Kontrolle Hb, Ferritin, TSAT: ${isHD ? 'alle 1–3 Monate' : 'alle 3 Monate'} (Practice Point 2.5, S20)`;
 
     let eisenColor, eisenTitle, eisenDose, eisenDetail, eisenCaveat = '';
 
     if (ferOver) {
       eisenColor = 'grey';
-      eisenTitle = '🚫 Eisen — Safety Cutoff überschritten';
-      eisenDose  = 'Keine Eisengabe (KDIGO 2026 / PIVOTAL Safety Cutoff)';
-      eisenDetail = `Ferritin ${ferritin ?? '?'} ng/ml / TSAT ${tsat ?? '?'}%<br>
-        Safety Cutoff [KDIGO 2026 / PIVOTAL]: Ferritin &ge; 700 ng/ml oder TSAT &ge; 40%.<br>
-        Keine weitere Eisenzufuhr — Überladungsrisiko, oxidativer Stress, kardiotoxisch.<br>
-        Kontrolle Ferritin + TSAT: ${isHD ? 'alle 1–3 Monate (HD)' : 'alle 3 Monate'}.`;
-    } else if (ferOk) {
+      eisenTitle = '🚫 Eisen — pausieren';
+      eisenDose  = 'Keine routinemäßige Eisengabe';
+      eisenDetail = `${werte}<br>• ${pause}<br>• ${kontrolle}`;
+    } else if (!beide) {
+      eisenColor = 'grey';
+      eisenTitle = '❔ Eisen — Angabe fehlt';
+      eisenDose  = `${ferritin === null ? 'Ferritin' : 'TSAT'} fehlt: keine Empfehlung möglich`;
+      eisenDetail = `${werte}<br>• ${grenzen}<br>• ${pause}`;
+    } else if (!ivIron) {
       eisenColor = 'green';
-      eisenTitle = '✅ Eisen — Zielbereich erreicht';
-      eisenDose  = 'Keine Eisengabe erforderlich';
-      eisenDetail = isHD
-        ? `Ferritin ${ferritin ?? '?'} ng/ml / TSAT ${tsat ?? '?'}% — kein Eisengabekriterium erfüllt.<br>
-        Eisengabe-Indikation HD (KDIGO 2026 Rec 2.2): Ferritin &le; 500 ng/ml <em>und</em> TSAT &le; 30%.<br>
-        Stop-Schwelle: Ferritin &ge; 700 ng/ml oder TSAT &ge; 40%.<br>
-        Kontrolle Ferritin + TSAT alle 1–3 Monate.`
-        : `Ferritin ${ferritin ?? '?'} ng/ml / TSAT ${tsat ?? '?'}% — kein Eisengabekriterium erfüllt.<br>
-        Eisengabe-Indikation Non-HD/PD (KDIGO 2026 Rec 2.4):<br>
-        &nbsp;• Ferritin &lt; 100 ng/ml <em>und</em> TSAT &lt; 40%, <em>oder</em><br>
-        &nbsp;• Ferritin 100–300 ng/ml <em>und</em> TSAT &lt; 25%.<br>
-        Stop-Schwelle: Ferritin &ge; 700 ng/ml oder TSAT &ge; 40%.<br>
-        Kontrolle Hb + Ferritin + TSAT alle 3 Monate.`;
-    } else if (ivIronHighDose) {
-      eisenColor = 'red';
-      eisenTitle = '❗ Ferinject — schwerer systemischer Eisenmangel';
-      eisenDose  = 'Ferinject® (Eisencarboxymaltose) 1.000 mg i.v.';
-      eisenDetail = `Ferritin ${ferritin ?? '?'} ng/ml / TSAT ${tsat ?? '?'}% — schwerer systemischer Eisenmangel (Ferritin &lt; 30 &amp; TSAT &lt; 20%).${defizitText}<br>
-        • <strong>Ferinject® 1.000 mg</strong>: 100 ml NaCl 0,9%, über 15 Min i.v. (Sonderrezept)<br>
-        • Max. 1.000 mg/Infusion; max. 20 mg/kg KG<br>
-        • Keine Testdosis erforderlich<br>
-        • Überwachung während und 30 Min nach Infusion (Kounis-Syndrom!)<br>
-        • Kontrolle Ferritin + TSAT nach 4–8 Wochen<br>
-        • Bei anhaltender Indikation: 2. Gabe 500 mg nach 4 Wochen<br>
-        • Route: i.v. bevorzugt (KDIGO 2026 Rec 2.2/2.4)`;
-      eisenCaveat = 'Cave: Bei aktiver Infektion Eisengabe zurückstellen (Hepcidin ↑ hemmt Resorption). Keine parallele orale Eisengabe.';
-    } else if (ivIron) {
-      eisenColor = 'orange';
-      eisenTitle = isHD ? '⚠️ Ferinject — Eisenmangel (HD)' : '⚠️ Eisen — Eisenmangel (Non-HD/PD)';
-      eisenDose  = isHD
-        ? 'Ferinject® (Eisencarboxymaltose) 500–1.000 mg i.v. (HD-Route bevorzugt)'
-        : 'Ferinject® 500 mg i.v. oder orales Eisen (nach Präferenz)';
-      eisenDetail = isHD
-        ? `Ferritin ${ferritin ?? '?'} ng/ml / TSAT ${tsat ?? '?'}% — HD-Eisengabe-Kriterium erfüllt (≤ 500 ng/ml und ≤ 30%).${defizitText}<br>
-        • <strong>i.v. Eisen bevorzugt</strong> bei Hämodialyse (KDIGO 2026 Rec 2.2)<br>
-        • <strong>Ferinject® 500 mg</strong>: 100 ml NaCl 0,9%, über 6 Min i.v. (oder direkt in Dialyseschlauch)<br>
-        • Überwachung während und 30 Min nach Infusion<br>
-        • Kontrolle Ferritin + TSAT alle 1–3 Monate<br>
-        • Stop bei Ferritin &ge; 700 ng/ml oder TSAT &ge; 40%`
-        : `Ferritin ${ferritin ?? '?'} ng/ml / TSAT ${tsat ?? '?'}% — Non-HD/PD-Eisengabe-Kriterium erfüllt.${defizitText}<br>
-        • <strong>Oral oder i.v. je nach Patientenpräferenz</strong> (KDIGO 2026 Rec 2.4)<br>
-        • <em>i.v.:</em> <strong>Ferinject® 500 mg</strong>: 100 ml NaCl 0,9%, über 6 Min i.v.<br>
-        • <em>Oral:</em> Ferro sanol duodenal® 100 mg: 1–0–0, jeden 2. Tag, 1 h vor dem Essen<br>
-        • Überwachung bei i.v.-Gabe während und 30 Min nach Infusion<br>
-        • Kontrolle Hb + Ferritin + TSAT alle 3 Monate<br>
-        • Stop bei Ferritin &ge; 700 ng/ml oder TSAT &ge; 40%`;
-      eisenCaveat = isHD
-        ? 'Cave: Hepcidin bei Inflammation erhöht → bei aktiver Infektion Eisengabe zurückstellen. i.v. Eisen bei HD bevorzugt (KDIGO 2026).'
-        : 'Cave: Hepcidin bei Inflammation erhöht → orale Resorption blockiert → dann i.v. bevorzugen. KDIGO 2026 Rec 2.4: Wahl nach Präferenz, Verträglichkeit und Adhärenz.';
+      eisenTitle = '✅ Eisen — kein Beginn nötig';
+      eisenDose  = 'Grenzen für den Beginn nicht erfüllt';
+      eisenDetail = `${werte}<br>• ${grenzen}<br>• ${pause}<br>• ${kontrolle}`;
+    } else {
+      eisenColor = schwer ? 'red' : 'orange';
+      eisenTitle = (schwer ? '❗ Schwerer Eisenmangel' : '⚠️ Eisen — Grenzen für den Beginn erfüllt') + (isHD ? ' (HD)' : ' (ohne Dialyse/PD)');
+      eisenDose  = isHD ? 'Eisen i.v.; Ferinject® höchstens 200 mg pro Tag' : 'Eisen oral oder i.v. (Ferinject®)';
+      const anwendung = isHD
+        ? 'unverdünnt direkt in die venöse Leitung des Dialysegeräts möglich'
+        : (bedarf.mg === null
+          ? 'Infusion &gt; 200–500 mg: höchstens 100 ml NaCl 0,9%, mindestens 6 Min; &gt; 500–1.000 mg: höchstens 250 ml, mindestens 15 Min'
+          : (Math.min(bedarf.mg, bedarf.einzel) > 500 ? 'Infusion in höchstens 250 ml NaCl 0,9%, mindestens 15 Min' : 'Infusion in höchstens 100 ml NaCl 0,9%, mindestens 6 Min'));
+      eisenDetail = `${werte}<br>
+        • ${grenzen}<br>
+        • ${isHD ? 'i.v. statt oral (Rec 2.2, 2D)' : 'Oral oder i.v. nach Werten, Wunsch, Schwere, Verträglichkeit (Rec 2.4, 2D); Wechsel auf i.v., wenn oral nach 1–3 Monaten nicht reicht (Practice Point 2.7, S21)'}<br>
+        ${hb === null ? '• Hb fehlt: Die Empfehlung gilt bei Anämie; ohne Anämie Eisen erst bei Ferritin &lt; 30 und TSAT &lt; 20% erwägen (Practice Point 2.11, S22)<br>' : ''}
+        • ${bedarf.text}<br>
+        • ${anwendung}<br>
+        ${isHD ? '' : '• Bei höherem Bedarf zweite Dosis frühestens nach 7 Tagen<br>'}
+        • Überwachung bis mindestens 30 Min nach der Gabe; Testdosis meist nicht nötig (Practice Point 2.9)<br>
+        • Hb frühestens 4 Wochen nach der letzten Gabe kontrollieren (Fachinformation)<br>
+        • ${pause}<br>• ${kontrolle}`;
+      eisenCaveat = 'Cave: Bei systemischer Infektion pausieren (Practice Point 2.8). Wiederholte oder hohe Dosen: Phosphat kontrollieren. Orales Eisen frühestens 5 Tage nach Ferinject® (Fachinformation).';
     }
 
     cardsAnaemie += `<div class="dose-card ${eisenColor}">
@@ -20528,75 +20497,66 @@ function generateCKDMBDPanel({ weight, dialysisSt, hb, ferritin, tsat, pth, bica
   }
 
   // ── 2. Erythropoetin (Erythropoese-stimulierendes Agens) ──────────────────
-  // KDIGO 2026: Hb-Ziel 10–11,5 g/dl (max. 11,5 g/dl); nicht >11,5 targeten (Rec 3.3.1, 1D)
+  // KDIGO 2026: Hb-Ziel unter 11,5 g/dl (Rec 3.3.1, 1D), Untergrenze individuell
   // ESA Start Dialyse: Hb ≤9,0–10,0 g/dl (Rec 3.2.1); Non-Dialyse: individualisiert
-  // HIF-PHI bei ESA-Hyporesponsivität (KDIGO 2026 Rec 3.7.2)
+  // HIF-PHI bei ESA-Hyporesponsivität (KDIGO 2026 Practice Point 3.7.2)
   if (hb !== null) {
     let epoColor, epoTitle, epoDose, epoDetail, epoCaveat = '';
-    // Iron adequacy: align with KDIGO 2026 iron thresholds
-    const ironAdequate = ferritin !== null
-      ? (isHD ? ferritin > 500 : ferritin >= 100)
-      : true;
-    const tsatAdequate = tsat !== null
-      ? (isHD ? tsat > 30 : tsat >= 25)
-      : true;
-    const ironOk = ironAdequate && tsatAdequate;
+    // Eisenmangel = Grenzen für den Eisenbeginn erfüllt (KDIGO 2026 Rec 2.1 / 2.3)
+    const ironOk = !(ferritin !== null && tsat !== null && (isHD
+      ? (ferritin <= 500 && tsat <= 30)
+      : ((ferritin < 100 && tsat < 40) || (ferritin >= 100 && ferritin < 300 && tsat < 25))));
 
     if (hb > 13) {
       epoColor = 'red';
-      epoTitle = '🛑 Erythropoetin — Hb zu hoch → PAUSE';
-      epoDose  = 'Erythropoetin sofort pausieren';
-      epoDetail = `Hb ${hb} g/dl — deutlich über Ziel (10–11,5 g/dl).<br>
-        <strong>Hb &gt; 13: Erythropoetin stoppen</strong> (TREAT-Studie: erhöhtes kardiovaskuläres Risiko!).<br>
-        • Pausieren bis Hb &lt; 11,5 g/dl, dann Wiederanfang mit 50% der Dosis<br>
-        • Kontrolle Hb nach 4 Wochen<br>
-        • Hb-Ziel: 10–11,5 g/dl (max. 11,5 g/dl) — KDIGO 2026 Rec 3.3.1`;
-    } else if (hb > 11.5) {
+      epoTitle = '🛑 ESA — Hb deutlich zu hoch';
+      epoDose  = 'ESA pausieren';
+      epoDetail = `Hb ${hb} g/dl.<br>
+        • Hb-Ziel: unter 11,5 g/dl (KDIGO 2026 Rec 3.3.1, 1D), Untergrenze individuell<br>
+        • Grenze 13 g/dl und Pause: Tool-Festlegung; KDIGO 2026 nennt keine eigene Pausengrenze`;
+    } else if (hb >= 11.5) {
       epoColor = 'orange';
-      epoTitle = '⬇️ Erythropoetin — Hb zu hoch → Dosis −25%';
-      epoDose  = 'Erythropoetin-Dosis um 25% reduzieren';
-      epoDetail = `Hb ${hb} g/dl — über Zielobergrenze (max. 11,5 g/dl, KDIGO 2026 Rec 3.3.1).<br>
-        • Dosis um 25% reduzieren<br>
-        • Hb-Kontrolle alle 2–4 Wochen in Adjustierungsphase<br>
-        • Bei Hb-Anstieg &gt; 2 g/dl in 4 Wochen → Dosis −25%<br>
-        • Bei Hb &gt; 13: sofort stoppen`;
+      epoTitle = '⬇️ ESA — Hb über dem Ziel';
+      epoDose  = 'Falls unter ESA: Dosis senken';
+      epoDetail = `Hb ${hb} g/dl.<br>
+        • Hb-Ziel: unter 11,5 g/dl (KDIGO 2026 Rec 3.3.1, 1D), Untergrenze individuell<br>
+        • Dialyse, Darbepoetin: −25%, wenn Hb in 4 Wochen um mehr als 2 g/dl steigt (Tab. 7, S24)<br>
+        • Hb 2–4 Wochen nach jeder Dosisänderung kontrollieren (Practice Point 3.4.3.2, S25)`;
     } else if (hb >= 10) {
       epoColor = 'green';
-      epoTitle = '✅ Erythropoetin — Ziel-Hb erreicht';
-      epoDose  = 'Erhaltungsdosis beibehalten';
-      epoDetail = `Hb ${hb} g/dl — im Zielbereich (10–11,5 g/dl, KDIGO 2026 Rec 3.3.1).<br>
-        Aktuelle Dosis weiterführen.<br>
-        • Hb-Kontrolle alle 2–4 Wochen in Auftitrationsphase, dann alle 3 Monate<br>
-        • Hb-Ziel: 10–11,5 g/dl (max. 11,5 g/dl) — niemals &gt; 11,5 targeten`;
+      epoTitle = '✅ ESA — Hb unter der Obergrenze';
+      epoDose  = 'Falls unter ESA: Dosis beibehalten; kein Neubeginn';
+      epoDetail = `Hb ${hb} g/dl.<br>
+        • Hb-Ziel: unter 11,5 g/dl (KDIGO 2026 Rec 3.3.1, 1D), Untergrenze individuell<br>
+        • Hb in der Erhaltungsphase mindestens alle 3 Monate (Practice Point 3.4.3.3, S25)`;
     } else if (hb >= 9) {
-      if (!ironOk && (ferritin !== null || tsat !== null)) {
+      if (!ironOk) {
         epoColor = 'orange';
-        epoTitle = '⚠️ Erythropoetin — erst Eisen korrigieren!';
-        epoDose  = 'Ferinject® zuerst, dann Erythropoetin-Entscheidung';
-        epoDetail = `Hb ${hb} g/dl, aber Eisenmangel (Ferritin ${ferritin ?? '?'} / TSAT ${tsat ?? '?'}%).<br>
-          <strong>„Iron first"</strong>: Eisenoptimierung zuerst, Hb-Kontrolle nach 4–8 Wochen.<br>
-          Erythropoetin erst nach Korrektur des Eisenmangels beginnen.<br>
-          Hb-Ziel nach ESA-Start: 10–11,5 g/dl (max. 11,5 g/dl) — KDIGO 2026 Rec 3.3.1`;
+        epoTitle = '⚠️ ESA — zuerst Eisenmangel behandeln';
+        epoDose  = 'Eisen zuerst, dann über ESA entscheiden';
+        epoDetail = `Hb ${hb} g/dl mit Eisenmangel (Ferritin ${ferritin} / TSAT ${tsat}%).<br>
+          • Behebbare Ursachen, vor allem Eisenmangel, vor dem ESA-Beginn behandeln (Practice Point 3.1.2, S23)<br>
+          • Hb-Ziel: unter 11,5 g/dl (KDIGO 2026 Rec 3.3.1, 1D), Untergrenze individuell`;
       } else {
         epoColor = 'blue';
-        epoTitle = '⬆️ Erythropoetin — Dosis +25%';
-        epoDose  = 'Aktuelle Dosis um 25% erhöhen';
-        epoDetail = `Hb ${hb} g/dl — unter Ziel (10–11,5 g/dl).<br>
-          • Dosis um 25% steigern<br>
-          • Hb-Kontrolle alle 2–4 Wochen (Auftitrationsphase)<br>
-          • Eisenstatus prüfen: Ferritin + TSAT<br>
-          • Hb-Ziel: 10–11,5 g/dl (max. 11,5 g/dl) — KDIGO 2026 Rec 3.3.1`;
+        epoTitle = '⬆️ ESA — Beginn oder Anpassung prüfen';
+        epoDose  = isDialysis ? 'Dialyse: ESA beginnen bei Hb ≤ 9–10 g/dl' : 'Ohne Dialyse: ESA individuell nach Beschwerden';
+        epoDetail = `Hb ${hb} g/dl.<br>
+          • ${isDialysis ? 'Beginn: Rec 3.2.1 (2D, S24)' : 'Beginn: Rec 3.2.2 (2D, S24): Beschwerden, Nutzen, Risiken von Transfusion und ESA abwägen'}<br>
+          • Schon unter ESA (Dialyse, Darbepoetin): +25%, wenn Hb nach 4 Wochen um weniger als 1 g/dl gestiegen ist (Tab. 7, S24)<br>
+          • Dosis höchstens alle 4 Wochen ändern (Practice Point 3.4.1.2, S25)<br>
+          • Hb-Ziel: unter 11,5 g/dl (KDIGO 2026 Rec 3.3.1, 1D), Untergrenze individuell`;
       }
     } else if (hb >= 8) {
-      if (!ironOk && (ferritin !== null || tsat !== null)) {
+      if (!ironOk) {
         epoColor = 'red';
-        epoTitle = '❗ Hb < 9 — Eisen + Erythropoetin eskalieren';
-        epoDose  = 'Ferinject® + Erythropoetin +50%';
-        epoDetail = `Hb ${hb} g/dl — deutlich unter Ziel mit Eisenmangel.<br>
-          • Ferinject® i.v. (s. Eisen-Empfehlung)<br>
-          • Erythropoetin-Dosis +50% (nach &gt; 90 Tagen ohne Ansprechen)<br>
-          • Erythrozytenkonzentrat (EK) bei Symptomen evaluieren<br>
-          • Bei ausbleibendem ESA-Ansprechen nach 90 d (&lt; 1 g/dl Hb-Anstieg) → HIF-PHI (z.B. Roxadustat) erwägen (KDIGO 2026 Rec 3.7.2)`;
+        epoTitle = '❗ Hb < 9 — zuerst Eisenmangel behandeln';
+        epoDose  = 'Eisen geben, danach ESA prüfen';
+        epoDetail = `Hb ${hb} g/dl mit Eisenmangel.<br>
+          • Eisen: siehe Eisen-Empfehlung<br>
+          • Behebbare Ursachen vor dem ESA-Beginn behandeln (Practice Point 3.1.2, S23)<br>
+          • Transfusion nach Beschwerden, nicht nach fester Hb-Grenze (Practice Point 4.4, S28)<br>
+          • ESA-Hyporesponsivität: Ursache suchen (Practice Point 3.7.1); HIF-PHI-Versuch erwägen (3.7.2, S27)`;
       } else {
         epoColor = 'blue';
         if (!isDialysis) {
@@ -20610,15 +20570,16 @@ function generateCKDMBDPanel({ weight, dialysisSt, hb, ferritin, tsat, pth, bica
           }
           epoTitle = '⬆️ Darbepoetin alfa (Aranesp®) — Startdosis';
           epoDose  = weight ? `Aranesp® ${darboDose} s.c. 1×/2 Wochen` : 'Aranesp® ~50 µg s.c. 1×/2 Wochen';
-          epoDetail = `Hb ${hb} g/dl — Startdosis oder Eskalation (+50% nach &gt; 90d).<br>
-            • Non-Dialyse: ESA-Start individualisiert nach Symptomen (KDIGO 2026 Rec 3.2.1)<br>
+          epoDetail = `Hb ${hb} g/dl — Startdosis.<br>
+            • Non-Dialyse: ESA-Start individualisiert nach Symptomen (KDIGO 2026 Rec 3.2.2, 2D)<br>
+            • KDIGO 2026 Tab. 7 (S24) ohne Dialyse: 0,45 µg/kg pro Woche oder 40–100 µg alle 2–4 Wochen<br>
             • Startdosis: 0,75 µg/kg alle 2 Wochen s.c.${darboCalc}<br>
             • Ampullengrößen: 10, 15, 20, 30, 40, 50, 60, 80, 100, 150 µg<br>
             • Äquivalenz: 6.000 IE Epoetin = 30 µg Darbepoetin/Woche<br>
             • Hb-Kontrolle alle 2–4 Wochen in Auftitrationsphase, dann alle 3 Monate<br>
             • Bei Hb-Anstieg &gt; 1 g/dl in 2–4 Wochen nach Start → Dosis −25–50%<br>
-            • Bei ausbleibendem Ansprechen nach 90 d → HIF-PHI erwägen (KDIGO 2026 Rec 3.7.2)`;
-          epoCaveat = 'Cave: Vor Start Malignomausschluss, RR-Kontrolle, Eisenstatus optimieren. Hb-Ziel: 10–11,5 g/dl (max. 11,5 g/dl) — KDIGO 2026 Rec 3.3.1';
+            • Bei ESA-Hyporesponsivität Ursache suchen; HIF-PHI-Versuch erwägen (KDIGO 2026 Practice Point 3.7.2)`;
+          epoCaveat = 'Cave: Vor Start Malignomausschluss, RR-Kontrolle, Eisenstatus optimieren. Hb-Ziel: unter 11,5 g/dl — KDIGO 2026 Rec 3.3.1';
         } else if (isHD) {
           let epoAlfaDose = '—', epoCalc = '';
           if (weight) {
@@ -20633,8 +20594,8 @@ function generateCKDMBDPanel({ weight, dialysisSt, hb, ferritin, tsat, pth, bica
             • Äquivalenz: 6.000 IE/Wo Epoetin ≈ 30 µg/Wo Darbepoetin<br>
             • Hb-Kontrolle alle 2–4 Wochen (Auftitrationsphase), dann alle 1–3 Monate<br>
             • Bei Hb-Anstieg &gt; 1 g/dl in 2–4 Wochen → Dosis −25–50%<br>
-            • Bei ausbleibendem Ansprechen nach 90 d → HIF-PHI erwägen (KDIGO 2026 Rec 3.7.2)`;
-          epoCaveat = 'Cave: Hb &gt; 11,5 → −25%; Hb &gt; 13 → STOP. Hb-Ziel: 10–11,5 g/dl (max. 11,5 g/dl) — KDIGO 2026 Rec 3.3.1';
+            • Bei ESA-Hyporesponsivität Ursache suchen; HIF-PHI-Versuch erwägen (KDIGO 2026 Practice Point 3.7.2)`;
+          epoCaveat = 'Hb-Ziel: unter 11,5 g/dl — KDIGO 2026 Rec 3.3.1';
         } else {
           let darboDose = '—';
           if (weight) {
@@ -20645,22 +20606,25 @@ function generateCKDMBDPanel({ weight, dialysisSt, hb, ferritin, tsat, pth, bica
           epoTitle = '💉 Darbepoetin alfa (Aranesp®) — Peritonealdialyse';
           epoDose  = `Aranesp® ${darboDose || '~50 µg'} s.c. 1×/2 Wochen`;
           epoDetail = `PD-Patient: s.c.-Gabe bevorzugt. Startdosis 0,75 µg/kg alle 2 Wochen.<br>
-            Kontrolle alle 2–4 Wochen (Auftitration), dann alle 3 Monate. Ziel Hb 10–11,5 g/dl (max. 11,5 g/dl) — KDIGO 2026 Rec 3.3.1.<br>
-            Bei ausbleibendem Ansprechen nach 90 d → HIF-PHI (z.B. Roxadustat) erwägen (KDIGO 2026 Rec 3.7.2).`;
-          epoCaveat = 'Cave: Eisenstatus optimieren vor Start. Hb-Ziel: 10–11,5 g/dl (max. 11,5 g/dl) — KDIGO 2026 Rec 3.3.1';
+            Kontrolle alle 2–4 Wochen (Auftitration), dann alle 3 Monate. Hb-Ziel: unter 11,5 g/dl — KDIGO 2026 Rec 3.3.1.<br>
+            Bei ESA-Hyporesponsivität Ursache suchen; HIF-PHI-Versuch erwägen (KDIGO 2026 Practice Point 3.7.2).`;
+          epoCaveat = 'Cave: Eisenstatus optimieren vor Start. Hb-Ziel: unter 11,5 g/dl — KDIGO 2026 Rec 3.3.1';
         }
       }
     } else {
       epoColor = 'red';
-      epoTitle = '🚨 Hb < 8 g/dl — Transfusion evaluieren';
-      epoDose  = 'Erythrozytenkonzentrat (EK) evaluieren + Erythropoetin';
-      epoDetail = `Hb ${hb} g/dl — EK bei symptomatischer Anämie (Dyspnoe, Angina, Bewusstseinstrübung).<br>
-        • Erythropoetin-Dosis +50% (nach &gt; 90 Tagen ohne Ansprechen)<br>
-        • Eisenstatus optimieren<br>
-        • Ursache fehlenden Ansprechens klären: Infektion, Inflammation, B12/Folsäure-Mangel?<br>
-        • Bei ESA-Hyporesponsivität (Hb-Anstieg &lt; 1 g/dl nach 90d): HIF-PHI (z.B. Roxadustat, Daprodustat) erwägen — KDIGO 2026 Rec 3.7.2`;
+      epoTitle = '🚨 Hb < 8 g/dl — Ursache und Transfusion prüfen';
+      epoDose  = 'Transfusion nach Beschwerden prüfen';
+      epoDetail = `Hb ${hb} g/dl.<br>
+        • Transfusion nach Beschwerden, nicht nach fester Hb-Grenze (KDIGO 2026 Practice Point 4.4, S28); bei möglicher Transplantation möglichst vermeiden (4.2)<br>
+        • Blutung, Hämolyse, Infektion, Vitamin-B12- und Folsäuremangel, Eisenmangel klären (Abb. 8, S23)<br>
+        • ESA-Hyporesponsivität: Ursache suchen (Practice Point 3.7.1); HIF-PHI-Versuch erwägen (3.7.2, S27)`;
     }
 
+    if (hb < 10 && (ferritin === null || tsat === null)) {
+      const fehlt = [ferritin === null && 'Ferritin', tsat === null && 'TSAT'].filter(Boolean).join(' und ');
+      epoDetail += `<br>• <strong>${fehlt} fehlt:</strong> Eisenstatus vor dem ESA-Beginn klären (Practice Point 3.1.2, S23)`;
+    }
     cardsAnaemie += `<div class="dose-card ${epoColor}">
       <h3>${epoTitle}</h3>
       <div class="dose-main">${epoDose}</div>
@@ -26483,12 +26447,14 @@ const RECS = [
       const tsa = v.tsat !== null ? `${v.tsat} %` : 'nicht bestimmt';
       if (v.hb < 10) {
         let therapie;
-        if ((v.ferritin !== null && v.ferritin < 300) || (v.tsat !== null && v.tsat < 25)) {
-          therapie = 'Eisen i.v. (Ferritin < 300 oder TSAT < 25 %), danach ESA bei persistierendem Hb < 10 g/dl';
+        if (v.ferritin === null || v.tsat === null) {
+          therapie = 'Eisenstatus vervollständigen (Ferritin und TSAT), danach Entscheidung über Eisen und ESA';
+        } else if ((v.ferritin < 100 && v.tsat < 40) || (v.ferritin >= 100 && v.ferritin < 300 && v.tsat < 25)) {
+          therapie = 'Eisen oral oder i.v., danach ESA prüfen';
         } else {
-          therapie = 'ESA-Therapie individualisiert (Ziel Hb 10–11,5 g/dl)';
+          therapie = 'ESA-Therapie individuell prüfen (bei Hämodialyse vorher Eisengrenzen Ferritin ≤ 500 ng/ml und TSAT ≤ 30 % beachten)';
         }
-        return `Renale Anämie (Hb ${v.hb} g/dl). Eisenstatus: Ferritin ${fer}, TSAT ${tsa}. Therapie gemäß KDIGO 2026: ${therapie}. Hb-Ziel 10–11,5 g/dl, max. 11,5 g/dl.`;
+        return `Renale Anämie (Hb ${v.hb} g/dl). Eisenstatus: Ferritin ${fer}, TSAT ${tsa}. Therapie gemäß KDIGO 2026: ${therapie}. Hb-Ziel unter ESA unter 11,5 g/dl.`;
       } else if (v.hb <= 11.5) {
         return `Renale Anämie (Hb ${v.hb} g/dl, im Zielbereich). Eisenstatus: Ferritin ${fer}, TSAT ${tsa} — Verlaufskontrolle fortführen.`;
       } else {

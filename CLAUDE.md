@@ -408,6 +408,7 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 - ⬜ **Sepsis-Tab** in crit-care.html (Platzhalter schon vorbereitet)
 - ⬜ **ARDS-Tab** in crit-care.html
 - ⬜ **Glomerulonephritis / ANCA-Vaskulitis** — KDIGO 2024 Leitlinie vorhanden
+- ⬜ **Überholte Leitlinien einarbeiten** (im Tool mit gelbem Hinweis markiert, Klasse `leitlinien-stand`): SSC 2026 (Sepsis), ERC/ESICM 2025 (Reanimation), ESC/EACTS Herzklappen 2025, ESC Vorhofflimmern 2024, ESC CCS 2024 und ESC CVD/CKD 2026 (Antiaggregation), KDIGO IgAN 2025 und Lupus 2024 (GN)
 - ⬜ **Druckansicht** verbessern (aktuell nur CKD-Arztbrief print-optimiert)
 - ⬜ Navigation/Links zwischen index.html und crit-care.html
 - ✅ **pd.html Etappe 3:** Katheteranlage und Andialyse
@@ -423,7 +424,8 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 | CKD-Staging | KDIGO 2021 + CKD-EPI 2021 |
 | Blutdruck | KDIGO 2021 BP Guideline |
 | Diabetes | KDIGO 2022 + 2026 Update (Draft) |
-| Anämie/MBD | KDIGO 2026 Anemia Guideline |
+| Anämie (Eisen, ESA) | KDIGO 2026 Anemia Guideline, S. 20–28; Eisendosis: Fachinformation Ferinject 03/2025 |
+| GOÄ | Amtliches Gebührenverzeichnis (gesetze-im-internet.de), Abgleich 28.12.2026 |
 | Lipide | ACC/AHA 2026 (Blumenthal et al.) |
 | Antikoagulation | Plan 2 – Version 18.2 (09/2024, KSchlieps) |
 | AKI | KDIGO + UpToDate-basierte Artikel |
