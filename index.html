@@ -1680,6 +1680,7 @@ window.goHome = function(e){
   #lab-ocr-zone:hover, #lab-ocr-zone.dragover { background:#e3f2fd; border-color:#1565c0; }
   #lab-ocr-zone.dragover { transform:scale(1.01); box-shadow:0 4px 12px rgba(21,101,192,.15); }
   #lab-ocr-zone.ocr-paste-active { border-style:solid; border-color:#1565c0; background:#e3f2fd; box-shadow:0 0 0 3px rgba(21,101,192,.18); }
+  #lab-ocr-zone.ocr-paste-active .lab-ocr-title { padding-right:110px; }
   .ocr-paste-badge { display:none; position:absolute; top:6px; right:8px; padding:2px 8px; background:#1565c0; color:#fff; font-size:.7rem; font-weight:700; border-radius:10px; letter-spacing:.3px; }
   #lab-ocr-zone.ocr-paste-active .ocr-paste-badge { display:inline-block; }
   #lab-ocr-zone .lab-ocr-row { display:flex; align-items:center; gap:14px; }
@@ -1774,8 +1775,8 @@ window.goHome = function(e){
         <div class="lab-ocr-row">
           <div class="lab-ocr-icon">📷</div>
           <div class="lab-ocr-text">
-            <div class="lab-ocr-title">Laborbefund einlesen — Bild/PDF (OCR)</div>
-            <div class="lab-ocr-sub"><strong>1.</strong> Klick hier (aktiviert Strg+V) · <strong>2.</strong> Strg+V drücken — Bild aus Zwischenablage wird erkannt · <strong>oder:</strong> Drag-and-Drop <em>(Bilder JPG/PNG/HEIC UND PDFs, auch mehrere gleichzeitig)</em> / Datei-Knopf unten. Erkennt Krea, eGFR, uACR, Hb, Ferritin, K⁺, HCO₃, PTH, Phosphat, Ca, HbA1c, LDL, Harnsäure u.a.<br><strong style="color:#2e7d32;">💡 Beste Erkennung: Labor aus KIS als PDF exportieren</strong> — Text wird direkt gelesen, OCR entfällt.<br><label style="display:inline-flex;gap:6px;align-items:center;font-size:.75rem;color:#6a1b9a;cursor:pointer;margin-top:6px;padding:3px 8px;background:#f3e5f5;border:1px solid #ce93d8;border-radius:8px;" onclick="event.stopPropagation();"><input type="checkbox" id="lab-ocr-ai-toggle" style="margin:0;cursor:pointer;"> <span>🧠 <strong>KI-OCR</strong> (Florence-2) — besser bei KIS-Tabellen · erster Start ~250 MB Download, dann gecacht · 100% lokal</span></label></div>
+            <div class="lab-ocr-title">Laborbefund einlesen — Bild, PDF oder Text</div>
+            <div class="lab-ocr-sub"><strong>1.</strong> Klick hier (aktiviert Strg+V) · <strong>2.</strong> Strg+V drücken — Bild oder Text aus Zwischenablage wird erkannt · <strong>oder:</strong> Drag-and-Drop <em>(Bilder JPG/PNG/HEIC UND PDFs, auch mehrere gleichzeitig)</em> / Datei-Knopf unten. Erkennt Krea, eGFR, uACR, Hb, Ferritin, K⁺, HCO₃, PTH, Phosphat, Ca, HbA1c, LDL, Harnsäure u.a.<br><strong style="color:#2e7d32;">💡 Beste Erkennung: Labor aus KIS als PDF exportieren</strong> — Text wird direkt gelesen, OCR entfällt.<br><label style="display:inline-flex;gap:6px;align-items:center;font-size:.75rem;color:#6a1b9a;cursor:pointer;margin-top:6px;padding:3px 8px;background:#f3e5f5;border:1px solid #ce93d8;border-radius:8px;" onclick="event.stopPropagation();"><input type="checkbox" id="lab-ocr-ai-toggle" style="margin:0;cursor:pointer;"> <span>🧠 <strong>KI-OCR</strong> (Florence-2) — besser bei KIS-Tabellen · erster Start ~250 MB Download, dann gecacht · 100% lokal</span></label></div>
             <div class="lab-ocr-privacy">🔒 100 % lokal — Bild verlässt diesen Browser nicht. Personenbezogene Daten trotzdem vorher überdecken.</div>
           </div>
         </div>
@@ -3393,11 +3394,46 @@ var FIELD_LABELS = {
   fibrinogen:'Fibrinogen', ast:'AST', alt:'ALT'
 };
 
+// Alle per OCR übernommenen Werte über mehrere Uploads hinweg: key → Wert.
+// Wird beim Patientenwechsel (clearAllTabs) geleert.
+var ocrTotal = {};
+window.ckdLabOcrReset = function() { ocrTotal = {}; };
+
+// Aktueller Wert im ersten vorhandenen Feld; undefined = kein Feld vorhanden.
+// eGFR ausgenommen: das Tool rechnet sie selbst neu, das ist kein Laborwert.
+function currentFieldValue(key) {
+  if (key === 'egfr') return undefined;
+  var ids = FIELD_MAP[key] || [];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) return el.value;
+  }
+  return undefined;
+}
+
+function sameValue(a, b) {
+  return String(a) === String(b) || parseFloat(a) === parseFloat(b);
+}
+
+// Von Hand geänderte oder gelöschte Felder in die Gesamtliste übernehmen
+function syncOcrTotal() {
+  Object.keys(ocrTotal).forEach(function(key){
+    var cur = currentFieldValue(key);
+    if (cur === undefined) return;
+    if (cur === '') delete ocrTotal[key];
+    else if (!sameValue(cur, ocrTotal[key])) ocrTotal[key] = cur;
+  });
+}
+
 function fillFields(values) {
   var filled = [];
+  syncOcrTotal();
   Object.keys(values).forEach(function(key){
     if (values[key] === null || values[key] === undefined) return;
     var ids = FIELD_MAP[key] || [];
+    var prev = currentFieldValue(key);
+    if (prev === undefined) prev = ocrTotal[key];
+    var changed = prev !== undefined && prev !== '' && !sameValue(prev, values[key]);
     ids.forEach(function(id){
       var el = document.getElementById(id);
       if (el) {
@@ -3409,7 +3445,8 @@ function fillFields(values) {
         el.dispatchEvent(ev2);
       }
     });
-    filled.push({ label: FIELD_LABELS[key]||key, value: values[key] });
+    ocrTotal[key] = values[key];
+    filled.push({ key: key, value: values[key], prev: changed ? prev : null });
   });
   // Trigger Berechnungen in allen Tabs (silent — keine Alerts bei OCR-Auto-Fill)
   if (typeof calculate === 'function')         { try { calculate(); } catch(e){} }
@@ -3442,24 +3479,63 @@ function fillFields(values) {
   return filled;
 }
 
+// filled = Werte des letzten Uploads; null = nur den bisherigen Stand zeigen
 function renderResults(filled) {
   var el = document.getElementById('lab-ocr-results');
   if (!el) return;
-  if (filled.length === 0) {
+  var keys = Object.keys(ocrTotal);
+  var last = {};
+  (filled || []).forEach(function(f){ last[f.key] = f; });
+  var werte = function(n){ return n + ' Wert' + (n !== 1 ? 'e' : ''); };
+  var pill = function(key){
+    var f = last[key];
+    var old = f && f.prev !== null ? '<s style="color:#8d6e63;font-weight:400;">' + f.prev + '</s> → ' : '';
+    return '<span class="lab-ocr-pill"' + (old ? ' style="border-color:#f57c00;background:#fff8e1;"' : '') + '>' +
+      (FIELD_LABELS[key]||key) + ': ' + old + '<span class="v">' + ocrTotal[key] + '</span></span>';
+  };
+
+  if (!keys.length) {
+    if (!filled) { el.style.display = 'none'; return; }
     el.style.display = 'block';
     el.style.background = '#fff8e1';
     el.innerHTML = '<strong>⚠️ Keine Laborwerte erkannt.</strong> Bildqualität prüfen oder Werte manuell eingeben.';
     return;
   }
-  var html = '<strong>✅ ' + filled.length + ' Wert' + (filled.length>1?'e':'') + ' erkannt und übernommen:</strong><br>';
-  filled.forEach(function(f){
-    html += '<span class="lab-ocr-pill">' + f.label + ': <span class="v">' + f.value + '</span></span>';
-  });
+
+  var newKeys  = keys.filter(function(k){ return last[k]; });
+  var restKeys = keys.filter(function(k){ return !last[k]; });
+  var nChanged = (filled || []).filter(function(f){ return f.prev !== null; }).length;
+  var html = '';
+  if (filled && !filled.length) {
+    html += '<strong>⚠️ Diesmal keine Laborwerte erkannt.</strong> Bildqualität bzw. Text prüfen oder Werte manuell eingeben.<br>';
+  } else if (filled) {
+    html += '<strong>✅ ' + werte(filled.length) + ' erkannt und übernommen' +
+      (restKeys.length ? ' · ' + keys.length + ' insgesamt' : '') + ':</strong><br>' + newKeys.map(pill).join('');
+    if (nChanged) html += '<div style="margin-top:6px;font-size:.76rem;color:#e65100;font-weight:600;">⚠️ ' +
+      werte(nChanged) + ' überschrieben (alt → neu). Es gilt die zuletzt eingelesene Datei, das Abnahmedatum wird nicht geprüft.</div>';
+  }
+  if (restKeys.length) {
+    html += '<div style="margin-top:8px;"><strong>Aus früheren Uploads, weiterhin übernommen (' + restKeys.length + '):</strong><br>' +
+      restKeys.map(pill).join('') + '</div>';
+  }
   html += '<div style="margin-top:8px;font-size:.72rem;color:#558b6e;">💡 Werte wurden in alle relevanten Tabs (CKD, Anämie/Ca-P, Diabetes, Lipid, Gicht) übernommen. Bitte vor klinischer Anwendung prüfen.</div>';
   el.style.display = 'block';
-  el.style.background = '#e8f5e9';
+  el.style.background = filled && !filled.length ? '#fff8e1' : '#e8f5e9';
   el.innerHTML = html;
 }
+
+// ── EINGEFÜGTER TEXT (Strg+V) ─────────────────────────────────
+window.ckdLabTextHandle = function(text) {
+  var filled = fillFields(parseLabText(text));
+  var total = Object.keys(ocrTotal).length;
+  if (filled.length) {
+    setStatus('success', '✅ Text aus Zwischenablage gelesen, ' + filled.length + ' Wert' + (filled.length!==1?'e':'') + ' übernommen' +
+      (total > filled.length ? ' (' + total + ' insgesamt)' : '') + '.');
+  } else {
+    setStatus('error', '⚠️ Im eingefügten Text wurden keine Laborwerte erkannt.');
+  }
+  renderResults(filled);
+};
 
 // ── HANDLE FILE ───────────────────────────────────────────────
 window.ckdLabOcrHandle = function(fileOrList) {
@@ -3487,8 +3563,9 @@ window.ckdLabOcrHandle = function(fileOrList) {
     return;
   }
 
-  var resEl = document.getElementById('lab-ocr-results');
-  if (resEl) resEl.style.display = 'none';
+  // Bisherige Werte während des Einlesens sichtbar lassen
+  syncOcrTotal();
+  renderResults(null);
 
   loadTesseract().then(function(){
     setStatus('loading', '⏳ ' + files.length + ' Datei' + (files.length>1?'en':'') + ' werden verarbeitet…');
@@ -3555,7 +3632,8 @@ window.ckdLabOcrHandle = function(fileOrList) {
     var values = parseLabText(bundle.combined);
     try { console.log('[Lab-OCR parsed values]', values); } catch(_){}
     var filled = fillFields(values);
-    setStatus('success', '✅ ' + bundle.count + ' Quelle' + (bundle.count>1?'n':'') + ' gelesen, ' + filled.length + ' Wert' + (filled.length!==1?'e':'') + ' übernommen.');
+    setStatus(filled.length ? 'success' : 'error', (filled.length ? '✅ ' : '⚠️ ') + bundle.count + ' Quelle' + (bundle.count>1?'n':'') + ' gelesen, ' + filled.length + ' Wert' + (filled.length!==1?'e':'') + ' übernommen' +
+      (Object.keys(ocrTotal).length > filled.length ? ' (' + Object.keys(ocrTotal).length + ' insgesamt)' : '') + '.');
     renderResults(filled);
     var fi = document.getElementById('lab-ocr-file');
     if (fi) fi.value = '';
@@ -3651,6 +3729,15 @@ function initDropZone() {
             setTimeout(function(){ if (st.className.indexOf('success') >= 0) { st.style.display='none'; st.innerHTML=''; } }, 4000);
           }
         }
+      }
+    } else if (window.activeOcrZone === 'lab') {
+      // Steht der Cursor in einem Eingabefeld, normales Einfügen durchlassen
+      var act = document.activeElement;
+      if (act && /^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName) && !/^(checkbox|radio|file|button)$/.test(act.type)) return;
+      var txtLab = e.clipboardData.getData('text/plain');
+      if (txtLab && txtLab.trim()) {
+        e.preventDefault();
+        window.ckdLabTextHandle(txtLab);
       }
     }
   }, false);
@@ -11241,7 +11328,7 @@ window.gichtAutoImport = function() {
       // Strg+V Paste — nur wenn Elektrolyte-Tab aktiv
       document.addEventListener('paste', function(e){
         var elTab = document.getElementById('tab-elektrolyte');
-        if (!elTab || elTab.style.display === 'none') return;
+        if (!elTab || getComputedStyle(elTab).display === 'none') return;
         if (!e.clipboardData || !e.clipboardData.items) return;
         for (var i = 0; i < e.clipboardData.items.length; i++){
           var item = e.clipboardData.items[i];
@@ -16180,7 +16267,7 @@ function mcInitOcrDropZone() {
   // Paste-Listener nur wenn Medcheck-Tab aktiv — handelt sowohl Text als auch Bild
   document.addEventListener('paste', function(e){
     var mcTab = document.getElementById('tab-medcheck');
-    if (!mcTab || mcTab.style.display === 'none') return;
+    if (!mcTab || getComputedStyle(mcTab).display === 'none') return;
     if (!e.clipboardData || !e.clipboardData.items) return;
 
     // Wenn Fokus im Freitext-Feld → natives Paste zulassen (Browser pasted, oninput triggert Parser)
@@ -18884,6 +18971,32 @@ function buildMatrix(activeRow, activeCol) {
   document.getElementById('matrix-body').innerHTML = html;
 }
 
+// ===== eGFR/KREATININ IN TABS, DIE SONST NUR LEERE FELDER FÜLLEN =====
+// Medikationscheck, Herzinsuffizienz und HWI importieren nur in leere Felder
+// und behielten deshalb nach einem neuen Kreatinin die alte eGFR.
+// Überschrieben wird nur, wenn sich der Wert im CKD-Tab wirklich geändert hat;
+// eine dort von Hand eingetragene eGFR bleibt bis dahin stehen.
+let _lastPushedEGFR = null, _lastPushedKrea = null;
+function ckdPushRenal(egfr, krea) {
+  if (egfr === null) return;
+  const egfrChanged = egfr !== _lastPushedEGFR;
+  const kreaChanged = krea !== _lastPushedKrea;
+  _lastPushedEGFR = egfr;
+  _lastPushedKrea = krea;
+  const set = (id, val, changed) => {
+    const el = document.getElementById(id);
+    if (!el || (!changed && el.value) || el.value === String(val)) return false;
+    el.value = val;
+    return true;
+  };
+  const r = Math.round(egfr);
+  const mcE = set('mc-egfr', r, egfrChanged);
+  const mcK = set('mc-krea', krea, kreaChanged);
+  if ((mcE || mcK) && typeof window.mcRunCheck === 'function') { try { window.mcRunCheck(); } catch(e){} }
+  if (set('hi-egfr', r, egfrChanged) && typeof window.hiCalcAll === 'function') { try { window.hiCalcAll(); } catch(e){} }
+  if (set('hwi-pat-egfr', r, egfrChanged) && typeof window.hwiPatEgfrChanged === 'function') { try { window.hwiPatEgfrChanged(); } catch(e){} }
+}
+
 // ===== CALCULATE =====
 function calculate() {
   const age  = parseFloat(document.getElementById('age').value);
@@ -19121,6 +19234,7 @@ function calculate() {
 
   // Aktueller Wert für den eGFR-Verlauf (wurde früher von updateDrugEGFR() gesetzt)
   window.currentEGFR = (primaryEGFR !== null && !isNaN(primaryEGFR)) ? primaryEGFR : null;
+  ckdPushRenal(window.currentEGFR, scr);
   if (typeof verlaufRefresh === 'function') verlaufRefresh();
 
   // Build matrix
@@ -20987,6 +21101,7 @@ function clearCKD() {
   });
 
   // ── Lab-OCR-Zone ─────────────────────────────────────────────
+  if (typeof window.ckdLabOcrReset === 'function') window.ckdLabOcrReset();
   ['lab-ocr-status','lab-ocr-results'].forEach(id => {
     const el = document.getElementById(id);
     if (el) { el.style.display = 'none'; el.innerHTML = ''; }
@@ -21092,6 +21207,9 @@ function clearAllTabs() {
    'ak-u-weight','ak-u-egfr','ak-u-conc','ak-h-weight','ak-h-egfr','ak-h-platelets'].forEach(id => {
     const el = document.getElementById(id); if (el) el.value = '';
   });
+
+  // 11. HWI (eGFR und Gewicht des vorherigen Patienten blieben sonst stehen)
+  if (typeof window.hwiReset === 'function') { try { window.hwiReset(); } catch(e){} }
 
   // Re-Trigger aller Berechnungen (silent — keine Alerts beim Reset)
   if (typeof window.mbdCalculate === 'function')  { try { window.mbdCalculate({silent:true}); } catch(e){} }
