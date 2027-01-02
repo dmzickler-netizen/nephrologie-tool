@@ -258,6 +258,7 @@ Nur für Erwachsene. Quellen-PDFs und geprüfte Werte liegen lokal in `GI-Eisen-
 - **Seiten:** Lupus 2024: PDF-Seite = S-Seite + 1. IgAN 2025: PDF-Seite = S-Seite. S3: Kapitelseiten (z. B. „S. 3-3“).
 - **IgAN:** Behandlung ab 0,5 g/d, beide Säulen gleichzeitig. Die frühere Stufe „erst 3–6 Monate supportiv“ und die Grenze > 1 g/d nicht wieder einführen. Steroide nur reduziert dosiert und nur ohne Nefecon (KDIGO); S3 sieht sie nach Nefecon.
 - **Lupus:** Voclosporin nur bei eGFR > 45 (Abb. 5, S30). Der Empfehlungstext (S17) druckt „≤ 45“, steht als Widerspruch im Tool. Belimumab-Startdosen alle 2 Wochen, nicht wöchentlich.
+- **Sparsentan:** EU-Zulassung nur IgAN (Fachinformation, Stand 12/2025), FSGS nur USA (04/2026, ohne nephrotisches Syndrom, Zieldosis 800 mg bei > 50 kg). EU-Status bei Gelegenheit neu prüfen. Marke `gn-src gn-s-f`.
 - **Gleiche Angaben auch im CKD-Tab:** `recAdd('krankheit', '[IgA-N] …')`, `'[Lupus] …'` und `buildTherapyPanel()` immer mit ändern.
 
 ### Wichtige Element-IDs (für Auto-Import aus CKD-Tab)

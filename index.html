@@ -9884,6 +9884,7 @@ window.gichtAutoImport = function() {
 #tab-gn .gn-src { display:inline; font-size:.7rem; font-weight:600; border-radius:5px; padding:1px 6px; line-height:1.7; border:1px solid; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 #tab-gn .gn-s-k { background:#e3f2fd; color:#0d47a1; border-color:#90caf9; }
 #tab-gn .gn-s-s { background:#fff3e0; color:#8a4b00; border-color:#ffcc80; }
+#tab-gn .gn-s-f { background:#eceff1; color:#37474f; border-color:#b0bec5; }
 #tab-gn .gn-na { color:#616161; font-style:italic; }
 #tab-gn .gn-conf { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px; padding:10px 12px; font-size:.8rem; margin:10px 0; line-height:1.65; }
 #tab-gn .gn-conf ul { margin:4px 0 0 18px; padding:0; }
@@ -9937,7 +9938,7 @@ window.gichtAutoImport = function() {
 
           <div class="gn-entity-card" onclick="gnShowEntity('fsgs')">
             <div class="gn-entity-name">Fokal-segmentale Glomerulosklerose (FSGS)</div>
-            <div class="gn-entity-sub">Primär vs. sekundär vs. genetisch · Steroide · CNI · Sparsentan (neu)</div>
+            <div class="gn-entity-sub">Primär vs. sekundär vs. genetisch · Steroide · CNI</div>
           </div>
 
           <div class="gn-entity-card" onclick="gnShowEntity('anca')">
@@ -10018,6 +10019,7 @@ window.gichtAutoImport = function() {
             <div class="gn-step-title">Säule 2: Folgen des Nephronverlusts behandeln</div>
             <div>• <strong>ACE-Hemmer oder Sartan</strong>, maximal verträgliche Dosis, für alle Patienten mit IgAN <span class="gn-src gn-s-k">KDIGO 2025, 1.4.4.1, S25, 1B</span></div>
             <div>• <strong>oder Sparsentan statt ACE-Hemmer/Sartan</strong> bei Progressionsrisiko <span class="gn-src gn-s-k">KDIGO 2025, 1.4.4.2, S25, 2B</span>; 400 mg/d (Dosis der PROTECT-Studie) <span class="gn-src gn-s-k">KDIGO 2025, S47</span>. In den ersten 2 Wochen halbe Dosis, Leberwerte kontrollieren. <span class="gn-src gn-s-s">S3 2025, S. 3-17</span></div>
+            <div style="margin-left:12px;">Zulassung EU: erst ab Proteinurie ≥ 1,0 g/d (oder UPCR ≥ 0,75 g/g), KDIGO schlägt es schon ab ≥ 0,5 g/d vor. Start 200 mg/d für 14 Tage, dann 400 mg/d. Nicht beginnen bei Kalium &gt; 5,5 mmol/l oder ALT/AST &gt; 2 × Norm; nicht empfohlen bei eGFR &lt; 30 und Dialyse. Transaminasen und Bilirubin vor Beginn und alle 3 Monate. <span class="gn-src gn-s-f">Fachinformation EMA, 4.1, 4.2, 4.4, Stand 12/2025</span></div>
             <div>• <strong>SGLT2-Inhibitor</strong> bei Progressionsrisiko <span class="gn-src gn-s-k">KDIGO 2025, 1.4.4.3, S25, 2B</span>. Nutzen unsicher bei jungen Patienten mit eGFR &gt; 60. <span class="gn-src gn-s-k">KDIGO 2025, 1.4.4.4, S25</span></div>
             <div>• Natrium &lt; 2 g/d (etwa 5 g Kochsalz), Rauch- und Vape-Stopp, Gewichtskontrolle, Ausdauersport; kardiovaskuläres Risiko behandeln <span class="gn-src gn-s-k">KDIGO 2025, 1.4.2.2, S18</span></div>
           </div>
@@ -10191,11 +10193,12 @@ window.gichtAutoImport = function() {
             <div>• <strong>Rituximab:</strong> Zunehmend eingesetzt — insb. bei Steroid-Abhängigkeit</div>
           </div>
           <div class="gn-algo">
-            <div class="gn-algo-title">Sparsentan (Filspari) — NEU zugelassen</div>
-            <div>• Dualer ET-A/AT1-Rezeptor-Antagonist — 400 mg/d p.o.</div>
-            <div>• Zugelassen für primäre IgAN und FSGS (EU/USA)</div>
-            <div>• <strong>NICHT kombinieren mit ACEi oder ARB</strong> (dual RAS-Blockade)</div>
-            <div>• Teratogen: Kontrazeption obligat (REMS-Programm USA)</div>
+            <div class="gn-algo-title">Sparsentan (Filspari): bei FSGS in der EU nicht zugelassen (off-label)</div>
+            <div>• <strong>EU:</strong> nur für Erwachsene mit primärer IgA-Nephropathie zugelassen, keine FSGS-Indikation <span class="gn-src gn-s-f">Fachinformation EMA, 4.1, Stand 12/2025</span></div>
+            <div>• <strong>USA (seit 13.04.2026):</strong> zur Senkung der Proteinurie bei FSGS <strong>ohne nephrotisches Syndrom</strong>, ab 8 Jahren <span class="gn-src gn-s-f">US-Label 04/2026, 1.2</span></div>
+            <div>• <strong>US-Dosis bei FSGS:</strong> &gt; 50 kg: 400 mg/d für 14 Tage, dann 800 mg/d; ≤ 50 kg: 200 mg/d für 14 Tage, dann 400 mg/d <span class="gn-src gn-s-f">US-Label 04/2026, 2.4</span></div>
+            <div>• <strong>Studienlage (DUPLEX, 371 Patienten, 108 Wochen):</strong> Proteinurie −46 % gegen −30 % unter Irbesartan, aber <strong>kein signifikanter Vorteil bei der eGFR</strong> (primärer Endpunkt verfehlt). Bei nephrotischem Syndrom kein Unterschied in der Proteinurie <span class="gn-src gn-s-f">US-Label 04/2026, 14.2</span></div>
+            <div>• <strong>Nicht mit ACE-Hemmer oder Sartan kombinieren.</strong> In der Schwangerschaft kontraindiziert, sichere Verhütung nötig. Transaminasen und Bilirubin vor Beginn und alle 3 Monate <span class="gn-src gn-s-f">Fachinformation EMA, 4.3, 4.4</span></div>
           </div>
           <div class="gn-danger">⚠️ <strong>Genetische FSGS und sekundäre FSGS:</strong> Immunsuppression kontraindiziert — schadet und verzögert kausale Therapie!</div>
         </div>
@@ -10622,6 +10625,7 @@ window.gichtAutoImport = function() {
       <div class="gn-row"><span class="gn-key">S3-Leitlinie 2025</span><span class="gn-val">Diagnose und Therapie von Glomerulonephritiden — AWMF 090-003l (Juni 2025)</span></div>
       <div class="gn-row"><span class="gn-key">KDIGO GN 2012</span><span class="gn-val">KDIGO Clinical Practice Guideline for Glomerulonephritis — Kidney Int Suppl 2012</span></div>
       <div class="gn-row"><span class="gn-key">KDIGO MN 2021</span><span class="gn-val">KDIGO 2021 Clinical Practice Guideline for MN</span></div>
+      <div class="gn-row"><span class="gn-key">Sparsentan</span><span class="gn-val"><a href="https://www.ema.europa.eu/en/medicines/human/EPAR/filspari" target="_blank" rel="noopener">EMA-Fachinformation Filspari</a> (Stand 12/2025), <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d7354af1-f304-f4d9-e053-2995a90ab219" target="_blank" rel="noopener">US-Label</a> (04/2026); abgerufen 02.01.2027</span></div>
       <div class="gn-row"><span class="gn-key">KDIGO Lupus 2024</span><span class="gn-val">KDIGO 2024 Clinical Practice Guideline for the Management of Lupus Nephritis. Kidney Int 2024;105(1S):S1–S69. <a href="https://doi.org/10.1016/j.kint.2023.09.002" target="_blank" rel="noopener">doi:10.1016/j.kint.2023.09.002</a></span></div>
       <div class="gn-row"><span class="gn-key">ANCA (ACR/EULAR 2022)</span><span class="gn-val">ACR/EULAR 2022 Classification Criteria for GPA, MPA, EGPA</span></div>
       <div class="gn-row"><span class="gn-key">KDIGO IgAN/IgAV 2025</span><span class="gn-val">KDIGO 2025 Clinical Practice Guideline for the Management of IgA Nephropathy and IgA Vasculitis. Kidney Int 2025;108(4S):S1–S71. <a href="https://doi.org/10.1016/j.kint.2025.04.004" target="_blank" rel="noopener">doi:10.1016/j.kint.2025.04.004</a></span></div>
@@ -10645,7 +10649,7 @@ window.gichtAutoImport = function() {
         <tr><td>Avacopan</td><td>30 mg 2×/d p.o.</td><td>ANCA-Vaskulitis add-on</td><td>LFP, Infektionen</td></tr>
         <tr><td>Eculizumab</td><td>900 mg/w ×4 → 1200 mg q2w</td><td>C3G, aHUS</td><td>Meningokokken-Prophylaxe obligat!</td></tr>
         <tr><td>Budesonid TR (Nefecon)</td><td>16 mg/d p.o. × 9 Monate</td><td>IgAN (Proteinurie ≥ 0,5 g/d)</td><td>BZ, systemische Kortikosteroid-NW beachten</td></tr>
-        <tr><td>Sparsentan</td><td>400 mg/d p.o.</td><td>IgAN, primäre FSGS</td><td>RR, Leber (kein ACEi/ARB!), Teratogen</td></tr>
+        <tr><td>Sparsentan</td><td>200 mg/d für 14 Tage, dann 400 mg/d (IgAN)</td><td>IgAN; FSGS in der EU off-label</td><td>RR, Kalium, Leberwerte alle 3 Monate (kein ACEi/ARB!), teratogen</td></tr>
       </table>
     </div>
 
@@ -19709,7 +19713,7 @@ function generateTexts(age, sex, scr, cys, uacr, bpSys, bpDia, extraInfo,
     recAdd('krankheit', '[IgA-N] Systemische Steroide in reduzierter Dosis mit Pneumocystis-Prophylaxe nur, wenn Nefecon nicht verfügbar ist (2B); rasch progrediente IgA-N: Cyclophosphamid + Steroid');
   }
   if (diseases.includes('fsgs')) {
-    recAdd('krankheit', '[FSGS] Sparsentan: bei primärer FSGS mit Proteinurie (DUPLEX-Studie)');
+    recAdd('krankheit', '[FSGS] Sparsentan: in der EU für FSGS nicht zugelassen (off-label); senkt die Proteinurie, kein signifikanter eGFR-Vorteil (DUPLEX-Studie)');
     recAdd('krankheit', '[FSGS] Differenzierung primär vs. sekundär/genetisch entscheidend für Therapiestrategie');
     recAdd('krankheit', '[FSGS] Primäre FSGS: Prednisolon 1 mg/kg/d × 4–16 Wochen, ggf. CNI (Tacrolimus/Cyclosporin) bei Steroidresistenz');
   }
