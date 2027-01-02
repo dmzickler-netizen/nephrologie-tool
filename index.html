@@ -9881,6 +9881,16 @@ window.gichtAutoImport = function() {
 #tab-gn .gn-mest-letter { font-size:1.4rem; font-weight:900; color:#1b5e20; line-height:1; }
 #tab-gn .gn-mest-label { font-size:.72rem; color:#546e7a; margin-top:2px; }
 #tab-gn .gn-selector-hint { color:#90a4ae; text-align:center; padding:30px; font-size:.88rem; }
+#tab-gn .gn-src { display:inline; font-size:.7rem; font-weight:600; border-radius:5px; padding:1px 6px; line-height:1.7; border:1px solid; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+#tab-gn .gn-s-k { background:#e3f2fd; color:#0d47a1; border-color:#90caf9; }
+#tab-gn .gn-s-s { background:#fff3e0; color:#8a4b00; border-color:#ffcc80; }
+#tab-gn .gn-na { color:#616161; font-style:italic; }
+#tab-gn .gn-conf { background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px; padding:10px 12px; font-size:.8rem; margin:10px 0; line-height:1.65; }
+#tab-gn .gn-conf ul { margin:4px 0 0 18px; padding:0; }
+#tab-gn .gn-step { background:#f1f8e9; border:1.5px solid #aed581; border-radius:8px; padding:10px 14px; font-size:.8rem; margin:8px 0; line-height:1.75; }
+#tab-gn .gn-step-title { font-weight:800; color:#1b5e20; margin-bottom:6px; font-size:.82rem; }
+#tab-gn .gn-link { background:none; border:none; padding:0; color:#1565c0; font:inherit; font-weight:700; text-decoration:underline; cursor:pointer; }
+#tab-gn .gn-scroll { overflow-x:auto; }
 #tab-gn .gn-back-btn { display:inline-flex; align-items:center; gap:6px; background:#e8f5e9; color:#1b5e20; border:none; border-radius:8px; padding:7px 14px; font-size:.8rem; font-weight:700; cursor:pointer; margin-bottom:12px; }
 #tab-gn .gn-back-btn:hover { background:#c8e6c9; }
 #tab-gn .gn-diag-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
@@ -9893,7 +9903,7 @@ window.gichtAutoImport = function() {
 <div class="gn-container">
   <h2 style="margin:0 0 3px;font-size:1.1rem;color:#1b5e20;">🔬 Glomerulonephritis</h2>
   <p style="margin:0 0 14px;font-size:.8rem;color:#78909c;">Diagnose, Differentialdiagnose und Therapiealgorithmen — S3-Leitlinie 2025 &amp; KDIGO GN-Guideline</p>
-<div class="leitlinien-stand" style="margin:10px 0 14px;padding:10px 12px;background:#fff8e1;border-left:4px solid #f9a825;border-radius:6px;font-size:.82rem;line-height:1.5;color:#4e342e;"><strong>Neuere Leitlinie erschienen, hier noch nicht eingearbeitet:</strong> KDIGO IgA-Nephropathie und IgA-Vaskulitis <a href="https://doi.org/10.1016/j.kint.2025.04.004" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2025</a> (hier 2021), KDIGO Lupusnephritis 2024 (hier 2021), KDIGO ANCA-Vaskulitis 2024 (Umsetzung hier nicht geprüft). Therapieangaben vor der Anwendung dort prüfen.</div>
+<div class="leitlinien-stand" style="margin:10px 0 14px;padding:10px 12px;background:#fff8e1;border-left:4px solid #f9a825;border-radius:6px;font-size:.82rem;line-height:1.5;color:#4e342e;"><strong>Stand der Leitlinien:</strong> IgA-Nephropathie nach KDIGO 2025 und Lupusnephritis nach KDIGO 2024, jeweils mit Abgleich zur S3-Leitlinie 2025. <strong>Noch nicht umgestellt:</strong> ANCA-Vaskulitis (KDIGO <a href="https://doi.org/10.1016/j.kint.2023.10.008" target="_blank" rel="noopener" style="color:#5d4037;font-weight:600;">2024</a>). Die Dosen für Rituximab, Cyclophosphamid i.v. und Avacopan sowie das Ausschleichschema ohne Avacopan stimmen mit KDIGO 2024 überein; abweichend sind die Kriterien für den Plasmaaustausch und die Auswahl zwischen Rituximab und Cyclophosphamid. Diese beiden Punkte vor der Anwendung in der Leitlinie prüfen.</div>
 
 
   <div class="gn-subtabs">
@@ -9912,7 +9922,7 @@ window.gichtAutoImport = function() {
 
           <div class="gn-entity-card" onclick="gnShowEntity('igan')">
             <div class="gn-entity-name">IgA-Nephropathie (IgAN)</div>
-            <div class="gn-entity-sub">Häufigste primäre GN weltweit · MEST-C-Score · Unterstützende Therapie + selektive IS</div>
+            <div class="gn-entity-sub">MEST-C · Behandlung ab 0,5 g/d · Nefecon · RAS-Blockade oder Sparsentan · SGLT2i · KDIGO 2025</div>
           </div>
 
           <div class="gn-entity-card" onclick="gnShowEntity('mn')">
@@ -9942,7 +9952,7 @@ window.gichtAutoImport = function() {
 
           <div class="gn-entity-card" onclick="gnShowEntity('lupus')">
             <div class="gn-entity-name">Lupusnephritis (LN)</div>
-            <div class="gn-entity-sub">ISN/RPS-Klassen I–VI · MMF ± Voclosporin · Belimumab · Klassen III/IV dringend</div>
+            <div class="gn-entity-sub">ISN/RPS-Klassen I–VI · Steroid + MMF oder Cyclophosphamid · Belimumab · Voclosporin · KDIGO 2024</div>
           </div>
 
           <div class="gn-entity-card" onclick="gnShowEntity('mpgn')">
@@ -9981,39 +9991,64 @@ window.gichtAutoImport = function() {
                 <div class="gn-mest-item"><div class="gn-mest-letter">T</div><div class="gn-mest-label">Tubuläre Atrophie / interstitielle Fibrose (0/1/2)</div></div>
                 <div class="gn-mest-item"><div class="gn-mest-letter">C</div><div class="gn-mest-label">Crescents (0/1/2)</div></div>
               </div>
-              <div style="font-size:.75rem;color:#607d8b;margin-top:6px;">T2 oder C2 = hohes Progressionsrisiko → IS-Therapie erwägen</div>
+              <div style="font-size:.75rem;color:#607d8b;margin-top:6px;">Zur Risikoabschätzung zusammen mit dem International IgAN Prediction Tool. <span class="gn-src gn-s-k">KDIGO 2025, 1.3.1, S15</span><br>Halbmonde ohne Kreatininanstieg sind keine rasch progrediente IgAN, erfordern aber engmaschige Kontrollen. <span class="gn-src gn-s-k">KDIGO 2025, 1.5.3, S26</span><br>Der MEST-C-Score eignet sich nicht zur Auswahl der neuen Medikamente. <span class="gn-src gn-s-k">KDIGO 2025, 1.4.2.2, S19</span></div>
             </div>
           </div>
 
-          <div class="gn-section-title" style="margin-top:8px;">Therapiealgorithmus</div>
-          <div class="gn-algo">
-            <div class="gn-algo-title">Schritt 1 — Optimale unterstützende Therapie (alle Patienten, mindestens 3–6 Monate)</div>
-            <div>• <strong>RAS-Blockade:</strong> ACEi oder ARB — Ziel Proteinurie &lt;0,5–1,0 g/d + RR &lt;120/80 mmHg</div>
-            <div>• <strong>SGLT2-Inhibitor:</strong> Dapagliflozin / Empagliflozin — nephroprotektiv unabhängig von Diabetes (DAPA-CKD, EMPA-KIDNEY)</div>
-            <div>• <strong>Fischöl:</strong> Omega-3-Fettsäuren 4 g/d — optional, Evidenz moderat</div>
-            <div>• <strong>Blutdruckkontrolle:</strong> &lt;120/80 mmHg (KDIGO 2024)</div>
-            <div>• <strong>Lebensstil:</strong> Gewichtsreduktion, Rauchen einstellen, Kochsalz &lt;5 g/d</div>
-          </div>
-          <div class="gn-algo">
-            <div class="gn-algo-title">Schritt 2 — Immunsuppression bei Hochrisikokriterien</div>
-            <div><strong>Indikation:</strong> Proteinurie &gt;1 g/d <em>trotz</em> 3–6 Monaten optimaler Supportivtherapie UND eGFR &gt;30 ml/min</div>
-            <div style="margin-top:6px;"><strong>Option A — Targeted-Release Budesonid (Nefecon/Kinpeygo):</strong> 16 mg/d p.o. × 9 Monate → Freisetzung im terminalen Ileum (Peyer-Plaques). Zugelassen EU/USA. Systemische NW reduziert.</div>
-            <div style="margin-top:4px;"><strong>Option B — Systemische Kortikosteroide:</strong> Methylprednisolon 0,6–1 mg/kg/d (max 48 mg/d, Prednisolon-Äquivalent) × 2 Monate, dann Tapering über 4–6 Monate. NW-Profil beachten!</div>
-            <div style="margin-top:4px;"><strong>Option C — Sparsentan:</strong> Dualer ET-A/AT1-Antagonist. Zugelassen für IgAN + FSGS. 400 mg/d p.o. Kein ACEi/ARB gleichzeitig.</div>
-          </div>
-          <div class="gn-algo">
-            <div class="gn-algo-title">Schritt 3 — Crescentische IgAN (C2 / RPGN-artig)</div>
-            <div>• Methylprednisolon-Puls 500 mg/d i.v. × 3 Tage, dann Prednison 1 mg/kg/d p.o.</div>
-            <div>• Cyclophosphamid 2–2,5 mg/kg/d p.o. × 3 Monate ODER 0,5–0,75 g/m² i.v. q4w × 6 Zyklen</div>
-          </div>
-
+          <div class="gn-section-title" style="margin-top:8px;">Wen behandeln, welches Ziel?</div>
           <table class="gn-table">
-            <tr><th>Zielparameter</th><th>Wert</th></tr>
-            <tr><td>Proteinurie (Ziel)</td><td>&lt;0,5 g/d (minimal) — &lt;1 g/d (akzeptabel)</td></tr>
-            <tr><td>Blutdruck</td><td>&lt;120/80 mmHg bei Proteinurie</td></tr>
-            <tr><td>eGFR-Verlauf</td><td>Progression &lt;2 ml/min/Jahr anstreben</td></tr>
-            <tr><td>Kontrollen</td><td>Urin-PCR + eGFR alle 3 Monate</td></tr>
+            <tr><th>Frage</th><th>Angabe</th></tr>
+            <tr><td>Biopsie erwägen</td><td>Proteinurie ≥ 0,5 g/d bei Verdacht auf IgAN (Erwachsene) <span class="gn-src gn-s-k">KDIGO 2025, 1.2.1, S15</span></td></tr>
+            <tr><td>Behandlung erwägen</td><td>Proteinurie ≥ 0,5 g/d, <strong>mit oder ohne</strong> laufende Therapie <span class="gn-src gn-s-k">KDIGO 2025, 1.4.1.1, S17</span></td></tr>
+            <tr><td>Proteinurie-Ziel</td><td><strong>&lt; 0,5 g/d</strong>, ideal &lt; 0,3 g/d; bei ausgedehnter Vernarbung evtl. nicht erreichbar <span class="gn-src gn-s-k">KDIGO 2025, 1.4.2.1, S17</span></td></tr>
+            <tr><td>eGFR-Verlust</td><td>&lt; 1 ml/min pro Jahr <span class="gn-src gn-s-k">KDIGO 2025, 1.4.2.1, S17</span></td></tr>
+            <tr><td>Blutdruck</td><td>≤ 120/70 mmHg <span class="gn-src gn-s-k">KDIGO 2025, 1.4.2.2, S18</span></td></tr>
           </table>
+
+          <div class="gn-section-title" style="margin-top:12px;">Therapie: beide Säulen gleichzeitig</div>
+          <div class="gn-ok">Nicht erst nach 3–6 Monaten Supportivtherapie: Ursache und Folgen der IgAN sollen bei den meisten Patienten gleichzeitig behandelt werden. <span class="gn-src gn-s-k">KDIGO 2025, 1.4.2.2, S18</span></div>
+          <div class="gn-step">
+            <div class="gn-step-title">Säule 1: IgAN selbst behandeln (bei Progressionsrisiko)</div>
+            <div>• <strong>Nefecon (Budesonid mit gezielter Freisetzung), 9 Monate</strong> <span class="gn-src gn-s-k">KDIGO 2025, 1.4.3.1, S23, 2B</span><br>Dosis 16 mg/d p.o. (Dosis der NefIgArd-Studie) <span class="gn-src gn-s-k">KDIGO 2025, S41</span>. Die Wirkung hält nach 9 Monaten evtl. nicht an; Daten zu weiteren Zyklen fehlen. <span class="gn-src gn-s-k">KDIGO 2025, 1.4.3.1, S23</span></div>
+            <div style="margin-top:6px;">• <strong>Nur wenn Nefecon nicht verfügbar ist: systemisches Steroid, reduzierte Dosis</strong> <span class="gn-src gn-s-k">KDIGO 2025, 1.4.3.2, S23, 2B</span><br>Methylprednisolon <strong>0,4 mg/kg/d (max. 32 mg/d)</strong> für 2 Monate, dann jeden Monat um 4 mg/d senken, insgesamt 6–9 Monate. 1 mg Methylprednisolon = 1,25 mg Prednisolon. <span class="gn-src gn-s-k">KDIGO 2025, S23</span></div>
+            <div>• Dazu immer: Pneumocystis-Prophylaxe, antivirale Prophylaxe bei Hepatitis-B-Trägern, Magen- und Knochenschutz <span class="gn-src gn-s-k">KDIGO 2025, S23</span></div>
+          </div>
+          <div class="gn-warn"><strong>Höheres Steroidrisiko bei:</strong> eGFR &lt; 30, Diabetes oder Prädiabetes, Adipositas, latenter Infektion (Virushepatitis, Tuberkulose), aktivem Ulkus, unkontrollierter psychiatrischer Erkrankung, Osteoporose, Katarakt. <span class="gn-src gn-s-k">KDIGO 2025, 1.4.3.3, S23</span></div>
+          <div class="gn-step">
+            <div class="gn-step-title">Säule 2: Folgen des Nephronverlusts behandeln</div>
+            <div>• <strong>ACE-Hemmer oder Sartan</strong>, maximal verträgliche Dosis, für alle Patienten mit IgAN <span class="gn-src gn-s-k">KDIGO 2025, 1.4.4.1, S25, 1B</span></div>
+            <div>• <strong>oder Sparsentan statt ACE-Hemmer/Sartan</strong> bei Progressionsrisiko <span class="gn-src gn-s-k">KDIGO 2025, 1.4.4.2, S25, 2B</span>; 400 mg/d (Dosis der PROTECT-Studie) <span class="gn-src gn-s-k">KDIGO 2025, S47</span>. In den ersten 2 Wochen halbe Dosis, Leberwerte kontrollieren. <span class="gn-src gn-s-s">S3 2025, S. 3-17</span></div>
+            <div>• <strong>SGLT2-Inhibitor</strong> bei Progressionsrisiko <span class="gn-src gn-s-k">KDIGO 2025, 1.4.4.3, S25, 2B</span>. Nutzen unsicher bei jungen Patienten mit eGFR &gt; 60. <span class="gn-src gn-s-k">KDIGO 2025, 1.4.4.4, S25</span></div>
+            <div>• Natrium &lt; 2 g/d (etwa 5 g Kochsalz), Rauch- und Vape-Stopp, Gewichtskontrolle, Ausdauersport; kardiovaskuläres Risiko behandeln <span class="gn-src gn-s-k">KDIGO 2025, 1.4.2.2, S18</span></div>
+          </div>
+          <div class="gn-danger"><strong>Sparsentan nie zusammen mit ACE-Hemmer oder Sartan</strong> (enthält die RAS-Blockade bereits). <span class="gn-src gn-s-k">KDIGO 2025, 1.4.4.3, S25</span></div>
+
+          <div class="gn-section-title" style="margin-top:12px;">Nicht empfohlen</div>
+          <table class="gn-table">
+            <tr><th>Substanz</th><th>Bewertung <span class="gn-src gn-s-k">KDIGO 2025, Abb. 4, S24</span></th></tr>
+            <tr><td>Azathioprin, Calcineurin-Inhibitoren, Rituximab, Fischöl, Thrombozytenhemmer, Antikoagulation</td><td>nicht empfohlen</td></tr>
+            <tr><td>Cyclophosphamid</td><td>nicht empfohlen, außer bei rasch progredienter IgAN</td></tr>
+            <tr><td>MMF, Hydroxychloroquin</td><td>nur bei chinesischen Patienten; sonst unzureichende Evidenz</td></tr>
+            <tr><td>Tonsillektomie</td><td>nicht als IgAN-Therapie bei nicht japanischen Patienten <span class="gn-src gn-s-k">KDIGO 2025, 1.4.3.5, S25</span></td></tr>
+          </table>
+
+          <div class="gn-section-title" style="margin-top:12px;">Sonderfälle</div>
+          <div class="gn-row"><span class="gn-key">Rasch progredient (RPGN)</span><span class="gn-val">eGFR-Abfall ≥ 50 % in ≤ 3 Monaten, andere Ursachen (ANCA, Anti-GBM, reversible) ausgeschlossen. Cyclophosphamid + Steroid wie bei <button type="button" class="gn-link" onclick="gnShowEntity('anca')">ANCA-Vaskulitis</button>; für Rituximab fehlt die Evidenz. <span class="gn-src gn-s-k">KDIGO 2025, 1.5.3, S26</span></span></div>
+          <div class="gn-row"><span class="gn-key">AKI bei Makrohämaturie</span><span class="gn-val">Supportiv. Erneute Biopsie erwägen, wenn 2 Wochen nach Ende der Hämaturie keine Besserung. <span class="gn-src gn-s-k">KDIGO 2025, 1.5.2, S26</span></span></div>
+          <div class="gn-row"><span class="gn-key">Nephrotisches Syndrom</span><span class="gn-val">Mit MCD-Bild in der Biopsie: wie Minimal Change Disease behandeln. Mit mesangioproliferativem Bild: wie IgAN mit Progressionsrisiko. <span class="gn-src gn-s-k">KDIGO 2025, 1.5.1, S26</span></span></div>
+          <div class="gn-row"><span class="gn-key">Kinderwunsch</span><span class="gn-val">Absetzen von RAS-Blockade, SGLT2i, Sparsentan, Nefecon und systemischen Steroiden vorab besprechen; Blutdruck vorher umstellen. <span class="gn-src gn-s-k">KDIGO 2025, 1.5.4, S27</span></span></div>
+          <div class="gn-row"><span class="gn-key">IgA-Vaskulitis (Erwachsene)</span><span class="gn-val">Keine Steroide, um eine Nephritis zu verhindern <span class="gn-src gn-s-k">KDIGO 2025, 1.9.1.1, S29, 1B</span>. Nephritis mit Proteinurie ≥ 0,5 g/d: RAS-Blockade zuerst, dazu SGLT2i möglich, RR ≤ 120/70; wer Steroide wünscht, erhält das reduzierte Schema mit Prophylaxe <span class="gn-src gn-s-k">KDIGO 2025, 1.9.1.1, S29–S30</span>. RPGN: wie ANCA-Vaskulitis <span class="gn-src gn-s-k">KDIGO 2025, 1.10.1, S30</span>.</span></div>
+
+          <div class="gn-conf"><strong>KDIGO 2025 und deutsche S3-Leitlinie 2025 unterscheiden sich</strong>
+            <ul>
+              <li><strong>Systemische Steroide:</strong> KDIGO nur, wenn Nefecon nicht verfügbar ist. S3 „kann diskutiert werden“, wenn das Risiko <em>nach</em> 9 Monaten Nefecon hoch bleibt; 6 Monate, Vorsicht schon bei eGFR &lt; 50. <span class="gn-src gn-s-s">S3 2025, 3.9, S. 3-3, Grad B</span></li>
+              <li><strong>Nefecon:</strong> KDIGO schwach (2B), S3 „soll“ bei persistierendem Progressionsrisiko. <span class="gn-src gn-s-s">S3 2025, 3.8, S. 3-3, Grad A</span></li>
+              <li><strong>SGLT2-Inhibitor:</strong> KDIGO schwach (2B) ohne eGFR-Grenze, S3 „soll“ bei eGFR ≥ 20 und ACR &gt; 200 mg/g. <span class="gn-src gn-s-s">S3 2025, 3.6, S. 3-3, Grad A</span></li>
+              <li><strong>ACE-Hemmer/Sartan:</strong> KDIGO bei allen, S3 ab Proteinurie &gt; 0,5 g/d. <span class="gn-src gn-s-s">S3 2025, 3.5, S. 3-2, Grad A</span></li>
+              <li><strong>Blutdruck:</strong> KDIGO ≤ 120/70, S3 systolisch &lt; 120 mmHg. <span class="gn-src gn-s-s">S3 2025, 3.4, S. 3-2, Grad A</span></li>
+            </ul>
+          </div>
+          <div style="font-size:.78rem;line-height:1.7;color:#455a64;">eGFR-Untergrenze für Nefecon, Kontrollabstände: <span class="gn-na">in der Leitlinie nicht angegeben</span>. Iptacopan, Atrasentan, Sibeprenlimab: nur als laufende Studien genannt (Stand 07/2024), keine Empfehlung. <span class="gn-src gn-s-k">KDIGO 2025, Tab. 3, S52</span> Zulassung und Fachinformation prüfen. Kinder: eigene Regeln <span class="gn-src gn-s-k">KDIGO 2025, 1.5.5, S27–S28</span>.</div>
         </div>
       </div><!-- end igan -->
 
@@ -10375,52 +10410,94 @@ window.gichtAutoImport = function() {
               <div class="gn-section-title">ISN/RPS-Klassifikation (Biopsie)</div>
               <table class="gn-table">
                 <tr><th>Klasse</th><th>Befund</th><th>Therapiekonsequenz</th></tr>
-                <tr><td><strong>I</strong></td><td>Minimale mesangiale LN</td><td>Keine spezifische Nierentherapie</td></tr>
-                <tr><td><strong>II</strong></td><td>Mesangiale proliferative LN</td><td>Nur bei Proteinurie &gt;1 g/d: niedrig-dosierte IS</td></tr>
-                <tr><td><strong>III</strong></td><td>Fokale LN (&lt;50% Glomeruli)</td><td>IS-Therapie (s.u.)</td></tr>
-                <tr><td><strong>IV</strong></td><td>Diffuse LN (≥50% Glomeruli)</td><td>IS-Therapie intensiv (s.u.) — dringend!</td></tr>
-                <tr><td><strong>V</strong></td><td>Membranöse LN</td><td>IS bei Proteinurie &gt;3 g/d; CNI / Rituximab</td></tr>
-                <tr><td><strong>VI</strong></td><td>Sklerosierend (&gt;90%)</td><td>Keine IS — nur supportiv</td></tr>
+                <tr><td><strong>I / II</strong></td><td>Minimal mesangial / mesangial proliferativ</td><td>Geringe Proteinurie: Immunsuppression nach extrarenalem SLE. Nephrotisches Syndrom: an Lupus-Podozytopathie denken, wie MCD behandeln <span class="gn-src gn-s-k">KDIGO 2024, Abb. 4, S17</span></td></tr>
+                <tr><td><strong>III / IV</strong></td><td>Fokal (&lt;50 %) / diffus (≥50 % der Glomeruli)</td><td>Aktiv: Steroid + 1 der 4 Optionen unten. Chronisch ohne Aktivität: supportiv <span class="gn-src gn-s-k">KDIGO 2024, Abb. 5, S30</span></td></tr>
+                <tr><td><strong>V</strong></td><td>Membranös</td><td>siehe unten, abhängig von der Proteinurie <span class="gn-src gn-s-k">KDIGO 2024, Abb. 10, S19</span></td></tr>
+                <tr><td><strong>VI</strong></td><td>Sklerosierend (&gt;90 %)</td><td>Supportiv (Tool-Angabe; eigenes Kapitel <span class="gn-na">in der Leitlinie nicht angegeben</span>)</td></tr>
               </table>
             </div>
             <div>
-              <div class="gn-section-title">Aktivitätsparameter</div>
-              <div class="gn-row"><span class="gn-key">Serologie</span><span class="gn-val">Anti-dsDNA↑, C3↓, C4↓ — Aktivitätsspiegel</span></div>
-              <div class="gn-row"><span class="gn-key">Urin</span><span class="gn-val">Proteinurie (PCR), aktives Sediment (Erythrozytenzylinder), Hämaturie</span></div>
-              <div class="gn-row"><span class="gn-key">Biopsie</span><span class="gn-val">Activity-Index (0–24) + Chronicity-Index (0–12) — prognostisch</span></div>
-              <div class="gn-row"><span class="gn-key">Zielparameter</span><span class="gn-val">Proteinurie &lt;0,7–1 g/d nach 12 Monaten, Anti-dsDNA-Normalisierung</span></div>
+              <div class="gn-section-title">Aktivität und Ansprechen</div>
+              <div class="gn-row"><span class="gn-key">Serologie</span><span class="gn-val">Anti-dsDNA↑, C3↓, C4↓</span></div>
+              <div class="gn-row"><span class="gn-key">Urin</span><span class="gn-val">Proteinurie (PCR), aktives Sediment, Hämaturie</span></div>
+              <div class="gn-row"><span class="gn-key">Biopsie</span><span class="gn-val">Activity-Index (0–24), Chronicity-Index (0–12)</span></div>
+              <div class="gn-row"><span class="gn-key">Komplett</span><span class="gn-val">PCR <strong>&lt; 0,5 g/g</strong> und Nierenfunktion stabil oder besser (±10–15 %), in 6–12 Monaten, evtl. später <span class="gn-src gn-s-k">KDIGO 2024, Abb. 11, S20</span></span></div>
+              <div class="gn-row"><span class="gn-key">Partiell</span><span class="gn-val">PCR um ≥ 50 % gesenkt und &lt; 3 g/g, Nierenfunktion stabil, in 6–12 Monaten <span class="gn-src gn-s-k">KDIGO 2024, Abb. 11, S20</span></span></div>
+              <div class="gn-row"><span class="gn-key">Studienendpunkt (PERR)</span><span class="gn-val">PCR ≤ 0,7 g/g, eGFR höchstens 20 % unter dem Wert vor dem Schub oder ≥ 60, keine Rescue-Therapie <span class="gn-src gn-s-k">KDIGO 2024, Abb. 11, S20</span></span></div>
             </div>
           </div>
 
-          <div class="gn-section-title" style="margin-top:8px;">Induktionstherapie Klasse III / IV (± V)</div>
-          <div class="gn-algo">
-            <div class="gn-algo-title">Option A — Low-Dose-Schema (Euro-Lupus, bevorzugt in Europa)</div>
-            <div>• <strong>MMF 2–3 g/d p.o.</strong> (Mycophenolsäure 1.440–2.160 mg/d) + Prednison 0,5–1 mg/kg/d (max 60 mg)</div>
-            <div>• Oder: <strong>Cyclophosphamid i.v. 500 mg alle 2 Wochen × 6 Infusionen</strong> (Low-Dose Euro-Lupus)</div>
-            <div>• Dauer Induktion: 6 Monate</div>
+          <div class="gn-ok"><strong>Alle Patienten: Hydroxychloroquin</strong>, sofern nicht kontraindiziert <span class="gn-src gn-s-k">KDIGO 2024, 10.2.1.1, S16, 1C</span>. Startdosis etwa 5 mg/kg/d; bei eGFR &lt; 30 um ≥ 25 % senken. Augenkontrolle zu Beginn, dann jährlich ab 1 Jahr bei Risikofaktoren (u.&nbsp;a. eGFR &lt; 60, &gt; 5 mg/kg/d, Tamoxifen), sonst ab 5 Jahren. <span class="gn-src gn-s-k">KDIGO 2024, S25</span><br>Dazu RAS-Blockade, SGLT2i bei stabilen Patienten ohne AKI, Blutdruck, Kochsalzrestriktion, Infektions-, Knochen- und UV-Schutz. <span class="gn-src gn-s-k">KDIGO 2024, Abb. 3, S16</span></div>
+
+          <div class="gn-section-title" style="margin-top:12px;">Initialtherapie aktive Klasse III / IV (± V): Steroid + eine Option</div>
+          <div style="font-size:.8rem;margin-bottom:6px;"><span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.1.1, S17, jede Option 1B</span> Dosierungen: <span class="gn-src gn-s-k">KDIGO 2024, Abb. 5, S30</span></div>
+          <div class="gn-step">
+            <div class="gn-step-title">1. Mycophenolat</div>
+            <div>• MMF <strong>1,0–1,5 g 2×/d</strong> oder Mycophenolat-Natrium 0,72–1,08 g 2×/d, mindestens 6 Monate</div>
+            <div>• Bevorzugt bei hohem Infertilitätsrisiko <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.1.3, S18</span></div>
           </div>
-          <div class="gn-algo">
-            <div class="gn-algo-title">Option B — High-Dose (NIH-Schema, bei sehr schwerer Klasse IV)</div>
-            <div>• <strong>Cyclophosphamid i.v. 500–1.000 mg/m² alle 4 Wochen × 6 Infusionen</strong></div>
-            <div>• + Methylprednisolon-Puls 500–1.000 mg/d × 3</div>
+          <div class="gn-step">
+            <div class="gn-step-title">2. Cyclophosphamid i.v., niedrig dosiert (Euro-Lupus)</div>
+            <div>• <strong>500 mg alle 2 Wochen × 6</strong></div>
+            <div>• Geeignet, wenn die Einnahme von Tabletten unsicher ist <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.1.2, S18</span></div>
+            <div>• In Abb. 5 auch aufgeführt: 0,5–1,0 g/m² monatlich × 6 (NIH) oder 1,0–1,5 mg/kg/d p.o. für 3 Monate. Die Empfehlung selbst nennt nur das niedrig dosierte Schema. Lebensdosis &lt; 36 g halten <span class="gn-src gn-s-k">KDIGO 2024, Abb. 3, S16</span></div>
           </div>
-          <div class="gn-algo">
-            <div class="gn-algo-title">Add-on — Voclosporin (Lupkynis) — neu zugelassen</div>
-            <div>• <strong>Voclosporin 23,7 mg 2×/d p.o.</strong> (CNI der neuen Generation) — AURORA-Trial: signifikante Verbesserung der renalen Remission</div>
-            <div>• In Kombination mit MMF + niedrig-dosiertem Steroid</div>
-            <div>• Monitoring: Blutdruck, eGFR, Lipide, Talspiegel nicht routinemäßig nötig</div>
+          <div class="gn-step">
+            <div class="gn-step-title">3. Belimumab + Mycophenolat oder niedrig dosiertes Cyclophosphamid</div>
+            <div>• Belimumab <strong>10 mg/kg i.v. alle 2 Wochen × 3, dann alle 4 Wochen</strong>; Studiendaten bis 2,5 Jahre</div>
+            <div>• s.c. 200 mg pro Woche: vergleichbarer Spiegel, in BLISS-LN nicht direkt geprüft <span class="gn-src gn-s-k">KDIGO 2024, S37</span></div>
+            <div>• Eher bei wiederholten Schüben oder hohem Risiko für Nierenversagen <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.1.5, S18</span></div>
           </div>
-          <div class="gn-algo">
-            <div class="gn-algo-title">Add-on — Belimumab (Benlysta)</div>
-            <div>• <strong>Belimumab 10 mg/kg i.v. alle 4 Wochen</strong> (nach 3 wöchentlichen Loading-Dosen) oder 200 mg s.c./Woche</div>
-            <div>• BLISS-LN-Trial: Verbesserung renales Ansprechen — zugelassen für aktive LN Klasse III/IV ± V</div>
+          <div class="gn-step">
+            <div class="gn-step-title">4. Calcineurin-Inhibitor + Mycophenolat</div>
+            <div>• Voclosporin <strong>23,7 mg 2×/d</strong>, nur bei <strong>eGFR &gt; 45</strong>; Studiendaten bis 3 Jahre</div>
+            <div>• Tacrolimus (Talspiegel etwa 5,5 ng/ml) + reduziertes Mycophenolat bei Kreatinin &lt; 3,0 mg/dl, Daten vor allem aus China. Ciclosporin, wenn beide nicht verfügbar sind</div>
+            <div>• Eher bei erhaltener Nierenfunktion und nephrotischer Proteinurie <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.1.4, S18</span></div>
+          </div>
+          <div class="gn-conf"><strong>Widerspruch in der Leitlinie zur eGFR-Grenze bei Calcineurin-Inhibitoren.</strong> Der Empfehlungstext nennt „nicht schwer eingeschränkt (d.&nbsp;h. eGFR ≤ 45)“ <span class="gn-src gn-s-k">KDIGO 2024, S17</span>; die S3-Leitlinie übernimmt das <span class="gn-src gn-s-s">S3 2025, 11.5, S. 11-2</span>. Abbildung 5 nennt für Voclosporin eGFR <strong>&gt; 45</strong> <span class="gn-src gn-s-k">KDIGO 2024, S30</span>, und der Text rät bei eGFR ≤ 45 in der Regel von Voclosporin ab <span class="gn-src gn-s-k">KDIGO 2024, S32–S33</span>. Das Tool zeigt deshalb &gt; 45.</div>
+
+          <div class="gn-section-title" style="margin-top:12px;">Steroidschema (Prednison-Äquivalent pro Tag)</div>
+          <div class="gn-scroll"><table class="gn-table">
+              <tr><th>Woche</th><th>Hoch</th><th>Mittel</th><th>Reduziert</th></tr>
+              <tr><td>Methylprednisolon i.v.</td><td>keines oder 0,25–0,5 g/d bis 3 Tage</td><td>oft 0,25–0,5 g/d bis 3 Tage</td><td>meist 0,25–0,5 g/d bis 3 Tage</td></tr>
+              <tr><td>0–2</td><td>0,8–1,0 mg/kg (max. 80 mg)</td><td>0,6–0,7 mg/kg (max. 50 mg)</td><td>0,5–0,6 mg/kg (max. 40 mg)</td></tr>
+              <tr><td>3–4</td><td>0,6–0,7 mg/kg</td><td>0,5–0,6 mg/kg</td><td>0,3–0,4 mg/kg</td></tr>
+              <tr><td>5–6</td><td>30 mg</td><td>20 mg</td><td>15 mg</td></tr>
+              <tr><td>7–8</td><td>25 mg</td><td>15 mg</td><td>10 mg</td></tr>
+              <tr><td>9–10</td><td>20 mg</td><td>12,5 mg</td><td>7,5 mg</td></tr>
+              <tr><td>11–12</td><td>15 mg</td><td>10 mg</td><td>5 mg</td></tr>
+              <tr><td>13–14</td><td>12,5 mg</td><td>7,5 mg</td><td>2,5 mg</td></tr>
+              <tr><td>15–16</td><td>10 mg</td><td>7,5 mg</td><td>2,5 mg</td></tr>
+              <tr><td>17–18</td><td>7,5 mg</td><td>5 mg</td><td>2,5 mg</td></tr>
+              <tr><td>19–20</td><td>7,5 mg</td><td>5 mg</td><td>2,5 mg</td></tr>
+              <tr><td>21–24</td><td>5 mg</td><td>&lt; 5 mg</td><td>2,5 mg</td></tr>
+              <tr><td>&gt; 25</td><td>&lt; 5 mg</td><td>&lt; 5 mg</td><td>&lt; 2,5 mg</td></tr>
+          </table></div>
+          <div style="font-size:.8rem;line-height:1.7;"><span class="gn-src gn-s-k">KDIGO 2024, Abb. 7, S18</span> Beispiele, keine Pflichtschemata. Reduziertes Schema nach kurzem Methylprednisolon-Stoß erwägen, wenn sich Niere und extrarenale Zeichen ausreichend bessern. <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.1.1, S18</span> Die Abbildung springt von Woche 24 auf „&gt; 25“.</div>
+
+          <div class="gn-section-title" style="margin-top:12px;">Erhaltungstherapie (insgesamt ≥ 36 Monate inkl. Initialtherapie)</div>
+          <div class="gn-row"><span class="gn-key">Mycophenolat</span><span class="gn-val">Standard <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.2.1, S18, 1B</span>. MMF etwa 750–1000 mg 2×/d, Mycophenolsäure etwa 540–720 mg 2×/d <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.2.3, S19</span></span></div>
+          <div class="gn-row"><span class="gn-key">Azathioprin</span><span class="gn-val">Alternative bei Unverträglichkeit, fehlendem Zugang oder Kinderwunsch <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.2.1, S18</span></span></div>
+          <div class="gn-row"><span class="gn-key">Dreifachtherapie</span><span class="gn-val">Mit Belimumab oder Calcineurin-Inhibitor begonnen: kann so fortgeführt werden <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.2.5, S19</span></span></div>
+          <div class="gn-row"><span class="gn-key">Steroid</span><span class="gn-val">Niedrigste mögliche Dosis; Absetzen erwägen nach ≥ 12 Monaten komplettem Ansprechen <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.2.2, S18</span></span></div>
+          <div class="gn-row"><span class="gn-key">Dauer</span><span class="gn-val">≥ 36 Monate bei proliferativer LN <span class="gn-src gn-s-k">KDIGO 2024, 10.2.3.2.4, S19</span></span></div>
+
+          <div class="gn-section-title" style="margin-top:12px;">Reine Klasse V</div>
+          <div class="gn-row"><span class="gn-key">Geringe Proteinurie</span><span class="gn-val">RAS-Blockade, Blutdruck, Hydroxychloroquin; Immunsuppression nach extrarenalem SLE. Bei Zunahme oder Komplikationen (Thrombose, Ödeme, Dyslipidämie) Immunsuppression erwägen <span class="gn-src gn-s-k">KDIGO 2024, Abb. 10, S19</span></span></div>
+          <div class="gn-row"><span class="gn-key">Nephrotische Proteinurie</span><span class="gn-val">Zusätzlich Steroid (mittleres oder reduziertes Schema) + ein weiteres Mittel: Mycophenolat, Cyclophosphamid, Calcineurin-Inhibitor, Rituximab oder Azathioprin <span class="gn-src gn-s-k">KDIGO 2024, Abb. 10, S19</span></span></div>
+
+          <div class="gn-section-title" style="margin-top:12px;">Unzureichendes Ansprechen und Rezidiv</div>
+          <div class="gn-step">
+            <div>1. Therapietreue prüfen</div>
+            <div>2. Dosis prüfen (Mycophenolat-Spiegel, Infusionsprotokolle)</div>
+            <div>3. Erneut biopsieren bei Verdacht auf Chronizität oder andere Diagnose (z.&nbsp;B. TMA)</div>
+            <div>4. Bei anhaltender Aktivität auf eine andere empfohlene Option wechseln</div>
+            <div>5. Refraktär: Rituximab oder anderes Biologikum zusätzlich, Cyclophosphamid i.v. verlängern, Studie <span class="gn-src gn-s-k">KDIGO 2024, Abb. 12, S20</span>. Die S3-Leitlinie nennt hier auch Obinutuzumab <span class="gn-src gn-s-s">S3 2025, 11.11, S. 11-4, EK</span></div>
+            <div style="margin-top:6px;"><strong>Rezidiv:</strong> gleiche Initialtherapie wie beim ersten Ansprechen oder eine andere empfohlene <span class="gn-src gn-s-k">KDIGO 2024, 10.2.5.3.1, S20</span></div>
           </div>
 
-          <div class="gn-section-title">Erhaltungstherapie (mind. 36 Monate)</div>
-          <div class="gn-row"><span class="gn-key">MMF</span><span class="gn-val">1–2 g/d p.o. — bevorzugt ggü. Azathioprin bei schwerer LN (MAINTAIN-Trial)</span></div>
-          <div class="gn-row"><span class="gn-key">Azathioprin</span><span class="gn-val">1,5–2,5 mg/kg/d p.o. — bei Kinderwunsch (MMF teratogen!) bevorzugt</span></div>
-          <div class="gn-row"><span class="gn-key">Hydroxychloroquin</span><span class="gn-val">200–400 mg/d p.o. — immer! Basistherapie bei allen SLE-Patienten (Rezidivschutz, kardioprotektiv)</span></div>
-          <div class="gn-warn">⚡ MMF ist teratogen — bei Frauen im gebärfähigen Alter sichere Kontrazeption obligat; bei Kinderwunsch auf Azathioprin wechseln!</div>
+          <div class="gn-section-title" style="margin-top:12px;">Schwangerschaft</div>
+          <div class="gn-warn">Schwangerschaft vermeiden, solange die LN aktiv ist oder teratogene Mittel laufen, und ≥ 6 Monate nach Inaktivität. <span class="gn-src gn-s-k">KDIGO 2024, 10.3.2.1, S22</span><br>Hydroxychloroquin weitergeben, niedrig dosiertes ASS vor der 16. SSW beginnen. <span class="gn-src gn-s-k">KDIGO 2024, 10.3.2.2, S22</span><br>Gelten als sicher: Steroide, Hydroxychloroquin, Azathioprin, Tacrolimus, Ciclosporin. <span class="gn-src gn-s-k">KDIGO 2024, 10.3.2.3, S22</span> Voclosporin: Daten unzureichend. <span class="gn-src gn-s-k">KDIGO 2024, Abb. 9, S19</span><br>Mycophenolat und Cyclophosphamid sind teratogen: sichere Verhütung.</div>
         </div>
       </div><!-- end lupus -->
 
@@ -10545,9 +10622,9 @@ window.gichtAutoImport = function() {
       <div class="gn-row"><span class="gn-key">S3-Leitlinie 2025</span><span class="gn-val">Diagnose und Therapie von Glomerulonephritiden — AWMF 090-003l (Juni 2025)</span></div>
       <div class="gn-row"><span class="gn-key">KDIGO GN 2012</span><span class="gn-val">KDIGO Clinical Practice Guideline for Glomerulonephritis — Kidney Int Suppl 2012</span></div>
       <div class="gn-row"><span class="gn-key">KDIGO MN 2021</span><span class="gn-val">KDIGO 2021 Clinical Practice Guideline for MN</span></div>
-      <div class="gn-row"><span class="gn-key">KDIGO Lupus 2021</span><span class="gn-val">KDIGO 2021 Clinical Practice Guideline for Lupus Nephritis</span></div>
+      <div class="gn-row"><span class="gn-key">KDIGO Lupus 2024</span><span class="gn-val">KDIGO 2024 Clinical Practice Guideline for the Management of Lupus Nephritis. Kidney Int 2024;105(1S):S1–S69. <a href="https://doi.org/10.1016/j.kint.2023.09.002" target="_blank" rel="noopener">doi:10.1016/j.kint.2023.09.002</a></span></div>
       <div class="gn-row"><span class="gn-key">ANCA (ACR/EULAR 2022)</span><span class="gn-val">ACR/EULAR 2022 Classification Criteria for GPA, MPA, EGPA</span></div>
-      <div class="gn-row"><span class="gn-key">IgAN 2023</span><span class="gn-val">KDIGO 2021 IgAN Guideline + Targeted-release Budesonid (NefIgArd-Trial) + Sparsentan (PROTECT-Trial)</span></div>
+      <div class="gn-row"><span class="gn-key">KDIGO IgAN/IgAV 2025</span><span class="gn-val">KDIGO 2025 Clinical Practice Guideline for the Management of IgA Nephropathy and IgA Vasculitis. Kidney Int 2025;108(4S):S1–S71. <a href="https://doi.org/10.1016/j.kint.2025.04.004" target="_blank" rel="noopener">doi:10.1016/j.kint.2025.04.004</a></span></div>
     </div>
 
     <div class="gn-card">
@@ -10555,19 +10632,19 @@ window.gichtAutoImport = function() {
       <table class="gn-table">
         <tr><th>Medikament</th><th>Standarddosis</th><th>Einsatz bei</th><th>Monitoring</th></tr>
         <tr><td>Prednison</td><td>0,5–1 mg/kg/d (max 80 mg)</td><td>MCD, FSGS, ANCA (Induktion)</td><td>BZ, RR, Knochendichte</td></tr>
-        <tr><td>Methylprednisolon-Puls</td><td>500–1.000 mg/d × 3 i.v.</td><td>ANCA, Anti-GBM, schwere LN</td><td>RR, BZ, Elektrolyte</td></tr>
+        <tr><td>Methylprednisolon-Puls</td><td>500–1.000 mg/d × 3 i.v. (LN: 250–500 mg/d bis 3 Tage)</td><td>ANCA, Anti-GBM, LN</td><td>RR, BZ, Elektrolyte</td></tr>
         <tr><td>Cyclophosphamid p.o.</td><td>2–2,5 mg/kg/d</td><td>ANCA, Anti-GBM, IgAN RPGN</td><td>BB wöch., Urinstatus, Gesamtdosis &lt;36 g</td></tr>
-        <tr><td>Cyclophosphamid i.v.</td><td>500–750 mg/m² q2–4w</td><td>ANCA, LN (NIH)</td><td>BB (Nadir 10–14d), Mesna-Prophylaxe</td></tr>
-        <tr><td>Rituximab</td><td>375 mg/m² ×4 ODER 1g ×2</td><td>ANCA, MN, IgAN, LN, MCD/FSGS</td><td>IgG-Spiegel, Infektionen, PCP-Prop.</td></tr>
+        <tr><td>Cyclophosphamid i.v.</td><td>500–750 mg/m² q2–4w (LN: 500 mg alle 2 Wo. × 6)</td><td>ANCA, LN</td><td>BB (Nadir 10–14d), Mesna-Prophylaxe</td></tr>
+        <tr><td>Rituximab</td><td>375 mg/m² ×4 ODER 1g ×2</td><td>ANCA, MN, MCD/FSGS, LN (refraktär)</td><td>IgG-Spiegel, Infektionen, PCP-Prop.</td></tr>
         <tr><td>MMF</td><td>1.500–3.000 mg/d in 2 ED</td><td>LN (Induktion+Erhalt), MN</td><td>BB, LFP; teratogen!</td></tr>
         <tr><td>Azathioprin</td><td>1,5–2,5 mg/kg/d</td><td>ANCA-Erhalt, LN-Erhalt</td><td>TPMT-Test vorher, BB</td></tr>
         <tr><td>Tacrolimus</td><td>0,05–0,1 mg/kg/d</td><td>MCD, FSGS, LN</td><td>Talspiegel (4–10 ng/ml), eGFR, RR</td></tr>
         <tr><td>Cyclosporin</td><td>3–5 mg/kg/d</td><td>MCD, FSGS, MN</td><td>Talspiegel (100–200 ng/ml), eGFR, RR</td></tr>
-        <tr><td>Voclosporin</td><td>23,7 mg 2×/d</td><td>LN add-on (AURORA)</td><td>eGFR, RR (kein Talspiegel nötig)</td></tr>
-        <tr><td>Belimumab</td><td>10 mg/kg i.v. q4w</td><td>LN add-on (BLISS-LN)</td><td>Infektionen</td></tr>
+        <tr><td>Voclosporin</td><td>23,7 mg 2×/d</td><td>LN + Mycophenolat, nur eGFR &gt; 45</td><td>eGFR, RR (kein Talspiegel nötig)</td></tr>
+        <tr><td>Belimumab</td><td>10 mg/kg i.v. alle 2 Wo. × 3, dann alle 4 Wo.</td><td>LN + Mycophenolat oder Cyclophosphamid</td><td>Infektionen</td></tr>
         <tr><td>Avacopan</td><td>30 mg 2×/d p.o.</td><td>ANCA-Vaskulitis add-on</td><td>LFP, Infektionen</td></tr>
         <tr><td>Eculizumab</td><td>900 mg/w ×4 → 1200 mg q2w</td><td>C3G, aHUS</td><td>Meningokokken-Prophylaxe obligat!</td></tr>
-        <tr><td>Budesonid TR (Nefecon)</td><td>16 mg/d p.o. × 9 Monate</td><td>IgAN (Proteinurie &gt;1 g/d)</td><td>BZ, systemische Kortikosteroid-NW beachten</td></tr>
+        <tr><td>Budesonid TR (Nefecon)</td><td>16 mg/d p.o. × 9 Monate</td><td>IgAN (Proteinurie ≥ 0,5 g/d)</td><td>BZ, systemische Kortikosteroid-NW beachten</td></tr>
         <tr><td>Sparsentan</td><td>400 mg/d p.o.</td><td>IgAN, primäre FSGS</td><td>RR, Leber (kein ACEi/ARB!), Teratogen</td></tr>
       </table>
     </div>
@@ -18810,7 +18887,7 @@ document.querySelectorAll('#tab-medcheck input[type="checkbox"]').forEach(functi
   Antiaggregation: ESC 2023 &bull; ACC/AHA 2016 &bull; AHA/ASA 2021 &bull; VOYAGER/COMPASS 2024 &bull;
   Gicht: ACR 2020 &bull; KDIGO 2024 &bull;
   TTP/HUS: ISTH 2021 &bull; ERBP/NDT 2022 &bull; JAMA 2025 &bull; Lancet 2022 &bull;
-  GN: KDIGO 2012/2021 &bull; S3-Leitlinie GN 2025 (AWMF 090-003l) &bull;
+  GN: KDIGO 2012/2021, IgAN 2025, Lupus 2024 &bull; S3-Leitlinie GN 2025 (AWMF 090-003l) &bull;
   NS: KDIGO 2021 Glomerular Diseases &bull; MENTOR-Trial 2019 (NEJM)
 </div>
 
@@ -19625,10 +19702,11 @@ function generateTexts(age, sex, scr, cys, uacr, bpSys, bpDia, extraInfo,
     recAdd('krankheit', '[Diabetes] Metformin: Dosisreduktion ab eGFR < 45; Absetzen ab eGFR < 30');
   }
   if (diseases.includes('igan')) {
-    recAdd('krankheit', '[IgA-N] Sparsentan (PROTECT): dualer AT1/Endothelin-A-Antagonist bei proteinurischer IgA-N');
-    recAdd('krankheit', '[IgA-N] Budesonid (Nefecon/Kinpeygo): bei ACR ≥ 300 mg/g + eGFR ≥ 30 ml/min');
-    recAdd('krankheit', '[IgA-N] SGLT2-Inhibitor als Add-on (DAPA-CKD-Subgruppe)');
-    recAdd('krankheit', '[IgA-N] Systemische Steroide nur bei Rapid-Progressive IgA-N nach Nutzen-Risiko-Abwägung');
+    recAdd('krankheit', '[IgA-N] Ziel: Proteinurie < 0,5 g/d (ideal < 0,3 g/d), RR ≤ 120/70 mmHg; Therapie erwägen ab ≥ 0,5 g/d (KDIGO 2025)');
+    recAdd('krankheit', '[IgA-N] ACE-Hemmer oder Sartan in maximal verträglicher Dosis (1B); alternativ Sparsentan (2B), nie zusammen mit ACE-Hemmer/Sartan');
+    recAdd('krankheit', '[IgA-N] SGLT2-Inhibitor bei Progressionsrisiko (2B)');
+    recAdd('krankheit', '[IgA-N] Nefecon (Budesonid, gezielte Freisetzung) über 9 Monate bei Progressionsrisiko (2B)');
+    recAdd('krankheit', '[IgA-N] Systemische Steroide in reduzierter Dosis mit Pneumocystis-Prophylaxe nur, wenn Nefecon nicht verfügbar ist (2B); rasch progrediente IgA-N: Cyclophosphamid + Steroid');
   }
   if (diseases.includes('fsgs')) {
     recAdd('krankheit', '[FSGS] Sparsentan: bei primärer FSGS mit Proteinurie (DUPLEX-Studie)');
@@ -19656,10 +19734,10 @@ function generateTexts(age, sex, scr, cys, uacr, bpSys, bpDia, extraInfo,
     recAdd('krankheit', '[ADPKD] Flüssigkeit > 3 l/d unter Tolvaptan; Kochsalz- und Proteinrestriktion');
   }
   if (diseases.includes('lupus')) {
-    recAdd('krankheit', '[Lupus] Hydroxychloroquin 200–400 mg/d dauerhaft (Basistherapie, OD-Monitoring)');
-    recAdd('krankheit', '[Lupus] Induktion: MMF 2–3 g/d oder Cyclophosphamid (NIH/Euro-Lupus)');
-    recAdd('krankheit', '[Lupus] Voclosporin (Lupkynis) + MMF: bei aktiver LN Klasse III–IV (AURORA)');
-    recAdd('krankheit', '[Lupus] Belimumab als Add-on (BLISS-LN); Remissionsziel uPCR < 500 mg/g nach 12 Mo, Steroid-Tapering');
+    recAdd('krankheit', '[Lupus] Hydroxychloroquin dauerhaft, Startdosis etwa 5 mg/kg/d, bei eGFR < 30 um ≥ 25 % reduzieren; augenärztliche Kontrollen (KDIGO 2024)');
+    recAdd('krankheit', '[Lupus] Aktive Klasse III/IV: Steroid + eine Option (je 1B): Mycophenolat, Cyclophosphamid 500 mg i.v. alle 2 Wo. × 6, Belimumab + Mycophenolat/Cyclophosphamid oder Calcineurin-Inhibitor + Mycophenolat (Voclosporin nur bei eGFR > 45)');
+    recAdd('krankheit', '[Lupus] Ziel: uPCR < 500 mg/g bei stabiler Nierenfunktion in 6–12 Monaten; Steroid nach Schema reduzieren');
+    recAdd('krankheit', '[Lupus] Erhaltung: Mycophenolat (1B), bei Kinderwunsch Azathioprin; Gesamtdauer ≥ 36 Monate');
   }
   if (diseases.includes('vaskulitis')) {
     recAdd('krankheit', '[ANCA-Vaskulitis] Induktion: Rituximab (375 mg/m² × 4 oder 1.000 mg × 2) oder Cyclophosphamid + Steroide');
@@ -19814,9 +19892,10 @@ function buildTherapyPanel(gfrStage, albStage, egfr, uacr, diseases, riskInfo) {
     html += `<div class="therapy-block" style="border-color:#9c27b0;">
       <h3>🔵 IgA-Nephropathie — spezifische Therapie</h3>
       <ul>
-        <li><span class="drug-tag primary">Sparsentan (Filspari)</span> — dual AT1/ET-A-Antagonist (PROTECT-Studie); bei ACR ≥500</li>
-        <li><span class="drug-tag primary">Budesonid (Kinpeygo/Nefecon)</span> — intestinal freigesetzt; bei ACR ≥300 + eGFR ≥30 (NefIgArd)</li>
-        <li><span class="drug-tag">Kortikosteroide systemisch</span> nur bei Rapid-Progressiver IgA-N oder aktiver Entzündung</li>
+        <li>Therapie erwägen ab Proteinurie ≥ 0,5 g/d; Ziel &lt; 0,5 g/d, ideal &lt; 0,3 g/d; RR ≤ 120/70 (KDIGO 2025)</li>
+        <li><span class="drug-tag primary">ACE-Hemmer/Sartan</span> (1B) oder <span class="drug-tag primary">Sparsentan</span> (2B), nie beides zusammen; dazu <span class="drug-tag">SGLT2-Inhibitor</span> (2B)</li>
+        <li><span class="drug-tag primary">Nefecon (Budesonid)</span> 9 Monate (2B)</li>
+        <li><span class="drug-tag">Systemische Steroide</span> reduziert dosiert mit Prophylaxe, nur wenn Nefecon nicht verfügbar ist (2B)</li>
       </ul></div>`;
   }
 
@@ -19824,9 +19903,10 @@ function buildTherapyPanel(gfrStage, albStage, egfr, uacr, diseases, riskInfo) {
     html += `<div class="therapy-block" style="border-color:#e91e63;">
       <h3>🔴 Lupusnephritis — spezifische Therapie</h3>
       <ul>
-        <li><span class="drug-tag primary">Hydroxychloroquin</span> 200–400 mg/d — immer als Basis</li>
-        <li>Induktion: <span class="drug-tag primary">MMF 2–3 g/d</span> oder <span class="drug-tag">Cyclophosphamid i.v.</span> (EUROLUPUS)</li>
-        <li><span class="drug-tag primary">Voclosporin</span> + MMF (AURORA-Studie); <span class="drug-tag">Belimumab</span> + SoC (BLISS-LN)</li>
+        <li><span class="drug-tag primary">Hydroxychloroquin</span> etwa 5 mg/kg/d, bei eGFR &lt; 30 um ≥ 25 % senken, immer als Basis (KDIGO 2024)</li>
+        <li>Aktive Klasse III/IV: Steroid + <span class="drug-tag primary">MMF 2–3 g/d</span> oder <span class="drug-tag primary">Cyclophosphamid 500 mg i.v.</span> alle 2 Wo. × 6</li>
+        <li>oder Dreifachtherapie mit <span class="drug-tag">Belimumab</span> oder <span class="drug-tag">Voclosporin</span> (nur eGFR &gt; 45)</li>
+        <li>Erhaltung: <span class="drug-tag primary">Mycophenolat</span>, gesamt ≥ 36 Monate</li>
       </ul></div>`;
   }
 

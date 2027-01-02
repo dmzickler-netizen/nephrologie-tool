@@ -252,6 +252,14 @@ Nur für Erwachsene. Quellen-PDFs und geprüfte Werte liegen lokal in `GI-Eisen-
 - **`clearAllTabs()`** leert den ganzen Tab, sonst bliebe die frühere LVEF beim nächsten Patienten stehen.
 - **US-Leitlinie:** neue Fassung laut ACC erst Ende 2027. Dann neu abgleichen.
 
+### Glomerulonephritis-Tab (`gn`): IgAN und Lupus — Detail
+
+- **Marken:** `gn-src gn-s-k` (KDIGO), `gn-src gn-s-s` (S3 2025), `gn-na` (nicht angegeben), `gn-conf` (Widerspruch). Jeder Wert mit Nummer, Seite und Grad; Practice Points haben keinen Grad.
+- **Seiten:** Lupus 2024: PDF-Seite = S-Seite + 1. IgAN 2025: PDF-Seite = S-Seite. S3: Kapitelseiten (z. B. „S. 3-3“).
+- **IgAN:** Behandlung ab 0,5 g/d, beide Säulen gleichzeitig. Die frühere Stufe „erst 3–6 Monate supportiv“ und die Grenze > 1 g/d nicht wieder einführen. Steroide nur reduziert dosiert und nur ohne Nefecon (KDIGO); S3 sieht sie nach Nefecon.
+- **Lupus:** Voclosporin nur bei eGFR > 45 (Abb. 5, S30). Der Empfehlungstext (S17) druckt „≤ 45“, steht als Widerspruch im Tool. Belimumab-Startdosen alle 2 Wochen, nicht wöchentlich.
+- **Gleiche Angaben auch im CKD-Tab:** `recAdd('krankheit', '[IgA-N] …')`, `'[Lupus] …'` und `buildTherapyPanel()` immer mit ändern.
+
 ### Wichtige Element-IDs (für Auto-Import aus CKD-Tab)
 
 | ID | Inhalt |
@@ -411,8 +419,9 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 - ⬜ **CAHP-Score** entfernt (falsche Grenzen, Formel ohne Quelle). Neu bauen nur mit der Originalarbeit (Maupain, Eur Heart J 2016;37:3222).
 - ⬜ **NEWS2-Rechner** im Sepsis-Tab: Quelle mit Punktwerten fehlt
 - ⬜ **ARDS-Tab** in crit-care.html
-- ⬜ **Glomerulonephritis / ANCA-Vaskulitis** — KDIGO 2024 Leitlinie vorhanden
-- ⬜ **Überholte Leitlinien einarbeiten** (im Tool mit gelbem Hinweis markiert, Klasse `leitlinien-stand`): ESC/EACTS Herzklappen 2025, ESC Vorhofflimmern 2024, ESC CCS 2024 und ESC CVD/CKD 2026 (Antiaggregation), KDIGO IgAN 2025 und Lupus 2024 (GN)
+- ✅ **IgA-Nephropathie (KDIGO 2025) und Lupusnephritis (KDIGO 2024)** im GN-Tab und in den CKD-Textbausteinen, Abgleich mit S3 GN 2025 (AWMF 090-003l)
+- ⬜ **ANCA-Vaskulitis auf KDIGO 2024 umstellen** (PDF und Korrektur lokal in `Leitlinien/`). Dosen für RTX, CYC i.v., Avacopan und das Ausschleichschema geprüft und gleich. Offen: Plasmaaustausch (9.3.1.9, S87: auch bei Kreatinin > 3,4 mg/dl, Dialyse, raschem Anstieg erwägen) und Auswahl RTX/CYC (Abb. 7, S86: gebrechliche Ältere eher RTX)
+- ⬜ **Überholte Leitlinien einarbeiten** (im Tool mit gelbem Hinweis markiert, Klasse `leitlinien-stand`): ESC/EACTS Herzklappen 2025, ESC Vorhofflimmern 2024, ESC CCS 2024 und ESC CVD/CKD 2026 (Antiaggregation)
 - ⬜ **Druckansicht** verbessern (aktuell nur CKD-Arztbrief print-optimiert)
 - ⬜ Navigation/Links zwischen index.html und crit-care.html
 - ✅ **pd.html Etappe 3:** Katheteranlage und Andialyse
@@ -436,6 +445,8 @@ Eigenständiges Tool, nur für Erwachsene. Farbe Petrol `#00796b`, CSS- und ID-P
 | VHF | ESC + JAMA Reviews |
 | Herzinsuffizienz | ESC 2026 (Køber L, Adamo M et al.) mit Anhang; Abgleich NVL 2023 |
 | ANCA/Vaskulitis | KDIGO 2024 |
+| IgA-Nephropathie / IgA-Vaskulitis | KDIGO 2025 (Kidney Int 2025;108(4S):S1–S71); Abgleich S3 GN 2025 |
+| Lupusnephritis | KDIGO 2024 (Kidney Int 2024;105(1S):S1–S69); Abgleich S3 GN 2025 |
 | LAE | ESC 2019 LAE-Leitlinie + aktuelle Reviews |
 | PD-Peritonitis (i.p. Antibiotika) | ISPD 2022 (Li et al.) |
 | GI-Blutung | DGVS S2k V2.0 (12/2025); Oakland 2020 |
